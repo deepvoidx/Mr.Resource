@@ -3540,6 +3540,348 @@
         "design"
       ],
       "newUntil": "2026-10-03T22:22:52.592Z"
+    },
+    {
+      "name": "LibertAI",
+      "description": "Decentralized, privacy-focused AI chat from LibertAI, running open-source models on Aleph Cloud with an OpenAI-compatible API and TEE-backed confidential inference. Chat does not require an account. Has an optional native LTAI crypto token that is not needed to use the chat.",
+      "url": "https://chat.libertai.io/",
+      "category": "ai-assistants",
+      "tags": [
+        "ai",
+        "chatbot",
+        "privacy",
+        "decentralized",
+        "opensource"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "FreedomGPT",
+      "description": "Multi-model AI chat platform by Age of AI, LLC - its own Liberty model plus other models and roleplay characters. 'Uncensored' applies only to some models; the catalog also includes censored ones. Free use is limited with paid plans for full access, and the company promotes a separate FNT utility token.",
+      "url": "https://www.freedomgpt.com/",
+      "category": "ai-assistants",
+      "tags": [
+        "ai",
+        "chatbot",
+        "uncensored",
+        "privacy"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Liberty AI",
+      "description": "Private AI search and deep-research platform that says it runs open-source models on decentralized, zero-data-retention infrastructure with no Big Tech LLMs and no training on your queries. Free tier (15 images and 2 videos per month); Pro $9.99/mo, Max $99.99/mo; Ghost Mode (nothing stored) is paid. Privacy claims are self-reported.",
+      "url": "https://lbrty.ai/",
+      "category": "ai-assistants",
+      "tags": [
+        "ai",
+        "privacy",
+        "uncensored",
+        "research",
+        "freemium"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Venice",
+      "description": "Private, uncensored AI platform for chat, image, code and video, founded by Erik Voorhees; says it does not log prompts or responses. Limited free tier (about 10 text prompts per day) plus paid Pro. Has optional VVV/DIEM crypto tokens for API access - not required to use the app.",
+      "url": "https://venice.ai/",
+      "category": "ai-assistants",
+      "tags": [
+        "ai",
+        "chatbot",
+        "privacy",
+        "uncensored",
+        "image",
+        "freemium"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "FMHY",
+      "description": "freemediaheckyeah - huge community-run index of free resources across streaming, AI, books, gaming, privacy tools, education and downloads (est. 2018). Many linked sites are unlicensed or piracy sources; the site itself hosts no files. Use an ad-blocker, its SafeGuard extension, and avoid look-alike FMHY clone domains.",
+      "url": "https://fmhy.net/",
+      "category": "utilities",
+      "tags": [
+        "directory",
+        "free",
+        "privacy",
+        "streaming",
+        "books"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Free for Dev",
+      "description": "Community-maintained GitHub list of SaaS, PaaS and IaaS services with free tiers for developers - hosting, databases, CI/CD, auth, monitoring and more. Free tiers change often, so check each service's current terms.",
+      "url": "https://free-for.dev/",
+      "category": "dev",
+      "tags": [
+        "dev",
+        "free",
+        "hosting",
+        "directory",
+        "opensource"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Steve AI",
+      "description": "AI video creator from the Animaker team - turn text, scripts, prompts or audio into animated, live-action or generative videos. Free plan with limited credits; watermark-free HD exports need a paid plan. Claims GDPR and ISO 27001 compliance.",
+      "url": "https://www.steve.ai/",
+      "category": "video-gen",
+      "tags": [
+        "ai",
+        "video",
+        "animation",
+        "freemium"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Framer",
+      "description": "Website builder with an AI design agent - build on an editable canvas with built-in hosting, CMS, analytics and SEO, plus a template marketplace and MCP integration for Claude, Cursor and Codex. Free to start with paid plans for pro features.",
+      "url": "https://www.framer.com/",
+      "category": "website-builders",
+      "tags": [
+        "web",
+        "design",
+        "nocode",
+        "ai",
+        "freemium"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "CineHD (cinehd.cc)",
+      "description": "SECURITY WARNING: Unofficial free movie/TV streaming aggregator with unclear content licensing. Security scanners rate the CineHD family of domains as poor-trust or suspicious, and related mirrors push APK downloads and aggressive redirects. If you visit, use an ad-blocker, never install an APK or browser extension it offers, and enter no personal data.",
+      "url": "https://cinehd.cc/",
+      "category": "streaming",
+      "tags": [
+        "movies",
+        "streaming",
+        "free",
+        "apk"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "CineHD (cinehd.dev)",
+      "description": "SECURITY WARNING: Mirror of the CineHD streaming brand that promotes unverified Android APK downloads. Scanners flag it high-risk, its domain is very recent (registered July 2026) and one security review reports redirects to fake downloaders and phishing offers. Browser-only with an ad-blocker at most; never install the APK.",
+      "url": "https://cinehd.dev/",
+      "category": "streaming",
+      "tags": [
+        "movies",
+        "streaming",
+        "free",
+        "apk"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "StreamUFC",
+      "description": "UNVERIFIED: Could not load this site's content or find reliable independent coverage. The name suggests an unofficial UFC streaming site; unlicensed sports-stream sites commonly carry malicious ads and scam redirects. Official viewing is via UFC Fight Pass or regional broadcasters. Verify before relying on this listing.",
+      "url": "https://streamufc.com/",
+      "category": "streaming",
+      "tags": [
+        "sports",
+        "ufc",
+        "streaming"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "OSIRIS",
+      "description": "SECURITY WARNING: Open-source (MIT) browser OSINT dashboard - 3D globe with live flights, satellites, CCTV, earthquakes, fires and markets, plus 21 RECON lookup tools. The operator is anonymous, the site promotes a Solana/Pump.fun $OSIRIS token, one scanner rates the domain suspicious, and RECON lookups send your targets to the project's server. View-only use is fine; do not enter sensitive targets and treat the token as a separate speculative asset, not part of the tool.",
+      "url": "https://osirisai.live/",
+      "category": "public-knowledge",
+      "tags": [
+        "osint",
+        "dashboard",
+        "map",
+        "live",
+        "opensource"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Crucix",
+      "description": "Open-source (AGPL-3.0) intelligence terminal that merges 27+ live OSINT feeds - satellites, flights, fires, conflict, sanctions, markets - into one 3D dashboard. Try the public demo or self-host it. The maintainers state Crucix has no official token or coin; anything using its name is unaffiliated.",
+      "url": "https://www.crucix.live/",
+      "category": "public-knowledge",
+      "tags": [
+        "osint",
+        "dashboard",
+        "opensource",
+        "live",
+        "selfhosted"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "MiroFish",
+      "description": "Open-source multi-agent swarm-intelligence prediction engine (incubated by Shanda Group, built on CAMEL-AI's OASIS) - upload seed material such as news or reports and it simulates thousands of AI agents on social-platform environments to produce a prediction report. Self-hosted; you supply your own LLM API.",
+      "url": "https://github.com/666ghj/MiroFish",
+      "category": "ai-agents",
+      "tags": [
+        "ai",
+        "agents",
+        "simulation",
+        "prediction",
+        "opensource"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "MiroFish Homes",
+      "description": "UNVERIFIED AFFILIATION: Hosted web app for MiroFish-style scenario simulation (chat, round-based persona reactions). The domain is brand new and no official statement confirms the open-source MiroFish team runs it, although listings link their GitHub repo. Do not upload confidential documents; self-host the GitHub project if you need control over your data.",
+      "url": "https://mirofish.homes/",
+      "category": "ai-agents",
+      "tags": [
+        "ai",
+        "agents",
+        "simulation",
+        "prediction"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Okara Influencer Agent",
+      "description": "PAID: Okara's AI agent that matches creators, negotiates rates, tracks deliverables and auto-pays - for X and LinkedIn campaigns only (Instagram, YouTube and TikTok listed as coming soon). $129/month plus 10% of campaign spend; free to start. Not suited to Instagram creator-rate work.",
+      "url": "https://okara.ai/agent/influencer",
+      "category": "ai-agents",
+      "tags": [
+        "ai",
+        "agents",
+        "marketing",
+        "influencer",
+        "paid"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "REA",
+      "description": "Open-source (MIT) toolkit that lets a coding agent (Claude Code, Codex, Cursor) reverse-engineer apps, native binaries, Electron apps and browser behaviour, with guides and case studies. Dual-use: analyse only software you own or are authorised to inspect. Setup runs an npx command, so review the setup plan before approving.",
+      "url": "https://rea.tools/",
+      "category": "security",
+      "tags": [
+        "security",
+        "reverse-engineering",
+        "ai",
+        "opensource",
+        "dev"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "OverTheWire: Bandit",
+      "description": "Free beginner wargame for learning the Linux command line and security basics over SSH - each level teaches a skill and reveals the password to the next. The standard starting point before OverTheWire's harder wargames.",
+      "url": "https://overthewire.org/wargames/bandit/",
+      "category": "security",
+      "tags": [
+        "security",
+        "linux",
+        "ctf",
+        "wargame",
+        "free",
+        "beginner"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Linux Journey",
+      "description": "The original Linux Journey course (formerly linuxjourney.com, now maintained by LabEx) - free, open-source lessons from command-line basics through networking, DevOps and cybersecurity, with in-browser Linux terminal labs. No sign-up needed for the lessons.",
+      "url": "https://labex.io/linuxjourney",
+      "category": "study",
+      "tags": [
+        "study",
+        "linux",
+        "free",
+        "security",
+        "opensource"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Study With Cat",
+      "description": "Cozy Pomodoro study timer with an animated kitten, ambient sound, wallpapers and a task list; tasks and settings stay in your browser. Core timer is free; optional paid tiers (Rs 59 and Rs 99 per month via Razorpay) add extra cats, reports and shared rooms.",
+      "url": "https://studywithcat.online/",
+      "category": "study",
+      "tags": [
+        "study",
+        "pomodoro",
+        "productivity",
+        "free"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Mental Models Daily",
+      "description": "365 mental models and cognitive biases explained in plain language with historical and business stories, a free daily model and a weekly podcast. Also sells books and a card deck. The site states its text is written with AI assistance and checked against published sources.",
+      "url": "https://www.mentalmodelsdaily.com/",
+      "category": "study",
+      "tags": [
+        "study",
+        "mental-models",
+        "psychology",
+        "podcast",
+        "freemium"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Mental Models (Interactive Course)",
+      "description": "Free interactive course site by Alejandro Fernandez Camello - 77 courses and 598 lessons on mental models, from first principles to game theory, with worked examples and exercises across beginner to expert levels. MIT-licensed, no account needed.",
+      "url": "https://mental-models.alejandrofernandezcamello.me/",
+      "category": "study",
+      "tags": [
+        "study",
+        "mental-models",
+        "decision-making",
+        "free",
+        "opensource"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "Farnam Street: Mental Models",
+      "description": "Farnam Street's guide to about 100 mental models across general thinking, physics and biology, systems, math, economics, military strategy and human judgment - free to read. The wider site also sells membership and books.",
+      "url": "https://fs.blog/mental-models/",
+      "category": "study",
+      "tags": [
+        "study",
+        "mental-models",
+        "decision-making",
+        "reading"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "PriceMyReel",
+      "description": "Free Instagram sponsorship rate calculator for Indian creators - enter views, niche, city tier and engagement to get a Reel, Carousel or Story rate; YouTube and LinkedIn calculators too. No signup. Output is a heuristic (base around Rs 0.90 per view), not a market quote.",
+      "url": "https://pricemyreel.in/instagram-rate-calculator.html",
+      "category": "india",
+      "tags": [
+        "india",
+        "creator",
+        "instagram",
+        "calculator",
+        "free"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "name": "CreatorIQ India Rate Guide",
+      "description": "UNVERIFIED: This page could not be loaded and no independent coverage was found, so its content is unconfirmed (presumably an India influencer rate guide). Not confirmed to be related to the US enterprise platform CreatorIQ.com. Verify before relying on it.",
+      "url": "https://creatoriq.in/rates/india-guide",
+      "category": "india",
+      "tags": [
+        "india",
+        "creator",
+        "influencer",
+        "rates"
+      ],
+      "newUntil": "2026-12-30T00:00:00.000Z"
     }
   ]
 }
