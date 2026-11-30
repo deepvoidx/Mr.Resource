@@ -2933,13 +2933,9 @@
     },
     {
       "name": "Design Arena",
-      "description": "Crowdsourced benchmark for AI-generated design — submit a prompt, see outputs from four AI models side-by-side, and vote on the best result. Community votes power live Elo-based leaderboards ranking which models produce the best UI, images, logos, and data visualisations. Built by YC S25 company Arcada Labs.",
+      "description": "Crowdsourced benchmark for AI-generated design — submit a prompt, see outputs from four AI models side-by-side, and vote on the best result. Community votes power live Elo-based leaderboards ranking w",
       "url": "https://www.designarena.ai/",
       "category": "ai-directories",
-      "categories": [
-        "ai-directories",
-        "design"
-      ],
       "tags": [
         "ai benchmark",
         "design comparison",
@@ -2947,7 +2943,10 @@
         "crowdsourced",
         "free"
       ],
-      "newUntil": "2026-07-25T09:38:01.837Z"
+      "categories": [
+        "ai-directories",
+        "design"
+      ]
     },
     {
       "name": "Census of India",
