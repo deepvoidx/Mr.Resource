@@ -2349,7 +2349,7 @@
       "name": "Google Labs",
       "description": "Google's experimental AI playground — explore and try early-stage AI experiments across creativity, productivity and generative media before they become mainstream products",
       "url": "https://labs.google/lll/en",
-      "category": "ai-directories",
+      "category": "design",
       "tags": [
         "ai",
         "free",
@@ -2358,7 +2358,7 @@
         "experimental"
       ],
       "categories": [
-        "ai-directories",
+        "design",
         "fun"
       ]
     },
