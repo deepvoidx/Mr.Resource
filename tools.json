@@ -2935,17 +2935,13 @@
       "name": "Design Arena",
       "description": "Crowdsourced benchmark for AI-generated design — submit a prompt, see outputs from four AI models side-by-side, and vote on the best result. Community votes power live Elo-based leaderboards ranking w",
       "url": "https://www.designarena.ai/",
-      "category": "ai-directories",
+      "category": "design",
       "tags": [
         "ai benchmark",
         "design comparison",
         "elo ranking",
         "crowdsourced",
         "free"
-      ],
-      "categories": [
-        "ai-directories",
-        "design"
       ]
     },
     {
