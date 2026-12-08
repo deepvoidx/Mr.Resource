@@ -198,6 +198,14 @@
       "short": "SEO",
       "icon": "📈",
       "color": "#16a34a"
+    },
+    {
+      "id": "other",
+      "label": "Other & Unsorted",
+      "short": "Other",
+      "icon": "🧩",
+      "color": "#94a3b8",
+      "description": "Holding area for entries that are real and worth keeping but do not fit any category. Review it regularly: when three or more similar entries pile up, promote them into a new category."
     }
   ],
   "tools": [
@@ -340,7 +348,6 @@
       "category": "seo-analytics",
       "tags": [
         "ai",
-        "directory",
         "content"
       ],
       "categories": [
@@ -365,7 +372,6 @@
       "url": "https://ewasion.github.io/opendirectory-finder/",
       "category": "utilities",
       "tags": [
-        "ai",
         "directory",
         "free"
       ],
@@ -519,19 +525,8 @@
       ]
     },
     {
-      "name": "Sora (OpenAI)",
-      "description": "OpenAI flagship video generation model",
-      "url": "https://openai.com/index/sora",
-      "category": "video-gen",
-      "tags": [
-        "ai",
-        "creative",
-        "video"
-      ]
-    },
-    {
       "name": "SoraAI",
-      "description": "Sora-style video generation interface",
+      "description": "UNOFFICIAL: Independent third-party AI video/image platform that resells access to several models (reports mention Sora 2, Veo 3.1 and Kling) on a credit system with no refunds. Not affiliated with OpenAI, whose own Sora app and API were discontinued in 2026. May have rebranded to Soam — verify before paying.",
       "url": "https://www.soraai.onl",
       "category": "video-gen",
       "tags": [
@@ -674,7 +669,7 @@
       "url": "https://www.storyblocks.com",
       "category": "audio",
       "tags": [
-        "free",
+        "paid",
         "audio",
         "creative"
       ],
@@ -1086,7 +1081,6 @@
       "url": "https://redactai.io/free-tools/linkedin-profile-review",
       "category": "career-&-jobs",
       "tags": [
-        "professional",
         "linkedin",
         "ai",
         "free"
@@ -1098,7 +1092,6 @@
       "url": "https://self.so/",
       "category": "career-&-jobs",
       "tags": [
-        "professional",
         "linkedin",
         "dev"
       ]
@@ -1538,7 +1531,6 @@
       "url": "https://instausername.com/availability",
       "category": "utilities",
       "tags": [
-        "security",
         "social",
         "free"
       ],
@@ -1553,7 +1545,6 @@
       "url": "https://www.sejda.com/pdf-editor",
       "category": "utilities",
       "tags": [
-        "professional",
         "pdf",
         "free",
         "design"
@@ -1590,7 +1581,6 @@
       "url": "https://happenstance.ai/",
       "category": "career-&-jobs",
       "tags": [
-        "professional",
         "ai",
         "networking"
       ]
@@ -1869,7 +1859,7 @@
         "ai",
         "dev",
         "code",
-        "open-source"
+        "opensource"
       ],
       "categories": [
         "ai-agents",
@@ -1957,7 +1947,7 @@
       "tags": [
         "ai",
         "prompts",
-        "coding",
+        "code",
         "free"
       ],
       "categories": [
@@ -1989,7 +1979,7 @@
       "tags": [
         "study",
         "dev",
-        "coding",
+        "code",
         "free"
       ],
       "categories": [
@@ -2004,11 +1994,8 @@
       "category": "dev",
       "tags": [
         "github",
-        "developer",
-        "tools",
-        "coding",
-        "devtools",
-        "software",
+        "dev",
+        "code",
         "projects",
         "utilities",
         "free"
@@ -2026,13 +2013,10 @@
       "tags": [
         "cybersecurity",
         "portfolio",
-        "tech",
         "learning",
         "projects",
         "security",
-        "education",
-        "professional",
-        "content"
+        "education"
       ],
       "categories": [
         "study",
@@ -2094,7 +2078,7 @@
         "ai",
         "chatbot",
         "free",
-        "image-gen"
+        "image"
       ],
       "categories": [
         "ai-assistants",
@@ -2151,7 +2135,7 @@
         "free",
         "utilities",
         "design",
-        "images"
+        "image"
       ],
       "categories": [
         "utilities"
@@ -2167,7 +2151,7 @@
         "utilities",
         "dev",
         "design",
-        "images",
+        "image",
         "opensource"
       ],
       "categories": [
@@ -2183,7 +2167,7 @@
       "tags": [
         "free",
         "utilities",
-        "images"
+        "image"
       ]
     },
     {
@@ -2195,7 +2179,7 @@
         "free",
         "utilities",
         "design",
-        "images"
+        "image"
       ],
       "categories": [
         "utilities"
@@ -2226,7 +2210,6 @@
         "dev",
         "free",
         "opensource",
-        "security",
         "privacy",
         "analytics"
       ],
@@ -2410,9 +2393,7 @@
       "url": "https://openclaw.ai/",
       "category": "ai-agents",
       "tags": [
-        "ai",
-        "legal",
-        "professional"
+        "ai"
       ],
       "categories": [
         "ai-agents",
@@ -2426,9 +2407,7 @@
       "url": "https://www.nvidia.com/en-us/ai/nemoclaw/",
       "category": "ai-agents",
       "tags": [
-        "ai",
-        "legal",
-        "professional"
+        "ai"
       ],
       "categories": [
         "ai-agents",
@@ -2773,7 +2752,7 @@
         "autonomous agent",
         "local",
         "ollama",
-        "open source"
+        "opensource"
       ],
       "newUntil": "2026-07-25T09:38:01.837Z"
     },
@@ -2790,7 +2769,7 @@
         "3d website",
         "cinematic",
         "no-code",
-        "ai builder"
+        "ai"
       ],
       "newUntil": "2026-07-25T09:38:01.837Z"
     },
@@ -2874,7 +2853,7 @@
       "category": "social",
       "tags": [
         "random chat",
-        "video chat",
+        "video-chat",
         "anonymous",
         "free"
       ],
@@ -2979,7 +2958,7 @@
         "tokens",
         "llm proxy",
         "mcp",
-        "open source"
+        "opensource"
       ],
       "newUntil": "2026-10-03T22:22:52.592Z"
     },
@@ -3002,8 +2981,7 @@
       "category": "content",
       "tags": [
         "ai",
-        "content",
-        "professional"
+        "content"
       ],
       "categories": [
         "content",
@@ -3148,8 +3126,7 @@
       "category": "dev",
       "tags": [
         "no-code",
-        "dev",
-        "professional"
+        "dev"
       ],
       "newUntil": "2026-10-03T22:22:52.592Z"
     },
@@ -3187,7 +3164,8 @@
       "url": "https://www.oxaam.com/",
       "category": "shopping",
       "tags": [
-        "security"
+        "shopping",
+        "subscriptions"
       ],
       "newUntil": "2026-10-03T22:22:52.592Z"
     },
@@ -3209,8 +3187,7 @@
       "url": "https://abacus.ai/",
       "category": "ai-agents",
       "tags": [
-        "ai",
-        "professional"
+        "ai"
       ],
       "newUntil": "2026-10-03T22:22:52.592Z"
     },
@@ -3340,7 +3317,9 @@
       "url": "https://clarifyyourbrain.com/#offer",
       "category": "self-improvement",
       "tags": [
-        "professional"
+        "obsidian",
+        "notes",
+        "paid"
       ],
       "newUntil": "2026-10-03T22:22:52.592Z"
     },
@@ -3473,7 +3452,7 @@
       "category": "design-resources",
       "tags": [
         "design",
-        "free"
+        "freemium"
       ],
       "newUntil": "2026-10-03T22:22:52.592Z"
     },
@@ -3517,19 +3496,26 @@
       "url": "https://hura.huralya.com/",
       "category": "self-improvement",
       "tags": [
-        "security"
+        "mental-health",
+        "crypto",
+        "journaling"
       ],
       "newUntil": "2026-10-03T22:22:52.592Z"
     },
     {
       "name": "ArtStudio.com",
-      "description": "UNVERIFIED: Could not confirm what this domain actually hosts. A similarly named digital painting/photo-editing app, ArtStudio Pro, is published by Lucky Clan at luckyclan.com — not this domain. Verify the site's actual content before relying on this listing.",
+      "description": "Art studio website at artstudio.com — not the ArtStudio Pro painting app (luckyclan.com). Does not fit a tool category, so it is held under Other.",
       "url": "https://www.artstudio.com/",
-      "category": "design",
+      "category": "other",
       "tags": [
+        "art",
         "design"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "other",
+        "design"
+      ]
     },
     {
       "name": "LibertAI",
@@ -3634,9 +3620,8 @@
       "url": "https://www.framer.com/",
       "category": "website-builders",
       "tags": [
-        "web",
         "design",
-        "nocode",
+        "no-code",
         "ai",
         "freemium"
       ],
@@ -3670,13 +3655,14 @@
     },
     {
       "name": "StreamUFC",
-      "description": "UNVERIFIED: Could not load this site's content or find reliable independent coverage. The name suggests an unofficial UFC streaming site; unlicensed sports-stream sites commonly carry malicious ads and scam redirects. Official viewing is via UFC Fight Pass or regional broadcasters. Verify before relying on this listing.",
+      "description": "Free UFC streaming, run through a Discord community (per the curator). Unlicensed streams carry copyright and malware risk — use an ad-blocker and never install anything it offers. Official viewing: Paramount+ in the US (since 2026) or UFC Fight Pass elsewhere.",
       "url": "https://streamufc.com/",
       "category": "streaming",
       "tags": [
         "sports",
         "ufc",
-        "streaming"
+        "streaming",
+        "discord"
       ],
       "newUntil": "2026-12-30T00:00:00.000Z"
     },
@@ -3710,7 +3696,7 @@
     },
     {
       "name": "MiroFish",
-      "description": "Open-source multi-agent swarm-intelligence prediction engine (incubated by Shanda Group, built on CAMEL-AI's OASIS) - upload seed material such as news or reports and it simulates thousands of AI agents on social-platform environments to produce a prediction report. Self-hosted; you supply your own LLM API.",
+      "description": "Open-source multi-agent swarm-intelligence prediction engine (incubated by Shanda Group, built on CAMEL-AI's OASIS) - upload seed material such as news or reports and it simulates thousands of AI agents on social-platform environments to produce a prediction report. Self-hosted; you supply your own LLM API. Official site is mirofish.ai; mirofish.homes, mirofish.my and mirofish.co.in are NOT official (per the project's FAQ).",
       "url": "https://github.com/666ghj/MiroFish",
       "category": "ai-agents",
       "tags": [
@@ -3719,19 +3705,6 @@
         "simulation",
         "prediction",
         "opensource"
-      ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
-    },
-    {
-      "name": "MiroFish Homes",
-      "description": "UNVERIFIED AFFILIATION: Hosted web app for MiroFish-style scenario simulation (chat, round-based persona reactions). The domain is brand new and no official statement confirms the open-source MiroFish team runs it, although listings link their GitHub repo. Do not upload confidential documents; self-host the GitHub project if you need control over your data.",
-      "url": "https://mirofish.homes/",
-      "category": "ai-agents",
-      "tags": [
-        "ai",
-        "agents",
-        "simulation",
-        "prediction"
       ],
       "newUntil": "2026-12-30T00:00:00.000Z"
     },
@@ -3795,7 +3768,6 @@
         "study",
         "linux",
         "free",
-        "security",
         "opensource"
       ],
       "newUntil": "2026-12-30T00:00:00.000Z"
@@ -3890,7 +3862,7 @@
     },
     {
       "name": "CreatorIQ India Rate Guide",
-      "description": "UNVERIFIED: This page could not be loaded and no independent coverage was found, so its content is unconfirmed (presumably an India influencer rate guide). Not confirmed to be related to the US enterprise platform CreatorIQ.com. Verify before relying on it.",
+      "description": "Indian Instagram influencer rate guide for 2026 — rate ranges across 6 follower tiers and ~49 niches, generated by the site's own rate calculator. Figures differ noticeably from other India rate guides, so treat them as a ballpark. Affiliation with the US platform CreatorIQ.com is not confirmed.",
       "url": "https://creatoriq.in/rates/india-guide",
       "category": "content",
       "tags": [
