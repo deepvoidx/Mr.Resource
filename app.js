@@ -437,6 +437,128 @@
       });
   }
 
+  // ── Feedback box ─────────────────────────────────────────────
+  var FB_CATS = [['idea', '\uD83D\uDCA1 Idea / suggestion'], ['bug', '\uD83D\uDC1E Bug / something broken'], ['tool', '\uD83D\uDEE0 Problem with a tool'], ['other', '\uD83D\uDCAC Other']];
+
+  function fbRateLimit() {                          // 3 messages per 10 minutes per browser (server must enforce its own)
+    var key = 'mr_fb_rl', now = Date.now(), data;
+    try { data = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { data = null; }
+    if (!data || now > data.reset) data = { count: 0, reset: now + 600000 };
+    if (data.count >= 3) return { ok: false, msg: 'You have sent a few messages already — please try again in ' + Math.ceil((data.reset - now) / 60000) + ' minute(s).' };
+    data.count++;
+    try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+    return { ok: true };
+  }
+
+  function fbClean(s, max, multiline) {
+    s = String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+    s = multiline ? s.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n') : s.replace(/\s+/g, ' ');
+    return s.trim().slice(0, max);
+  }
+
+  function buildFeedbackModal() {
+    if (document.getElementById('fb-overlay')) return;
+    var overlay = document.createElement('div');
+    overlay.id = 'fb-overlay';
+    overlay.className = 'modal-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Send feedback');
+    var opts = FB_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('');
+    overlay.innerHTML =
+      '<div class="modal-box" id="fb-modal">' +
+        '<button class="modal-close" id="fb-close" aria-label="Close">\u00d7</button>' +
+        '<div class="modal-title">Send Feedback</div>' +
+        '<div class="modal-sub">Found a bug, have an idea, or a tool that needs fixing? Tell the developer. Please don\u2019t include personal details \u2014 feedback is stored in a public repository.</div>' +
+        '<div id="fb-form">' +
+          '<div class="modal-field"><label class="modal-label" for="fb-cat">Type</label><select class="modal-input" id="fb-cat">' + opts + '</select></div>' +
+          '<div class="modal-field"><label class="modal-label" for="fb-msg">Your message</label>' +
+            '<textarea class="modal-input" id="fb-msg" rows="5" maxlength="1000" placeholder="What should be improved or fixed?"></textarea>' +
+            '<div class="modal-err" id="fb-msg-err"></div><div class="fb-counter" id="fb-counter">0 / 1000</div></div>' +
+          '<div class="modal-field"><label class="modal-label" for="fb-name">Name <span style="opacity:.6">(optional)</span></label>' +
+            '<input class="modal-input" type="text" id="fb-name" maxlength="40" autocomplete="off"/></div>' +
+          '<div class="fb-hp" aria-hidden="true"><label>Leave this empty<input type="text" id="fb-hp" tabindex="-1" autocomplete="off"/></label></div>' +
+          '<div class="modal-err" id="fb-global-err"></div>' +
+          '<div class="modal-actions">' +
+            '<button class="modal-submit" id="fb-submit">Send</button>' +
+            '<button class="modal-cancel" id="fb-cancel">Cancel</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="modal-success" id="fb-success"><div class="modal-success-icon">\u2713</div><div class="modal-success-text">Thank you! Your feedback has been sent.</div></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeFeedbackModal(); });
+    document.getElementById('fb-cancel').addEventListener('click', closeFeedbackModal);
+    document.getElementById('fb-close').addEventListener('click', closeFeedbackModal);
+    document.getElementById('fb-submit').addEventListener('click', handleFeedback);
+    document.getElementById('fb-msg').addEventListener('input', function () {
+      document.getElementById('fb-counter').textContent = this.value.length + ' / 1000';
+    });
+    overlay.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFeedbackModal();
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) handleFeedback();   // plain Enter = new line in the message box
+    });
+  }
+
+  var fbOpener = null;
+  function openFeedbackModal() {
+    buildFeedbackModal();
+    fbOpener = document.activeElement;
+    document.getElementById('fb-form').style.display = '';
+    document.getElementById('fb-success').style.display = 'none';
+    ['fb-msg', 'fb-name', 'fb-hp'].forEach(function (id) { document.getElementById(id).value = ''; });
+    document.getElementById('fb-counter').textContent = '0 / 1000';
+    document.getElementById('fb-msg-err').textContent = '';
+    document.getElementById('fb-global-err').textContent = '';
+    var sb = document.getElementById('fb-submit'); sb.disabled = false; sb.textContent = 'Send';
+    document.getElementById('fb-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { var m = document.getElementById('fb-msg'); if (m) m.focus(); }, 80);
+  }
+
+  function closeFeedbackModal() {
+    var o = document.getElementById('fb-overlay');
+    if (o) o.classList.remove('open');
+    document.body.style.overflow = '';
+    if (fbOpener && fbOpener.focus) setTimeout(function () { fbOpener.focus(); }, 50);
+  }
+
+  function handleFeedback() {
+    var msgEl = document.getElementById('fb-msg'), errEl = document.getElementById('fb-msg-err'), gErr = document.getElementById('fb-global-err');
+    var btn = document.getElementById('fb-submit');
+    if (btn.disabled) return;
+    errEl.textContent = ''; gErr.textContent = ''; msgEl.classList.remove('error');
+    var message = fbClean(msgEl.value, 1000, true);
+    var name = fbClean(document.getElementById('fb-name').value, 40, false);
+    var cat = document.getElementById('fb-cat').value;
+    if (!FB_CATS.some(function (c) { return c[0] === cat; })) cat = 'other';
+    if (message.length < 10) { errEl.textContent = 'Please write at least 10 characters.'; msgEl.classList.add('error'); return; }
+    if (document.getElementById('fb-hp').value) {                      // honeypot filled = bot: pretend success, send nothing
+      document.getElementById('fb-form').style.display = 'none'; document.getElementById('fb-success').style.display = ''; return;
+    }
+    var rl = fbRateLimit(); if (!rl.ok) { gErr.textContent = rl.msg; return; }
+    if (!WORKER_URL) { gErr.textContent = 'Feedback is not configured yet. Try again soon.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending\u2026';
+    fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'feedback', category: cat, message: message, name: name, hp: '' })
+    })
+      .then(function (r) {
+        if (r.status === 429) throw new Error('Too many messages \u2014 please try again later.');
+        if (!r.ok) throw new Error('Could not send feedback right now. Please try again later.');
+        document.getElementById('fb-form').style.display = 'none';
+        document.getElementById('fb-success').style.display = '';
+        setTimeout(closeFeedbackModal, 2500);
+      })
+      .catch(function (err) {
+        gErr.textContent = err.message || 'Could not send feedback right now. Please try again later.';
+        btn.disabled = false; btn.textContent = 'Send';
+      });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.js-fb-open'), function (b) { b.addEventListener('click', openFeedbackModal); });
+
   // ── Build a single card ──────────────────────────────────────
   function buildCard(tool, color) {
     var toolIndex = allTools.indexOf(tool);
@@ -474,20 +596,30 @@
     var descEl = document.createElement('div');
     descEl.className = 'tool-desc';
     var rawDesc = String(tool.description || '');
-    var warnM = /^\s*(?:\u26A0\uFE0F?\s*)?SECURITY WARNING\s*:\s*/i.exec(rawDesc);
-    if (warnM) {                                   // flagged tool: Warning tag + visually distinct warning text
-      var wb = document.createElement('span');
-      wb.className = 'warn-badge'; wb.textContent = '\u26A0 Warning'; wb.title = 'Flagged tool \u2014 read the warning before visiting';
-      nameEl.appendChild(wb);
-      card.classList.add('is-warn'); descEl.classList.add('is-warn');
-      descEl.textContent = rawDesc.slice(warnM[0].length);
+    var warnText = '', warnLabel = 'Warning';
+    if (tool.warning) {                            // editable warning (admin): text + optional custom label
+      warnText = String(tool.warning);
+      if (tool.warningLabel) warnLabel = String(tool.warningLabel).slice(0, 16);
     } else {
-      descEl.textContent = rawDesc;
-      if (rawDesc) descEl.title = rawDesc;
+      var warnM = /^\s*(?:\u26A0\uFE0F?\s*)?SECURITY WARNING\s*:\s*/i.exec(rawDesc);   // legacy: warning stored inside the description
+      if (warnM) { warnText = rawDesc.slice(warnM[0].length); rawDesc = ''; }
     }
+    descEl.textContent = rawDesc;
+    if (rawDesc) descEl.title = rawDesc;
 
     card.appendChild(nameEl);
-    card.appendChild(descEl);
+    if (warnText) {
+      var wb = document.createElement('span');
+      wb.className = 'warn-badge'; wb.textContent = '\u26A0 ' + warnLabel; wb.title = 'Flagged tool \u2014 read the warning before visiting';
+      nameEl.appendChild(wb);
+      card.classList.add('is-warn');
+    }
+    if (rawDesc || !warnText) card.appendChild(descEl);
+    if (warnText) {
+      var warnEl = document.createElement('div');
+      warnEl.className = 'tool-warn'; warnEl.setAttribute('role', 'note'); warnEl.textContent = warnText;
+      card.appendChild(warnEl);
+    }
 
     if (tool.url) {
       var domain = tool.url.replace(/https?:\/\//, '').split('/')[0];

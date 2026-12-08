@@ -222,7 +222,8 @@
     },
     {
       "name": "ChatGPT Pro (Unofficial)",
-      "description": "SECURITY WARNING: Unverified third-party Chinese mirror site claiming to offer ChatGPT Pro access — not affiliated with OpenAI. Flagged by multiple security vendors (34/100 trust score). Do not enter credentials or personal data.",
+      "description": "Third-party site claiming ChatGPT Pro access; unaffiliated with OpenAI",
+      "warning": "Unverified third-party Chinese mirror site claiming to offer ChatGPT Pro access — not affiliated with OpenAI. Flagged by multiple security vendors (34/100 trust score). Do not enter credentials or personal data.",
       "url": "https://chatgptplus.cn/",
       "category": "ai-assistants",
       "tags": [
@@ -3160,7 +3161,8 @@
     },
     {
       "name": "Oxaam",
-      "description": "SECURITY WARNING: Markets itself as an exam-prep/digital-services hub, but functions as a shared-account marketplace reselling access to premium subscriptions (Netflix, Claude Max, Perplexity Pro, etc.) via shared login credentials rather than your own account — likely breaches those services' terms, and Trustpilot has suppressed its rating for guideline violations.",
+      "description": "Exam-prep and digital-services hub that resells shared-account subscriptions",
+      "warning": "Markets itself as an exam-prep/digital-services hub, but functions as a shared-account marketplace reselling access to premium subscriptions (Netflix, Claude Max, Perplexity Pro, etc.) via shared login credentials rather than your own account — likely breaches those services' terms, and Trustpilot has suppressed its rating for guideline violations.",
       "url": "https://www.oxaam.com/",
       "category": "shopping",
       "tags": [
@@ -3492,7 +3494,8 @@
     },
     {
       "name": "Hura",
-      "description": "SECURITY WARNING: AI mental-health/journaling companion (mood tracking, therapy chat, breathing exercises) built by a gaming studio around its own ERC-20 token (LYA, Polygon) with 'blockchain-secured privacy' — it mixes sensitive mental-health data with a speculative crypto scheme. Exercise caution before entering personal health information.",
+      "description": "AI mental-health and journaling companion built around its own crypto token",
+      "warning": "AI mental-health/journaling companion (mood tracking, therapy chat, breathing exercises) built by a gaming studio around its own ERC-20 token (LYA, Polygon) with 'blockchain-secured privacy' — it mixes sensitive mental-health data with a speculative crypto scheme. Exercise caution before entering personal health information.",
       "url": "https://hura.huralya.com/",
       "category": "self-improvement",
       "tags": [
@@ -3629,7 +3632,8 @@
     },
     {
       "name": "CineHD (cinehd.cc)",
-      "description": "SECURITY WARNING: Unofficial free movie/TV streaming aggregator with unclear content licensing. Security scanners rate the CineHD family of domains as poor-trust or suspicious, and related mirrors push APK downloads and aggressive redirects. If you visit, use an ad-blocker, never install an APK or browser extension it offers, and enter no personal data.",
+      "description": "Unofficial free movie and TV streaming aggregator",
+      "warning": "Unofficial free movie/TV streaming aggregator with unclear content licensing. Security scanners rate the CineHD family of domains as poor-trust or suspicious, and related mirrors push APK downloads and aggressive redirects. If you visit, use an ad-blocker, never install an APK or browser extension it offers, and enter no personal data.",
       "url": "https://cinehd.cc/",
       "category": "streaming",
       "tags": [
@@ -3642,7 +3646,8 @@
     },
     {
       "name": "CineHD (cinehd.dev)",
-      "description": "SECURITY WARNING: Mirror of the CineHD streaming brand that promotes unverified Android APK downloads. Scanners flag it high-risk, its domain is very recent (registered July 2026) and one security review reports redirects to fake downloaders and phishing offers. Browser-only with an ad-blocker at most; never install the APK.",
+      "description": "Mirror of the CineHD streaming brand that promotes APK downloads",
+      "warning": "Mirror of the CineHD streaming brand that promotes unverified Android APK downloads. Scanners flag it high-risk, its domain is very recent (registered July 2026) and one security review reports redirects to fake downloaders and phishing offers. Browser-only with an ad-blocker at most; never install the APK.",
       "url": "https://cinehd.dev/",
       "category": "streaming",
       "tags": [
@@ -3668,7 +3673,8 @@
     },
     {
       "name": "OSIRIS",
-      "description": "SECURITY WARNING: Open-source (MIT) browser OSINT dashboard — 3D globe with live flights, satellites, CCTV, quakes and markets, plus 21 RECON lookup tools. Anonymous operator, promotes a Solana/Pump.fun $OSIRIS token, one scanner rates the domain suspicious, and RECON lookups send your targets to the project's server. View-only use is fine; enter no sensitive targets.",
+      "description": "Open-source browser OSINT dashboard with a 3D globe and RECON lookup tools",
+      "warning": "Open-source (MIT) browser OSINT dashboard — 3D globe with live flights, satellites, CCTV, quakes and markets, plus 21 RECON lookup tools. Anonymous operator, promotes a Solana/Pump.fun $OSIRIS token, one scanner rates the domain suspicious, and RECON lookups send your targets to the project's server. View-only use is fine; enter no sensitive targets.",
       "url": "https://osirisai.live/",
       "category": "public-knowledge",
       "tags": [
