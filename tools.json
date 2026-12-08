@@ -43,6 +43,14 @@
       "color": "#f97316"
     },
     {
+      "id": "design-resources",
+      "label": "Design Assets & Resources",
+      "short": "Assets",
+      "icon": "🗃️",
+      "color": "#c2410c",
+      "description": "Raw materials for designers: free PNG/vector/logo libraries, PSD mockups, fonts, LUTs, templates and cinematic stills for reference. Software you design WITH goes in Design; AI that generates the picture goes in Image Generation."
+    },
+    {
       "id": "writing",
       "label": "Writing & AI Tools",
       "short": "Writing",
@@ -69,6 +77,14 @@
       "short": "Education",
       "icon": "🎓",
       "color": "#84cc16"
+    },
+    {
+      "id": "self-improvement",
+      "label": "Productivity & Self-Improvement",
+      "short": "Self-Improvement",
+      "icon": "🧠",
+      "color": "#14b8a6",
+      "description": "Tools for focus, thinking and personal systems: mental-model libraries, study/focus timers, note-system templates, fitness and wellbeing programmes. If the goal is learning a subject, use Learning & Education."
     },
     {
       "id": "ai-detection",
@@ -99,13 +115,6 @@
       "color": "#64748b"
     },
     {
-      "id": "professional",
-      "label": "Professional Tools",
-      "short": "Professional",
-      "icon": "💼",
-      "color": "#0f766e"
-    },
-    {
       "id": "fun",
       "label": "Fun & Games",
       "short": "Fun",
@@ -125,6 +134,14 @@
       "short": "Utilities",
       "icon": "🔧",
       "color": "#0284c7"
+    },
+    {
+      "id": "shopping",
+      "label": "Shopping & Marketplaces",
+      "short": "Shopping",
+      "icon": "🛒",
+      "color": "#a16207",
+      "description": "Stores, marketplaces and buying aids: bookstores, price comparison and shopping assistants. Entries must be real merchants or buying tools; shared-account resellers need a warning prefix."
     },
     {
       "id": "prompt",
@@ -177,8 +194,8 @@
     },
     {
       "id": "seo-analytics",
-      "label": "seo-analytics",
-      "short": "seo-analytics",
+      "label": "SEO & Analytics",
+      "short": "SEO",
       "icon": "📈",
       "color": "#16a34a"
     }
@@ -260,15 +277,11 @@
       "name": "Character AI",
       "description": "Chat, roleplay, and build custom AI characters and personas — immersive creative storytelling and interactive fiction platform",
       "url": "https://character.ai/",
-      "category": "ai-assistants",
+      "category": "social",
       "tags": [
         "ai",
         "chatbot",
         "fun"
-      ],
-      "categories": [
-        "ai-assistants",
-        "social"
       ]
     },
     {
@@ -324,15 +337,15 @@
       "name": "SEO Studio",
       "description": "Suite of AI-powered SEO tools — keyword research, meta-tag generators, SERP analysis, and on-page optimisation utilities for marketers and content creators",
       "url": "https://seostudio.tools/",
-      "category": "content",
+      "category": "seo-analytics",
       "tags": [
         "ai",
         "directory",
         "content"
       ],
       "categories": [
-        "content",
-        "seo-analytics"
+        "seo-analytics",
+        "content"
       ]
     },
     {
@@ -344,10 +357,6 @@
         "ai",
         "directory",
         "free"
-      ],
-      "categories": [
-        "ai-directories",
-        "ai-assistants"
       ]
     },
     {
@@ -414,7 +423,7 @@
       "name": "Clipdrop",
       "description": "AI image editing suite by Stability AI",
       "url": "https://clipdrop.co/",
-      "category": "design",
+      "category": "utilities",
       "tags": [
         "ai",
         "creative",
@@ -422,15 +431,15 @@
         "design"
       ],
       "categories": [
-        "design",
-        "utilities"
+        "utilities",
+        "design"
       ]
     },
     {
       "name": "Pixelcut",
       "description": "AI image editor with magic object remover",
       "url": "https://www.pixelcut.ai/",
-      "category": "image-gen",
+      "category": "utilities",
       "tags": [
         "ai",
         "creative",
@@ -438,24 +447,20 @@
         "free"
       ],
       "categories": [
-        "image-gen",
-        "utilities"
+        "utilities",
+        "image-gen"
       ]
     },
     {
       "name": "Adobe BG Remover",
       "description": "Remove image backgrounds instantly for free",
       "url": "https://express.adobe.com/tools/remove-background/",
-      "category": "design",
+      "category": "utilities",
       "tags": [
         "ai",
         "creative",
         "image",
         "free"
-      ],
-      "categories": [
-        "design",
-        "utilities"
       ]
     },
     {
@@ -652,11 +657,15 @@
       "name": "MyInstants",
       "description": "Instant sound effects soundboard",
       "url": "https://www.myinstants.com/",
-      "category": "audio",
+      "category": "fun",
       "tags": [
         "free",
         "audio",
         "fun"
+      ],
+      "categories": [
+        "fun",
+        "audio"
       ]
     },
     {
@@ -754,7 +763,7 @@
       "name": "ShareAE",
       "description": "Free After Effects project templates",
       "url": "https://www.shareae.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -765,7 +774,7 @@
       "name": "Mixkit",
       "description": "Free stock video footage, music, sound effects, and motion graphic templates for video creators and content producers",
       "url": "https://www.mixkit.co/",
-      "category": "content",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -773,16 +782,16 @@
         "video"
       ],
       "categories": [
-        "content",
-        "design",
-        "audio"
+        "design-resources",
+        "audio",
+        "content"
       ]
     },
     {
       "name": "FreeFaces",
       "description": "Curated free font gallery",
       "url": "https://www.freefaces.gallery",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -793,7 +802,7 @@
       "name": "FreshLUTs",
       "description": "Free color grading LUT packs for video",
       "url": "https://www.freshluts.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -804,7 +813,7 @@
       "name": "WorldVectorLogo",
       "description": "Company and brand SVG logos free download",
       "url": "https://worldvectorlogo.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -908,8 +917,7 @@
       ],
       "categories": [
         "research",
-        "study",
-        "ai-assistants"
+        "study"
       ]
     },
     {
@@ -952,10 +960,6 @@
         "ai",
         "study",
         "free"
-      ],
-      "categories": [
-        "study",
-        "ai-assistants"
       ]
     },
     {
@@ -984,10 +988,6 @@
         "ai",
         "study",
         "free"
-      ],
-      "categories": [
-        "study",
-        "ai-assistants"
       ]
     },
     {
@@ -999,10 +999,6 @@
         "ai",
         "detection",
         "free"
-      ],
-      "categories": [
-        "ai-detection",
-        "security"
       ]
     },
     {
@@ -1060,23 +1056,19 @@
       "name": "HumanizeAI",
       "description": "Rewrite AI-generated text to sound natural",
       "url": "https://www.humanizeai.pro",
-      "category": "writing",
+      "category": "ai-detection",
       "tags": [
         "ai",
         "writing",
         "humanizer",
         "free"
-      ],
-      "categories": [
-        "writing",
-        "ai-detection"
       ]
     },
     {
       "name": "QuillBot Humanizer",
       "description": "Paraphrase and humanize AI content",
       "url": "https://quillbot.com/ai-humanizer",
-      "category": "writing",
+      "category": "ai-detection",
       "tags": [
         "ai",
         "writing",
@@ -1084,8 +1076,8 @@
         "free"
       ],
       "categories": [
-        "writing",
-        "ai-detection"
+        "ai-detection",
+        "writing"
       ]
     },
     {
@@ -1155,10 +1147,6 @@
         "ai",
         "dev",
         "code"
-      ],
-      "categories": [
-        "dev",
-        "ai-assistants"
       ]
     },
     {
@@ -1170,6 +1158,10 @@
         "dev",
         "code",
         "free"
+      ],
+      "categories": [
+        "dev",
+        "study"
       ]
     },
     {
@@ -1249,7 +1241,6 @@
       ],
       "categories": [
         "content",
-        "streaming",
         "fun"
       ]
     },
@@ -1257,32 +1248,24 @@
       "name": "EyeCannndy",
       "description": "Curated archive of cinematic movie stills and colour palettes — visual inspiration for filmmakers, directors of photography, and designers",
       "url": "https://eyecannndy.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "content",
         "creative",
         "movies",
         "design"
-      ],
-      "categories": [
-        "design",
-        "streaming"
       ]
     },
     {
       "name": "Film-Grab",
       "description": "High-quality movie screenshot archive organised by film — reference for cinematography, colour grading, and visual storytelling",
       "url": "https://film-grab.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "content",
         "movies",
         "design",
         "free"
-      ],
-      "categories": [
-        "design",
-        "streaming"
       ]
     },
     {
@@ -1424,23 +1407,19 @@
       "name": "Darebee",
       "description": "Free science-based fitness programmes, illustrated workout plans, challenges, and nutrition guides — thousands of exercises requiring no gym equipment",
       "url": "https://darebee.com/",
-      "category": "study",
+      "category": "self-improvement",
       "tags": [
         "fun",
         "free",
         "fitness",
         "exercise"
-      ],
-      "categories": [
-        "study",
-        "fun"
       ]
     },
     {
       "name": "CleanPNG",
       "description": "Transparent PNG downloads large library",
       "url": "https://cleanpng.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -1451,7 +1430,7 @@
       "name": "SimilarPNG",
       "description": "Find visually similar PNG images",
       "url": "https://similarpng.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -1462,7 +1441,7 @@
       "name": "PNGWing",
       "description": "Free PNG clip art millions of images",
       "url": "https://pngwing.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -1473,7 +1452,7 @@
       "name": "PNGEgg",
       "description": "High-quality transparent PNGs",
       "url": "https://pngegg.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -1484,7 +1463,7 @@
       "name": "PNGImg",
       "description": "Large transparent PNG database",
       "url": "https://pngimg.com",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "free",
         "creative",
@@ -1578,10 +1557,6 @@
         "pdf",
         "free",
         "design"
-      ],
-      "categories": [
-        "utilities",
-        "professional"
       ]
     },
     {
@@ -1613,15 +1588,11 @@
       "name": "Happenstance AI",
       "description": "AI-powered relationship and networking intelligence",
       "url": "https://happenstance.ai/",
-      "category": "professional",
+      "category": "career-&-jobs",
       "tags": [
         "professional",
         "ai",
         "networking"
-      ],
-      "categories": [
-        "professional",
-        "ai-assistants"
       ]
     },
     {
@@ -1699,16 +1670,15 @@
       "name": "Google Antigravity",
       "description": "Google's free agent-first IDE — spawn and orchestrate multiple autonomous AI agents across editor, terminal, and browser to plan, code, test, and deploy complex software tasks; supports Gemini, Claude, and GPT models",
       "url": "https://antigravity.google/",
-      "category": "dev",
+      "category": "ai-agents",
       "tags": [
         "ai",
         "dev",
         "free"
       ],
       "categories": [
-        "dev",
-        "ai-assistants",
-        "ai-agents"
+        "ai-agents",
+        "dev"
       ]
     },
     {
@@ -1836,15 +1806,15 @@
       "name": "Iran Cost Ticker",
       "description": "Real-time cost and economic data tracker for Iran",
       "url": "https://iran-cost-ticker.com/",
-      "category": "research",
+      "category": "public-knowledge",
       "tags": [
         "research",
         "economics",
         "free"
       ],
       "categories": [
-        "research",
-        "public-knowledge"
+        "public-knowledge",
+        "research"
       ]
     },
     {
@@ -1894,7 +1864,7 @@
       "name": "Opencode",
       "description": "Open-source AI coding agent for terminal, desktop, and IDE workflows with multi-model support, LSP context, parallel sessions, and shareable links.",
       "url": "https://opencode.ai/",
-      "category": "dev",
+      "category": "ai-agents",
       "tags": [
         "ai",
         "dev",
@@ -1902,9 +1872,8 @@
         "open-source"
       ],
       "categories": [
-        "dev",
-        "ai-assistants",
-        "ai-agents"
+        "ai-agents",
+        "dev"
       ]
     },
     {
@@ -2046,16 +2015,14 @@
       ],
       "categories": [
         "dev",
-        "research",
-        "study",
-        "professional"
+        "study"
       ]
     },
     {
       "name": "Ishahirx",
       "description": "A personal tech and cybersecurity-focused website featuring portfolio content, beginner-friendly cybersecurity resources, practical projects, and career-oriented learning material.",
       "url": "https://www.itshahirx.com/",
-      "category": "research",
+      "category": "study",
       "tags": [
         "cybersecurity",
         "portfolio",
@@ -2068,9 +2035,8 @@
         "content"
       ],
       "categories": [
-        "research",
         "study",
-        "professional"
+        "security"
       ]
     },
     {
@@ -2116,10 +2082,6 @@
         "free",
         "opensource",
         "memory",
-        "research"
-      ],
-      "categories": [
-        "dev",
         "research"
       ]
     },
@@ -2243,7 +2205,7 @@
       "name": "TinyFish",
       "description": "AI web agent infrastructure — describe a task in plain English and TinyFish navigates live websites, logs in, extracts data, and automates workflows at scale via API",
       "url": "https://www.tinyfish.ai/",
-      "category": "dev",
+      "category": "ai-agents",
       "tags": [
         "ai",
         "dev",
@@ -2251,15 +2213,15 @@
         "agents"
       ],
       "categories": [
-        "dev",
-        "ai-agents"
+        "ai-agents",
+        "dev"
       ]
     },
     {
       "name": "GoatCounter",
       "description": "Privacy-friendly, open-source website analytics — no cookies, GDPR compliant, shows page views, countries, referrers and visit times. Free for personal use.",
       "url": "https://www.goatcounter.com/",
-      "category": "dev",
+      "category": "seo-analytics",
       "tags": [
         "dev",
         "free",
@@ -2269,8 +2231,8 @@
         "analytics"
       ],
       "categories": [
-        "dev",
-        "seo-analytics"
+        "seo-analytics",
+        "dev"
       ]
     },
     {
@@ -2313,7 +2275,7 @@
       "name": "Google AI Studio",
       "description": "Browser-based playground for Google's Gemini models — test prompts, tune parameters, generate API keys, and export production-ready code. Free to use.",
       "url": "https://aistudio.google.com/welcome",
-      "category": "ai-assistants",
+      "category": "dev",
       "tags": [
         "ai",
         "dev",
@@ -2323,8 +2285,8 @@
         "prompts"
       ],
       "categories": [
-        "ai-assistants",
-        "dev"
+        "dev",
+        "ai-assistants"
       ]
     },
     {
@@ -2349,7 +2311,7 @@
       "name": "Google Labs",
       "description": "Google's experimental AI playground — explore and try early-stage AI experiments across creativity, productivity and generative media before they become mainstream products",
       "url": "https://labs.google/lll/en",
-      "category": "design",
+      "category": "ai-directories",
       "tags": [
         "ai",
         "free",
@@ -2358,8 +2320,8 @@
         "experimental"
       ],
       "categories": [
-        "design",
-        "ai-agents"
+        "ai-directories",
+        "design"
       ]
     },
     {
@@ -2379,15 +2341,15 @@
       "name": "Sansad TV",
       "description": "India's official parliamentary TV channel — live Parliament sessions, Lok Sabha & Rajya Sabha debates, committees, and public affairs programming",
       "url": "https://sansadtv.nic.in/",
-      "category": "india",
+      "category": "public-knowledge",
       "tags": [
         "india",
         "news",
         "free"
       ],
       "categories": [
-        "india",
-        "public-knowledge"
+        "public-knowledge",
+        "india"
       ],
       "newUntil": "2026-05-22T11:09:22.194Z"
     },
@@ -2462,14 +2424,13 @@
       "name": "NVIDIA NemoClaw",
       "description": "NVIDIA's open-source security stack for deploying sandboxed, always-on AI agents — installs NVIDIA OpenShell runtime in one command, adding privacy controls, policy enforcement, and lifecycle management to OpenClaw agent deployments",
       "url": "https://www.nvidia.com/en-us/ai/nemoclaw/",
-      "category": "dev",
+      "category": "ai-agents",
       "tags": [
         "ai",
         "legal",
         "professional"
       ],
       "categories": [
-        "dev",
         "ai-agents",
         "security"
       ],
@@ -2592,7 +2553,7 @@
       "name": "National Digital Library of India",
       "description": "India's largest free digital learning repository — 90M+ academic resources including books, papers, theses, and journals from thousands of institutions",
       "url": "https://www.ndl.gov.in/",
-      "category": "india",
+      "category": "research",
       "tags": [
         "india",
         "study",
@@ -2601,9 +2562,9 @@
         "free"
       ],
       "categories": [
-        "india",
+        "research",
         "study",
-        "research"
+        "india"
       ],
       "newUntil": "2026-07-25T09:38:01.837Z"
     },
@@ -2617,25 +2578,21 @@
         "career",
         "hiring"
       ],
-      "categories": [
-        "career-&-jobs",
-        "professional"
-      ],
       "newUntil": "2026-07-25T09:38:01.837Z"
     },
     {
       "name": "ChatGPT Codex",
       "description": "OpenAI's cloud-based AI coding agent — runs autonomously in a sandboxed environment to write, test, debug, and execute multi-file code tasks",
       "url": "https://chatgpt.com/codex/",
-      "category": "dev",
+      "category": "ai-agents",
       "tags": [
         "ai",
         "dev",
         "code"
       ],
       "categories": [
-        "dev",
-        "ai-agents"
+        "ai-agents",
+        "dev"
       ],
       "newUntil": "2026-07-25T09:38:01.837Z"
     },
@@ -2658,9 +2615,9 @@
     },
     {
       "name": "Google Pomelli",
-      "description": "Google Labs' experimental AI interior design assistant — describe a room or space and get AI-generated visual style concepts and decor suggestions",
+      "description": "Google Labs & DeepMind AI marketing tool — enter your website to build a 'Business DNA' (tone, colours, fonts), then generate on-brand social, ad and website campaign assets. Availability depends on supported countries.",
       "url": "https://labs.google.com/pomelli/",
-      "category": "design",
+      "category": "content",
       "tags": [
         "ai",
         "design",
@@ -2668,8 +2625,8 @@
         "free"
       ],
       "categories": [
-        "design",
-        "ai-assistants"
+        "content",
+        "design"
       ],
       "newUntil": "2026-07-25T09:38:01.837Z"
     },
@@ -2683,17 +2640,13 @@
         "agents",
         "automation"
       ],
-      "categories": [
-        "ai-agents",
-        "ai-assistants"
-      ],
       "newUntil": "2026-07-25T09:38:01.837Z"
     },
     {
       "name": "NCS Beta Cloud",
       "description": "India's National Career Service cloud portal — connects job seekers, employers, training partners, and career advisors under a single government platform",
       "url": "https://betacloud.ncs.gov.in/",
-      "category": "india",
+      "category": "career-&-jobs",
       "tags": [
         "india",
         "career",
@@ -2701,8 +2654,8 @@
         "free"
       ],
       "categories": [
-        "india",
-        "career-&-jobs"
+        "career-&-jobs",
+        "india"
       ],
       "newUntil": "2026-07-25T09:38:01.837Z"
     },
@@ -2710,7 +2663,7 @@
       "name": "Skill India Digital",
       "description": "India's official digital skills hub — free government-backed short courses, industry certifications, and job placement programmes across hundreds of sectors",
       "url": "https://www.skillindiadigital.gov.in/home",
-      "category": "india",
+      "category": "study",
       "tags": [
         "india",
         "study",
@@ -2718,8 +2671,8 @@
         "free"
       ],
       "categories": [
-        "india",
-        "study"
+        "study",
+        "india"
       ],
       "newUntil": "2026-07-25T09:38:01.837Z"
     },
@@ -2793,10 +2746,10 @@
       "name": "Jules by Google",
       "description": "Google's async AI coding agent — assign a GitHub issue and Jules clones your repo into a secure cloud VM, writes code, fixes bugs, and opens pull requests while you do other things. Free tier: 15 tasks/day. Paid tiers via Google AI Pro/Ultra. Powered by Gemini 3.1 Pro.",
       "url": "https://jules.google.com/session",
-      "category": "dev",
+      "category": "ai-agents",
       "categories": [
-        "dev",
-        "ai-agents"
+        "ai-agents",
+        "dev"
       ],
       "tags": [
         "coding agent",
@@ -2862,11 +2815,11 @@
       "name": "Wispr Flow",
       "description": "AI voice dictation tool — speak naturally and get clean, polished text in any app 4x faster than typing; auto-removes filler words, adds punctuation, and adapts tone by context. Works in every app on Mac, Windows, iOS, and Android. HIPAA-ready, SOC 2 Type II compliant, supports 100+ languages including Hinglish.",
       "url": "https://wisprflow.ai/",
-      "category": "utilities",
+      "category": "audio",
       "categories": [
-        "utilities",
         "audio",
-        "writing"
+        "writing",
+        "utilities"
       ],
       "tags": [
         "voice to text",
@@ -2919,10 +2872,6 @@
       "description": "Free random video and text chat platform — connect instantly with strangers worldwide with no sign-up required; supports optional interest-tag matching, one-on-one video or text mode, and mobile browser access. 18+ only. Moderated with reporting tools.",
       "url": "https://umingle.com/",
       "category": "social",
-      "categories": [
-        "social",
-        "fun"
-      ],
       "tags": [
         "random chat",
         "video chat",
@@ -2935,24 +2884,28 @@
       "name": "Design Arena",
       "description": "Crowdsourced benchmark for AI-generated design — submit a prompt, see outputs from four AI models side-by-side, and vote on the best result. Community votes power live Elo-based leaderboards ranking w",
       "url": "https://www.designarena.ai/",
-      "category": "design",
+      "category": "ai-directories",
       "tags": [
         "ai benchmark",
         "design comparison",
         "elo ranking",
         "crowdsourced",
         "free"
+      ],
+      "categories": [
+        "ai-directories",
+        "design"
       ]
     },
     {
       "name": "Census of India",
       "description": "Official Government of India census data portal — access population tables, demographic statistics, and district/village-level data from the 2001 and 2011 censuses, with a searchable Digital Library, data API, and Population Finder covering 85+ indicators at sub-district and ward level.",
       "url": "https://censusindia.gov.in/census.website/en",
-      "category": "india",
+      "category": "public-knowledge",
       "categories": [
-        "india",
+        "public-knowledge",
         "research",
-        "public-knowledge"
+        "india"
       ],
       "tags": [
         "census",
@@ -2967,10 +2920,10 @@
       "name": "India.gov.in",
       "description": "National Portal of India — official single-window gateway to all central and state government services, schemes, laws, and public information; browsable by citizen segment (farmer, student, senior citizen, business) and sector, in multiple Indian languages.",
       "url": "https://www.india.gov.in/",
-      "category": "india",
+      "category": "public-knowledge",
       "categories": [
-        "india",
-        "public-knowledge"
+        "public-knowledge",
+        "india"
       ],
       "tags": [
         "government",
@@ -2999,10 +2952,10 @@
       "name": "Flash AI",
       "description": "AI shopping assistant — prepend flash.co/ before any product page URL to get an instant verdict aggregating expert reviews, YouTube, Reddit, and verified buyer signals. Also compares real-time prices across 15,000+ merchants. Founded by former Flipkart exec, backed by Blume Ventures. Also accessible at flash.co.",
       "url": "https://flash.tech/",
-      "category": "utilities",
+      "category": "shopping",
       "categories": [
-        "utilities",
-        "research"
+        "shopping",
+        "utilities"
       ],
       "tags": [
         "shopping",
@@ -3016,10 +2969,10 @@
       "name": "Headroom",
       "description": "Open-source context compression layer for AI agents — intelligently compresses tool outputs, logs, RAG chunks, files, and conversation history before they reach the LLM, cutting tokens by 60-95% with no quality loss. Available as a Python/TS library, drop-in proxy, or MCP server. Wraps Claude Code, Codex, Cursor, and more. 48k+ GitHub stars.",
       "url": "https://github.com/headroomlabs-ai/headroom",
-      "category": "dev",
+      "category": "ai-agents",
       "categories": [
-        "dev",
-        "ai-agents"
+        "ai-agents",
+        "dev"
       ],
       "tags": [
         "context compression",
@@ -3094,7 +3047,11 @@
         "audio",
         "content"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "video-gen",
+        "audio"
+      ]
     },
     {
       "name": "Google Trends",
@@ -3123,13 +3080,17 @@
         "video",
         "content"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "video-gen",
+        "content"
+      ]
     },
     {
       "name": "Vāgdhenu",
       "description": "Open-source, meter-aware Sanskrit śloka-to-chant text-to-speech system built by an IISc Bengaluru professor — paste a verse in any Indian script and hear it chanted",
       "url": "https://prathosh.in/vagdhenu/#app",
-      "category": "research",
+      "category": "audio",
       "tags": [
         "ai",
         "audio",
@@ -3138,19 +3099,29 @@
         "opensource",
         "free"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "audio",
+        "india",
+        "research"
+      ]
     },
     {
       "name": "Bhāgavata-VāNi",
       "description": "Free app for the complete Śrīmad Bhāgavatam (all 12 books) with synced AI chant audio and karaoke-style highlighting in 10 Indian scripts — works offline, no ads",
       "url": "https://bhagavatavani.com/",
-      "category": "india",
+      "category": "study",
       "tags": [
         "india",
         "audio",
         "free"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "study",
+        "audio",
+        "india"
+      ]
     },
     {
       "name": "Vāgbodhinī",
@@ -3164,7 +3135,11 @@
         "india",
         "free"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "study",
+        "india"
+      ]
     },
     {
       "name": "Make",
@@ -3188,25 +3163,21 @@
         "content",
         "social"
       ],
-      "categories": [
-        "content",
-        "seo-analytics"
-      ],
       "newUntil": "2026-10-04T23:33:43.541Z"
     },
     {
       "name": "Munch Studio",
       "description": "AI video repurposing platform — turns long-form videos and podcasts into captioned, platform-ready short clips for TikTok, Reels, and Shorts",
       "url": "https://www.munchstudio.com/",
-      "category": "video-gen",
+      "category": "content",
       "tags": [
         "ai",
         "video",
         "content"
       ],
       "categories": [
-        "video-gen",
-        "content"
+        "content",
+        "video-gen"
       ],
       "newUntil": "2026-10-04T23:15:02.443Z"
     },
@@ -3214,7 +3185,7 @@
       "name": "Oxaam",
       "description": "SECURITY WARNING: Markets itself as an exam-prep/digital-services hub, but functions as a shared-account marketplace reselling access to premium subscriptions (Netflix, Claude Max, Perplexity Pro, etc.) via shared login credentials rather than your own account — likely breaches those services' terms, and Trustpilot has suppressed its rating for guideline violations.",
       "url": "https://www.oxaam.com/",
-      "category": "utilities",
+      "category": "shopping",
       "tags": [
         "security"
       ],
@@ -3258,7 +3229,7 @@
       "name": "Cliphi",
       "description": "AI podcast and livestream clip maker — paste a video link to auto-detect highlights and generate captioned vertical clips with AI music",
       "url": "https://www.cliphi.com/",
-      "category": "video-gen",
+      "category": "content",
       "tags": [
         "ai",
         "video",
@@ -3266,8 +3237,8 @@
         "free"
       ],
       "categories": [
-        "video-gen",
-        "content"
+        "content",
+        "video-gen"
       ],
       "newUntil": "2026-10-04T23:15:19.956Z"
     },
@@ -3281,7 +3252,11 @@
         "fun",
         "free"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "fun",
+        "research"
+      ]
     },
     {
       "name": "FutureMe",
@@ -3341,7 +3316,11 @@
         "study",
         "free"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "study",
+        "self-improvement"
+      ]
     },
     {
       "name": "Hop.Earth",
@@ -3359,7 +3338,7 @@
       "name": "Clarify Your Brain",
       "description": "PAID PRODUCT ($27 one-time): An indie-made Obsidian vault template plus guide for using Claude as a personal knowledge/life-organization system. Not a standalone app — quality and support depend entirely on one independent creator.",
       "url": "https://clarifyyourbrain.com/#offer",
-      "category": "professional",
+      "category": "self-improvement",
       "tags": [
         "professional"
       ],
@@ -3380,45 +3359,61 @@
       "name": "BooksWagon",
       "description": "Indian online bookstore with a large catalog of new and used books shipped across India",
       "url": "https://www.bookswagon.com/",
-      "category": "india",
+      "category": "shopping",
       "tags": [
         "india",
         "books"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "shopping",
+        "india"
+      ]
     },
     {
       "name": "Crossword",
       "description": "Crossword Bookstores — one of India's largest book and stationery retail chains, with online shopping",
       "url": "https://www.crossword.in/",
-      "category": "india",
+      "category": "shopping",
       "tags": [
         "india",
         "books"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "shopping",
+        "india"
+      ]
     },
     {
       "name": "Clankart Books",
       "description": "Online marketplace for buying and selling books in India",
       "url": "https://www.clankart.com/books",
-      "category": "india",
+      "category": "shopping",
       "tags": [
         "india",
         "books"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "shopping",
+        "india"
+      ]
     },
     {
       "name": "MyPustak",
       "description": "Indian platform for buying, selling, and renting new and secondhand books",
       "url": "https://www.mypustak.com/",
-      "category": "india",
+      "category": "shopping",
       "tags": [
         "india",
         "books"
       ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
+      "newUntil": "2026-10-03T22:22:52.592Z",
+      "categories": [
+        "shopping",
+        "india"
+      ]
     },
     {
       "name": "God's Eye View",
@@ -3475,7 +3470,7 @@
       "name": "Creatoom",
       "description": "Library of free and premium PSD mockups for branding, packaging, and product presentations",
       "url": "https://creatoom.com/",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "design",
         "free"
@@ -3486,7 +3481,7 @@
       "name": "Unblast",
       "description": "Free design resources — mockups, fonts, icons, illustrations, and UI kits for designers",
       "url": "https://unblast.com/",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "design",
         "free"
@@ -3497,7 +3492,7 @@
       "name": "GoodMockups",
       "description": "Free high-quality PSD mockup templates for devices, packaging, and branding presentations",
       "url": "https://goodmockups.com/",
-      "category": "design",
+      "category": "design-resources",
       "tags": [
         "design",
         "free"
@@ -3520,7 +3515,7 @@
       "name": "Hura",
       "description": "SECURITY WARNING: Markets itself as an AI-powered mental health/journaling companion (mood tracking, therapy chat, breathing exercises), but is built by a gaming studio around its own ERC-20 cryptocurrency (LYA, on Polygon) with 'blockchain-secured privacy' — mixing sensitive mental-health data with a speculative crypto-monetization scheme. Exercise caution before entering personal health information.",
       "url": "https://hura.huralya.com/",
-      "category": "utilities",
+      "category": "self-improvement",
       "tags": [
         "security"
       ],
@@ -3752,7 +3747,11 @@
         "influencer",
         "paid"
       ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
+      "newUntil": "2026-12-30T00:00:00.000Z",
+      "categories": [
+        "ai-agents",
+        "content"
+      ]
     },
     {
       "name": "REA",
@@ -3781,7 +3780,11 @@
         "free",
         "beginner"
       ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
+      "newUntil": "2026-12-30T00:00:00.000Z",
+      "categories": [
+        "security",
+        "study"
+      ]
     },
     {
       "name": "Linux Journey",
@@ -3801,20 +3804,24 @@
       "name": "Study With Cat",
       "description": "Cozy Pomodoro study timer with an animated kitten, ambient sound, wallpapers and a task list; tasks and settings stay in your browser. Core timer is free; optional paid tiers (Rs 59 and Rs 99 per month via Razorpay) add extra cats, reports and shared rooms.",
       "url": "https://studywithcat.online/",
-      "category": "study",
+      "category": "self-improvement",
       "tags": [
         "study",
         "pomodoro",
         "productivity",
         "free"
       ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
+      "newUntil": "2026-12-30T00:00:00.000Z",
+      "categories": [
+        "self-improvement",
+        "study"
+      ]
     },
     {
       "name": "Mental Models Daily",
       "description": "365 mental models and cognitive biases explained in plain language with historical and business stories, a free daily model and a weekly podcast. Also sells books and a card deck. The site states its text is written with AI assistance and checked against published sources.",
       "url": "https://www.mentalmodelsdaily.com/",
-      "category": "study",
+      "category": "self-improvement",
       "tags": [
         "study",
         "mental-models",
@@ -3822,13 +3829,17 @@
         "podcast",
         "freemium"
       ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
+      "newUntil": "2026-12-30T00:00:00.000Z",
+      "categories": [
+        "self-improvement",
+        "study"
+      ]
     },
     {
       "name": "Mental Models (Interactive Course)",
       "description": "Free interactive course site by Alejandro Fernandez Camello - 77 courses and 598 lessons on mental models, from first principles to game theory, with worked examples and exercises across beginner to expert levels. MIT-licensed, no account needed.",
       "url": "https://mental-models.alejandrofernandezcamello.me/",
-      "category": "study",
+      "category": "self-improvement",
       "tags": [
         "study",
         "mental-models",
@@ -3836,26 +3847,34 @@
         "free",
         "opensource"
       ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
+      "newUntil": "2026-12-30T00:00:00.000Z",
+      "categories": [
+        "self-improvement",
+        "study"
+      ]
     },
     {
       "name": "Farnam Street: Mental Models",
       "description": "Farnam Street's guide to about 100 mental models across general thinking, physics and biology, systems, math, economics, military strategy and human judgment - free to read. The wider site also sells membership and books.",
       "url": "https://fs.blog/mental-models/",
-      "category": "study",
+      "category": "self-improvement",
       "tags": [
         "study",
         "mental-models",
         "decision-making",
         "reading"
       ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
+      "newUntil": "2026-12-30T00:00:00.000Z",
+      "categories": [
+        "self-improvement",
+        "study"
+      ]
     },
     {
       "name": "PriceMyReel",
       "description": "Free Instagram sponsorship rate calculator for Indian creators - enter views, niche, city tier and engagement to get a Reel, Carousel or Story rate; YouTube and LinkedIn calculators too. No signup. Output is a heuristic (base around Rs 0.90 per view), not a market quote.",
       "url": "https://pricemyreel.in/instagram-rate-calculator.html",
-      "category": "india",
+      "category": "content",
       "tags": [
         "india",
         "creator",
@@ -3863,20 +3882,28 @@
         "calculator",
         "free"
       ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
+      "newUntil": "2026-12-30T00:00:00.000Z",
+      "categories": [
+        "content",
+        "india"
+      ]
     },
     {
       "name": "CreatorIQ India Rate Guide",
       "description": "UNVERIFIED: This page could not be loaded and no independent coverage was found, so its content is unconfirmed (presumably an India influencer rate guide). Not confirmed to be related to the US enterprise platform CreatorIQ.com. Verify before relying on it.",
       "url": "https://creatoriq.in/rates/india-guide",
-      "category": "india",
+      "category": "content",
       "tags": [
         "india",
         "creator",
         "influencer",
         "rates"
       ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
+      "newUntil": "2026-12-30T00:00:00.000Z",
+      "categories": [
+        "content",
+        "india"
+      ]
     }
   ]
 }
