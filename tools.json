@@ -3492,7 +3492,7 @@
     },
     {
       "name": "Hura",
-      "description": "SECURITY WARNING: Markets itself as an AI-powered mental health/journaling companion (mood tracking, therapy chat, breathing exercises), but is built by a gaming studio around its own ERC-20 cryptocurrency (LYA, on Polygon) with 'blockchain-secured privacy' — mixing sensitive mental-health data with a speculative crypto-monetization scheme. Exercise caution before entering personal health information.",
+      "description": "SECURITY WARNING: AI mental-health/journaling companion (mood tracking, therapy chat, breathing exercises) built by a gaming studio around its own ERC-20 token (LYA, Polygon) with 'blockchain-secured privacy' — it mixes sensitive mental-health data with a speculative crypto scheme. Exercise caution before entering personal health information.",
       "url": "https://hura.huralya.com/",
       "category": "self-improvement",
       "tags": [
@@ -3668,7 +3668,7 @@
     },
     {
       "name": "OSIRIS",
-      "description": "SECURITY WARNING: Open-source (MIT) browser OSINT dashboard - 3D globe with live flights, satellites, CCTV, earthquakes, fires and markets, plus 21 RECON lookup tools. The operator is anonymous, the site promotes a Solana/Pump.fun $OSIRIS token, one scanner rates the domain suspicious, and RECON lookups send your targets to the project's server. View-only use is fine; do not enter sensitive targets and treat the token as a separate speculative asset, not part of the tool.",
+      "description": "SECURITY WARNING: Open-source (MIT) browser OSINT dashboard — 3D globe with live flights, satellites, CCTV, quakes and markets, plus 21 RECON lookup tools. Anonymous operator, promotes a Solana/Pump.fun $OSIRIS token, one scanner rates the domain suspicious, and RECON lookups send your targets to the project's server. View-only use is fine; enter no sensitive targets.",
       "url": "https://osirisai.live/",
       "category": "public-knowledge",
       "tags": [
@@ -3696,7 +3696,7 @@
     },
     {
       "name": "MiroFish",
-      "description": "Open-source multi-agent swarm-intelligence prediction engine (incubated by Shanda Group, built on CAMEL-AI's OASIS) - upload seed material such as news or reports and it simulates thousands of AI agents on social-platform environments to produce a prediction report. Self-hosted; you supply your own LLM API. Official site is mirofish.ai; mirofish.homes, mirofish.my and mirofish.co.in are NOT official (per the project's FAQ).",
+      "description": "Open-source multi-agent swarm-intelligence prediction engine (incubated by Shanda Group, built on CAMEL-AI's OASIS): upload news or reports and it simulates thousands of AI agents on social-platform environments to produce a prediction report. Self-hosted with your own LLM API. Official site is mirofish.ai; mirofish.homes, mirofish.my and mirofish.co.in are NOT official (per the project's FAQ).",
       "url": "https://github.com/666ghj/MiroFish",
       "category": "ai-agents",
       "tags": [

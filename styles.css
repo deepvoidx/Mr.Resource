@@ -571,3 +571,16 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
 .card[data-url],.fb,.tag-pill,.ca-btn,#topbtn,.sort-btn,#submit-btn,.modal-submit,.modal-cancel{
   touch-action:manipulation;
 }
+
+/* ── Fixed-size cards · 400-char descriptions · security Warning tag ── */
+.card{height:220px;box-sizing:border-box;}
+.tool-name{flex-wrap:nowrap;min-width:0;flex-shrink:0;}
+.tool-name-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.new-badge,.warn-badge{flex-shrink:0;white-space:nowrap;}
+.tool-desc{min-height:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+.tool-link{flex-shrink:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.card-actions{flex-shrink:0;}
+.warn-badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:0.6rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.45);font-family:'Syne',system-ui,sans-serif;}
+.card.is-warn{border-color:rgba(245,158,11,.35);}
+.tool-desc.is-warn{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-left:3px solid #f59e0b;border-radius:8px;padding:6px 8px;color:#e8cf9a;}
+@media(max-width:499px){.card{height:204px;}.tool-desc{-webkit-line-clamp:3;}.tool-desc.is-warn{display:block;color:#e8cf9a;}}

@@ -463,7 +463,7 @@
 
     var nameEl = document.createElement('div');
     nameEl.className = 'tool-name';
-    nameEl.textContent = tool.name;
+    var nameTxt = document.createElement('span'); nameTxt.className = 'tool-name-text'; nameTxt.textContent = tool.name; nameEl.appendChild(nameTxt);
     if (isNew) {
       var badge = document.createElement('span');
       badge.className = 'new-badge';
@@ -473,7 +473,18 @@
 
     var descEl = document.createElement('div');
     descEl.className = 'tool-desc';
-    descEl.textContent = tool.description || '';
+    var rawDesc = String(tool.description || '');
+    var warnM = /^\s*(?:\u26A0\uFE0F?\s*)?SECURITY WARNING\s*:\s*/i.exec(rawDesc);
+    if (warnM) {                                   // flagged tool: Warning tag + visually distinct warning text
+      var wb = document.createElement('span');
+      wb.className = 'warn-badge'; wb.textContent = '\u26A0 Warning'; wb.title = 'Flagged tool \u2014 read the warning before visiting';
+      nameEl.appendChild(wb);
+      card.classList.add('is-warn'); descEl.classList.add('is-warn');
+      descEl.textContent = rawDesc.slice(warnM[0].length);
+    } else {
+      descEl.textContent = rawDesc;
+      if (rawDesc) descEl.title = rawDesc;
+    }
 
     card.appendChild(nameEl);
     card.appendChild(descEl);
