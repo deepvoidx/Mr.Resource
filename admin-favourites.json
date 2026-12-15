@@ -65,5 +65,12 @@
       "k": "godprompter.com",
       "n": "GodPrompter"
     }
+  ],
+  "workspaces": [
+    {
+      "id": "w4e607b71df9a3446",
+      "name": "Developiing",
+      "tools": []
+    }
   ]
 }
