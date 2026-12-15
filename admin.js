@@ -148,7 +148,7 @@ function apiPut(path, content, sha, message) {
     if (!r.ok) return r.text().then(function(t){ throw new Error(r.status+': '+t); });
     // Any write to GitHub means a new commit → history is stale
     historyLoaded = false;
-    return r.json();
+    return r.json().then(function(j){ try { liveOwn(j && j.commit && j.commit.sha); } catch (e) {} return j; });
   });
 }
 
@@ -2274,30 +2274,33 @@ function wsFillBody(w, body) {
     cb.addEventListener('click', function(){ w.tools = w.tools.filter(function(f){ return !!byKey[f.k]; }); favSave(); renderWorkspaces(); });
     m.appendChild(sp); m.appendChild(cb); body.appendChild(m);
   }
-  if (w.links.length) {
-    var lw = document.createElement('div'); lw.className = 'ws-links';
-    var lb = document.createElement('div'); lb.className = 'ws-links-lbl'; lb.textContent = '🔗 Links'; lw.appendChild(lb);
-    w.links.forEach(function(l){
-      var href = safeHref(l.url); if (href === '#blocked') return;
-      var row = document.createElement('div'); row.className = 'ws-linkrow';
-      var a = document.createElement('a'); a.className = 'ws-link'; a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      var t = document.createElement('span'); t.className = 'ws-link-t'; t.textContent = l.title || toolHost(l.url);
-      var hs = document.createElement('span'); hs.className = 'ws-link-h'; hs.textContent = toolHost(l.url);
-      a.appendChild(t); if (l.title) a.appendChild(hs);
-      var ed = document.createElement('button'); ed.type = 'button'; ed.className = 'ws-lbtn'; ed.textContent = '✎'; ed.title = 'Edit link'; ed.setAttribute('aria-label', 'Edit link ' + (l.title || toolHost(l.url)));
-      ed.addEventListener('click', function(){ openWsLinkModal(w.id, l.id); });
-      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'ws-lbtn rm'; rm.textContent = '✕'; rm.title = 'Remove link'; rm.setAttribute('aria-label', 'Remove link ' + (l.title || toolHost(l.url)));
-      rm.addEventListener('click', function(){ w.links = w.links.filter(function(x){ return x.id !== l.id; }); favSave(); renderWorkspaces(); toast('Link removed', '✕'); });
-      row.appendChild(a); row.appendChild(ed); row.appendChild(rm); lw.appendChild(row);
-    });
-    body.appendChild(lw);
-  }
-  if (!items.length) {
-    var h = document.createElement('div'); h.className = 'ws-hint'; h.textContent = w.links.length ? 'No tools yet. Tap “＋ Add tools”.' : 'Nothing here yet. Use “＋ Add tools” or “＋ Link”.'; body.appendChild(h); return;
+  if (!items.length && !w.links.length) {
+    var h0 = document.createElement('div'); h0.className = 'ws-hint'; h0.textContent = 'Nothing here yet. Use “＋ Add tools” or “＋ Link”.'; body.appendChild(h0); return;
   }
   var grid = document.createElement('div'); grid.className = 'fav-grid';
+  w.links.forEach(function(l){ var lc = buildLinkCard(w, l); if (lc) grid.appendChild(lc); });
   items.forEach(function(t){ grid.appendChild(buildFavCard(t, w.id)); });
   body.appendChild(grid);
+  if (!items.length) { var h1 = document.createElement('div'); h1.className = 'ws-hint'; h1.textContent = 'No tools yet. Tap “＋ Add tools”.'; body.appendChild(h1); }
+}
+// Custom link (admin-only) shown as a card, same look as tool cards
+function buildLinkCard(w, l) {
+  var href = safeHref(l.url); if (href === '#blocked') return null;
+  var host = toolHost(l.url), label = l.title || host;
+  var card = document.createElement('div'); card.className = 'fcard fcard-custom';
+  card.style.setProperty('--ca', '#38bdf8');
+  card.setAttribute('data-url', href); card.setAttribute('role', 'link'); card.setAttribute('tabindex', '0');
+  var nameEl = document.createElement('div'); nameEl.className = 'fcard-name'; nameEl.textContent = label;
+  var tag = document.createElement('span'); tag.className = 'fcard-new'; tag.textContent = 'Link'; nameEl.appendChild(tag);
+  var desc = document.createElement('div'); desc.className = 'fcard-desc'; desc.textContent = l.url; desc.title = l.url;
+  var a = document.createElement('a'); a.className = 'fcard-link'; a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = host + ' \u2197';
+  var act = document.createElement('div'); act.className = 'fcard-actions';
+  function btn(txt, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fcard-btn' + (cls ? ' ' + cls : ''); b.textContent = txt; b.addEventListener('click', function(e){ e.stopPropagation(); fn(); }); act.appendChild(b); }
+  btn('\u2197\uFE0E Share', '', function(){ favShare(label, '', href); });
+  btn('\u270E Edit', '', function(){ openWsLinkModal(w.id, l.id); });
+  btn('\u2715 Remove', 'rm', function(){ w.links = w.links.filter(function(x){ return x.id !== l.id; }); favSave(); renderWorkspaces(); toast('Link removed', '\u2715'); });
+  card.appendChild(nameEl); card.appendChild(desc); card.appendChild(a); card.appendChild(act);
+  return card;
 }
 function wsCount(w) { var byKey = wsToolMap(), n = 0; w.tools.forEach(function(f){ if (byKey[f.k]) n++; }); return n; }
 function renderWorkspaces() {
@@ -2355,12 +2358,13 @@ function saveWsName() {
   var name = wsCleanName(inp.value);
   if (!name) { err.textContent = 'Please enter a name.'; return; }
   if (wsNameTaken(name, wsEditId)) { err.textContent = 'You already have a workspace with that name.'; return; }
+  var wasEdit = !!wsEditId;
   if (wsEditId) { var w = wsFind(wsEditId); if (!w) { closeWsNameModal(); return; } w.name = name; }
   else {
     if (workspaces.length >= 50) { err.textContent = 'You can have up to 50 workspaces.'; return; }
     var nw = { id:wsNewId(), name:name, tools:[], links:[] }; workspaces.push(nw); wsOpen[nw.id] = true;
   }
-  favSave(); closeWsNameModal(); renderWorkspaces(); toast(wsEditId ? 'Workspace renamed' : 'Workspace created', '🗂');
+  favSave(); closeWsNameModal(); renderWorkspaces(); toast(wasEdit ? 'Workspace name updated' : 'Workspace created', '🗂');
 }
 function openWsLinkModal(wid, lid) {
   var w = wsFind(wid); if (!w) return;
@@ -2571,7 +2575,7 @@ function startDeployPolling() {
   deployPollTimer = setInterval(function() {
     if (S.activeTab !== 'history') { stopDeployPolling(); return; }
     historyLoaded = false;
-    fetchHistory();
+    fetchHistory(true);
   }, DEPLOY_POLL_MS);
 }
 
@@ -2579,8 +2583,83 @@ function stopDeployPolling() {
   if (deployPollTimer) { clearInterval(deployPollTimer); deployPollTimer = null; }
 }
 
+// A message GitHub writes itself when files are dragged into its web UI ("Add files via upload", "Update app.js"…)
+var histFiles = Object.create(null);          // sha -> [{ f, s }] changed files (cached)
+function histIsGeneric(m) { return /via upload$/i.test(m) || /^(update|create|delete) [\w./-]+\.\w+$/i.test(m); }
+function histEnrich(commits) {
+  var todo = commits.filter(function(c){ var m = c.commit && c.commit.message ? c.commit.message.split('\n')[0] : ''; return c.sha && histIsGeneric(m) && !histFiles[c.sha]; }).slice(0, 12);
+  return Promise.all(todo.map(function(c){
+    return fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/commits/'+encodeURIComponent(c.sha), { headers:apiHeaders() })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ if (d && Array.isArray(d.files)) histFiles[c.sha] = d.files.slice(0, 200).map(function(x){ return { f:String(x.filename || '').slice(0, 120), s:String(x.status || '') }; }); })
+      .catch(function(){});
+  }));
+}
+function histHeadline(msg, files) {
+  if (!files || !files.length || !histIsGeneric(msg)) return { title:msg, sub:'' };
+  var st = {}; files.forEach(function(x){ st[x.s] = 1; });
+  var verb = (st.added && !st.modified && !st.removed && !st.renamed) ? 'Added' : (st.removed && !st.added && !st.modified && !st.renamed) ? 'Removed' : 'Updated';
+  var names = files.map(function(x){ return x.f; });
+  var shown = names.slice(0, 3).join(', ');
+  return { title: verb + (names.length > 3 ? ' ' + names.length + ' files: ' + shown + ' +' + (names.length - 3) + ' more' : ': ' + shown), sub:msg };
+}
+
+// ── Live deploy watcher: no manual refresh needed ──
+var live = { head:null, status:null, timer:0, busy:false, deployedFor:null, failedFor:null, own:null };
+function setDeployBadge(status) {
+  var badge = document.getElementById('deploy-status-badge'); if (!badge) return;
+  if (status === 'built') {
+    badge.innerHTML = '<span class="badge-dot" style="background:#10b981;box-shadow:0 0 5px #10b981;"></span> Live';
+    badge.className = 'deploy-badge live'; badge.style.display = 'inline-flex';
+  } else if (status === 'building' || status === 'queued') {
+    badge.innerHTML = '<span class="badge-dot deploy-dot-pulse" style="background:#f59e0b;"></span> Deploying…';
+    badge.className = 'deploy-badge building'; badge.style.display = 'inline-flex';
+  } else if (status === 'errored') {
+    badge.innerHTML = '<span class="badge-dot" style="background:#ef4444;"></span> Deploy Failed';
+    badge.className = 'deploy-badge failed'; badge.style.display = 'inline-flex';
+  } else { badge.style.display = 'none'; }
+}
+function liveSchedule(ms) { clearTimeout(live.timer); live.timer = setTimeout(liveCheck, ms); }
+function liveOwn(sha) { live.own = sha || null; liveSchedule(2500); }     // called after our own commit so the check runs right away
+function liveReloadPreview() {
+  var f = document.getElementById('site-preview-frame'), src = f && f.getAttribute('src');
+  if (src) { try { f.src = src; } catch (e) {} }
+}
+function liveCheck() {
+  if (!S.token || document.hidden || live.busy) { liveSchedule(15000); return; }
+  live.busy = true;
+  Promise.all([
+    fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/commits?per_page=1', { headers:apiHeaders() }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+    apiGetPagesDeployments()
+  ]).then(function(res){
+    var head = res[0] && res[0][0] && res[0][0].sha || null;
+    var b = res[1] && res[1][0] || null, st = b ? b.status : null;
+    var bc = b ? (typeof b.commit === 'string' ? b.commit : (b.commit && b.commit.sha) || null) : null;
+    if (!head) return;
+    setDeployBadge(st);
+    var wasBuilding = live.status === 'building' || live.status === 'queued';
+    var first = live.head === null;
+    var headChanged = !first && head !== live.head;
+    var deployed = st === 'built' && (bc ? (bc === head && live.deployedFor !== bc) : wasBuilding);
+    var failed = st === 'errored' && bc === head && live.failedFor !== bc;
+    if (first) { if (st === 'built' && bc) live.deployedFor = bc; if (st === 'errored') live.failedFor = bc; }
+    else {
+      if (headChanged && head !== live.own && !deployed) toast('New update detected', '🔄');
+      if (deployed) { live.deployedFor = bc || head; toast('Deployed — live now', '🚀'); liveReloadPreview(); }
+      else if (failed) { live.failedFor = bc; toast('Deploy failed — check History', '⚠️'); }
+      if (headChanged || deployed || failed) { historyLoaded = false; if (S.activeTab === 'history') fetchHistory(true); }
+    }
+    live.head = head; live.status = st;
+  }).catch(function(){}).then(function(){
+    live.busy = false;
+    liveSchedule(live.status === 'building' || live.status === 'queued' ? 5000 : 15000);
+  });
+}
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) liveSchedule(400); });
+liveSchedule(4000);
+
 function apiGetCommits() {
-  return fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/commits?path=tools.json&per_page=15',{
+  return fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/commits?per_page=20',{
     headers:apiHeaders()
   }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
 }
@@ -2594,11 +2673,11 @@ function apiGetPagesDeployments() {
     .catch(function(){ return null; });
 }
 
-function fetchHistory() {
+function fetchHistory(silent) {
   if (historyLoaded) return;
   var loading = document.getElementById('history-loading');
   var list    = document.getElementById('history-list');
-  loading.classList.remove('hidden'); list.classList.add('hidden');
+  if (!silent) { loading.classList.remove('hidden'); list.classList.add('hidden'); }
   if (!S.token) {
     list.innerHTML='<div class="empty-state"><div>Sign in first.</div></div>';
     loading.classList.add('hidden'); list.classList.remove('hidden');
@@ -2606,6 +2685,7 @@ function fetchHistory() {
   }
 
   Promise.all([apiGetCommits(), apiGetPagesDeployments()])
+    .then(function(results){ return histEnrich(results[0] || []).then(function(){ return results; }); })
     .then(function(results){
       var commits     = results[0] || [];
       var deployments = results[1];
@@ -2630,22 +2710,7 @@ function fetchHistory() {
       // updated_at = when the build finished; created_at = when it started
       var latestBuildTime   = latestBuild ? (latestBuild.updated_at || latestBuild.created_at || null) : null;
 
-      // ── Top-bar badge ──────────────────────────────────────────────────────
-      var badge = document.getElementById('deploy-status-badge');
-      if (badge) {
-        if (latestBuildStatus === 'built') {
-          badge.innerHTML = '<span class="badge-dot" style="background:#10b981;box-shadow:0 0 5px #10b981;"></span> Live';
-          badge.className = 'deploy-badge live'; badge.style.display = 'inline-flex';
-        } else if (latestBuildStatus === 'building' || latestBuildStatus === 'queued') {
-          badge.innerHTML = '<span class="badge-dot deploy-dot-pulse" style="background:#f59e0b;"></span> Deploying…';
-          badge.className = 'deploy-badge building'; badge.style.display = 'inline-flex';
-        } else if (latestBuildStatus === 'errored') {
-          badge.innerHTML = '<span class="badge-dot" style="background:#ef4444;"></span> Deploy Failed';
-          badge.className = 'deploy-badge failed'; badge.style.display = 'inline-flex';
-        } else {
-          badge.style.display = 'none';
-        }
-      }
+      setDeployBadge(latestBuildStatus);
 
       // ── Auto-poll while a build is in progress, stop once settled ──────────
       if (latestBuildStatus === 'building' || latestBuildStatus === 'queued') {
@@ -2660,6 +2725,7 @@ function fetchHistory() {
         var sha    = (c.sha||'').slice(0,7);
         var fullSha= c.sha||'';
         var msg    = c.commit&&c.commit.message ? c.commit.message.split('\n')[0] : '';
+        var hl = histHeadline(msg, histFiles[c.sha]);
         var author = c.commit&&c.commit.author ? c.commit.author.name : '';
         // DD/MM/YY HH:MM format
         var date = '';
@@ -2718,7 +2784,8 @@ function fetchHistory() {
           '<div class="deploy-dot'+(depStatus==='building'?' deploy-dot-pulse':'')+'" title="'+dotTitle+'" style="width:8px;height:8px;border-radius:50%;background:'+dotColor+';flex-shrink:0;margin-top:6px;'+(depStatus==='live'?'box-shadow:0 0 6px '+dotColor+';':'')+'"></div>'+
           '<a href="'+safeHref(c.html_url||'#')+'" target="_blank" rel="noopener noreferrer" class="history-sha">'+esc(sha)+'</a>'+
           '<div style="flex:1;min-width:0;">'+
-            '<div class="history-msg">'+esc(msg)+'</div>'+
+            '<div class="history-msg">'+esc(hl.title)+'</div>'+
+            (hl.sub ? '<div class="history-meta" style="opacity:.7;">GitHub message: '+esc(hl.sub)+'</div>' : '')+
             '<div class="history-meta">'+
               '<span class="history-author">'+esc(author)+'</span>'+
               '&nbsp;·&nbsp;'+esc(date)+
