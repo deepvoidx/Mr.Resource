@@ -30,6 +30,7 @@
       buildFlatView();
       buildSortControls();
       buildSubmitBtn();
+      buildHelpBtn();
       apply(false);
     })
     .catch(function () {
@@ -289,6 +290,60 @@
     btn.setAttribute('aria-label', 'Suggest a tool');
     document.body.appendChild(btn);
     btn.addEventListener('click', openSubmitModal);
+  }
+
+  // ── Help (?) floating button + Help & Feedback modal ─────────
+  function buildHelpBtn() {
+    if (document.getElementById('help-btn')) return;
+    var btn = document.createElement('button');
+    btn.id = 'help-btn'; btn.type = 'button';
+    btn.title = 'Help & feedback'; btn.textContent = '?';
+    btn.setAttribute('aria-label', 'Help and feedback'); btn.setAttribute('aria-haspopup', 'dialog');
+    document.body.appendChild(btn);
+    btn.addEventListener('click', openHelpModal);
+  }
+  function buildHelpModal() {
+    if (document.getElementById('help-overlay')) return;
+    var o = document.createElement('div');
+    o.id = 'help-overlay'; o.className = 'modal-overlay';
+    o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Help and feedback');
+    o.innerHTML =
+      '<div class="modal-box" id="help-modal" tabindex="-1">' +
+        '<button class="modal-close" id="help-close" aria-label="Close">\u00d7</button>' +
+        '<div class="modal-title">Help &amp; Feedback</div>' +
+        '<div class="modal-sub">A quick guide to Mr. Resource.</div>' +
+        '<ul class="help-list">' +
+          '<li><span class="help-ic">\uD83D\uDD0D</span><span><b>Search</b>Type a tool or category name; results update as you type.</span></li>' +
+          '<li><span class="help-ic">\uD83C\uDFF7\uFE0F</span><span><b>Categories &amp; quick filters</b>Tap a category button or a #tag to narrow the list.</span></li>' +
+          '<li><span class="help-ic">\u2195\uFE0F</span><span><b>Sort</b>Switch between Default, A \u2192 Z and Recently Added.</span></li>' +
+          '<li><span class="help-ic">\uD83D\uDD17</span><span><b>Open &amp; share</b>Tap a card to open the tool, or use Share to send it to someone.</span></li>' +
+          '<li><span class="help-ic">\uFF0B</span><span><b>Suggest a tool</b>The + button sends a tool to the developer for review.</span></li>' +
+        '</ul>' +
+        '<div class="modal-actions">' +
+          '<button class="modal-submit" id="help-fb">\uD83D\uDCAC Send feedback</button>' +
+          '<button class="modal-cancel" id="help-cancel">Close</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(o);
+    o.addEventListener('click', function (e) { if (e.target === o) closeHelpModal(); });
+    document.getElementById('help-close').addEventListener('click', function () { closeHelpModal(); });
+    document.getElementById('help-cancel').addEventListener('click', function () { closeHelpModal(); });
+    document.getElementById('help-fb').addEventListener('click', function () { closeHelpModal(true); openFeedbackModal(); });
+    o.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeHelpModal(); });
+  }
+  var helpOpener = null;
+  function openHelpModal() {
+    buildHelpModal();
+    helpOpener = document.activeElement;
+    document.getElementById('help-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { var el = document.getElementById('help-modal'); if (el) el.focus({ preventScroll: true }); }, 80);
+  }
+  function closeHelpModal(skipFocus) {
+    var o = document.getElementById('help-overlay');
+    if (o) o.classList.remove('open');
+    document.body.style.overflow = '';
+    if (!skipFocus && helpOpener && helpOpener.focus) setTimeout(function () { helpOpener.focus(); }, 50);
   }
 
   // ── Submit modal ─────────────────────────────────────────────

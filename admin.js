@@ -1987,6 +1987,7 @@ var workspaces = [];            // [{ id, name, tools:[{k,n}] }] — purpose-bas
 var wsOpen = Object.create(null);
 var wsEditId = null;            // null = creating, else id being renamed
 var favPickWs = null;           // null = picker adds to favourites, else workspace id
+var wsLinkWs = null, wsLinkId = null;   // link modal: target workspace / link being edited
 
 // Stable identity for a tool: host + path of its URL (name if it has no URL)
 function favKey(tool) {
@@ -2019,6 +2020,19 @@ function wsNewId() {
   return 'w' + Array.prototype.map.call(a, function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
 }
 function wsCleanName(n) { return String(n == null ? '' : n).replace(/[\x00-\x1F\x7F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); }
+function wsCleanLinks(arr) {
+  var out = [], seen = Object.create(null);
+  if (!Array.isArray(arr)) return out;
+  arr.forEach(function(l){
+    if (!l || out.length >= 100) return;
+    var v = validateURL(String(l.url == null ? '' : l.url).slice(0, 500)); if (!v.ok) return;     // http/https only
+    var id = (typeof l.id === 'string' && /^[a-z0-9_-]{1,40}$/i.test(l.id)) ? l.id : wsNewId();
+    if (seen[id]) id = wsNewId();
+    seen[id] = true;
+    out.push({ id:id, title:String(l.title == null ? '' : l.title).replace(/[\x00-\x1F\x7F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60), url:v.url.slice(0, 500) });
+  });
+  return out;
+}
 function wsClean(arr) {
   var out = [], seen = Object.create(null);
   if (!Array.isArray(arr)) return out;
@@ -2028,7 +2042,7 @@ function wsClean(arr) {
     var id = (typeof w.id === 'string' && /^[a-z0-9_-]{1,40}$/i.test(w.id)) ? w.id : wsNewId();
     if (seen[id]) id = wsNewId();
     seen[id] = true;
-    out.push({ id:id, name:name, tools:favClean(w.tools).slice(0, 500) });
+    out.push({ id:id, name:name, tools:favClean(w.tools).slice(0, 500), links:wsCleanLinks(w.links) });
   });
   return out;
 }
@@ -2045,7 +2059,7 @@ function wsToggleTool(ws, tool) {              // returns true when the tool is 
   if (i === -1) { if (ws.tools.length >= 500) { toast('A workspace holds up to 500 tools', '⚠️'); return false; } ws.tools.push({ k:k, n:String(tool.name || '').slice(0, 100) }); favSave(); return true; }
   ws.tools.splice(i, 1); favSave(); return false;
 }
-function favPayload() { return { v:1, favourites:favs.map(function(f){ return { k:f.k, n:f.n }; }), workspaces:workspaces.map(function(w){ return { id:w.id, name:w.name, tools:w.tools.map(function(f){ return { k:f.k, n:f.n }; }) }; }) }; }
+function favPayload() { return { v:1, favourites:favs.map(function(f){ return { k:f.k, n:f.n }; }), workspaces:workspaces.map(function(w){ return { id:w.id, name:w.name, tools:w.tools.map(function(f){ return { k:f.k, n:f.n }; }), links:w.links.map(function(l){ return { id:l.id, title:l.title, url:l.url }; }) }; }) }; }
 var FAV_FILE = 'admin-favourites.json';
 var favRemote = { sha:null, state:'unknown' };        // unknown | ok | missing | error
 var favPushT = 0, favPushing = false, favDirty = false, favRetries = 0;
@@ -2260,8 +2274,26 @@ function wsFillBody(w, body) {
     cb.addEventListener('click', function(){ w.tools = w.tools.filter(function(f){ return !!byKey[f.k]; }); favSave(); renderWorkspaces(); });
     m.appendChild(sp); m.appendChild(cb); body.appendChild(m);
   }
+  if (w.links.length) {
+    var lw = document.createElement('div'); lw.className = 'ws-links';
+    var lb = document.createElement('div'); lb.className = 'ws-links-lbl'; lb.textContent = '🔗 Links'; lw.appendChild(lb);
+    w.links.forEach(function(l){
+      var href = safeHref(l.url); if (href === '#blocked') return;
+      var row = document.createElement('div'); row.className = 'ws-linkrow';
+      var a = document.createElement('a'); a.className = 'ws-link'; a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      var t = document.createElement('span'); t.className = 'ws-link-t'; t.textContent = l.title || toolHost(l.url);
+      var hs = document.createElement('span'); hs.className = 'ws-link-h'; hs.textContent = toolHost(l.url);
+      a.appendChild(t); if (l.title) a.appendChild(hs);
+      var ed = document.createElement('button'); ed.type = 'button'; ed.className = 'ws-lbtn'; ed.textContent = '✎'; ed.title = 'Edit link'; ed.setAttribute('aria-label', 'Edit link ' + (l.title || toolHost(l.url)));
+      ed.addEventListener('click', function(){ openWsLinkModal(w.id, l.id); });
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'ws-lbtn rm'; rm.textContent = '✕'; rm.title = 'Remove link'; rm.setAttribute('aria-label', 'Remove link ' + (l.title || toolHost(l.url)));
+      rm.addEventListener('click', function(){ w.links = w.links.filter(function(x){ return x.id !== l.id; }); favSave(); renderWorkspaces(); toast('Link removed', '✕'); });
+      row.appendChild(a); row.appendChild(ed); row.appendChild(rm); lw.appendChild(row);
+    });
+    body.appendChild(lw);
+  }
   if (!items.length) {
-    var h = document.createElement('div'); h.className = 'ws-hint'; h.textContent = 'No tools in this workspace yet. Tap “＋ Add tools”.'; body.appendChild(h); return;
+    var h = document.createElement('div'); h.className = 'ws-hint'; h.textContent = w.links.length ? 'No tools yet. Tap “＋ Add tools”.' : 'Nothing here yet. Use “＋ Add tools” or “＋ Link”.'; body.appendChild(h); return;
   }
   var grid = document.createElement('div'); grid.className = 'fav-grid';
   items.forEach(function(t){ grid.appendChild(buildFavCard(t, w.id)); });
@@ -2286,9 +2318,11 @@ function renderWorkspaces() {
     var nm = document.createElement('span'); nm.className = 'ws-name'; nm.textContent = w.name; nm.title = w.name;
     var bd = document.createElement('span'); bd.className = 'ws-badge'; bd.textContent = wsCount(w);
     tg.appendChild(nm); tg.appendChild(bd);
+    if (w.links.length) { var lbg = document.createElement('span'); lbg.className = 'ws-badge'; lbg.textContent = '🔗 ' + w.links.length; lbg.title = w.links.length + ' link(s)'; tg.appendChild(lbg); }
     var act = document.createElement('div'); act.className = 'ws-actions';
     function mk(label, cls, aria, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm ' + cls; b.textContent = label; b.setAttribute('aria-label', aria + ' ' + w.name); b.addEventListener('click', fn); act.appendChild(b); }
     mk('＋ Add tools', 'btn-primary', 'Add tools to', function(){ favPickWs = w.id; openFavPicker(); });
+    mk('＋ Link', 'btn-ghost', 'Add link to', function(){ openWsLinkModal(w.id, null); });
     mk('Rename', 'btn-ghost', 'Rename', function(){ openWsNameModal(w.id); });
     mk('Delete', 'btn-danger', 'Delete', function(){
       if (!confirm('Delete workspace "' + w.name + '"? The tools stay in the catalogue and in your favourites.')) return;
@@ -2324,10 +2358,42 @@ function saveWsName() {
   if (wsEditId) { var w = wsFind(wsEditId); if (!w) { closeWsNameModal(); return; } w.name = name; }
   else {
     if (workspaces.length >= 50) { err.textContent = 'You can have up to 50 workspaces.'; return; }
-    var nw = { id:wsNewId(), name:name, tools:[] }; workspaces.push(nw); wsOpen[nw.id] = true;
+    var nw = { id:wsNewId(), name:name, tools:[], links:[] }; workspaces.push(nw); wsOpen[nw.id] = true;
   }
   favSave(); closeWsNameModal(); renderWorkspaces(); toast(wsEditId ? 'Workspace renamed' : 'Workspace created', '🗂');
 }
+function openWsLinkModal(wid, lid) {
+  var w = wsFind(wid); if (!w) return;
+  wsLinkWs = wid; wsLinkId = lid || null;
+  var l = null; if (lid) w.links.forEach(function(x){ if (x.id === lid) l = x; });
+  document.getElementById('ws-link-title').textContent = l ? 'Edit link' : 'Add link to “' + w.name + '”';
+  document.getElementById('ws-link-name').value = l ? l.title : '';
+  document.getElementById('ws-link-url').value = l ? l.url : '';
+  document.getElementById('ws-link-err').textContent = '';
+  document.getElementById('ws-link-modal').classList.remove('hidden');
+  setTimeout(function(){ document.getElementById(l ? 'ws-link-name' : 'ws-link-url').focus(); }, 60);
+}
+function closeWsLinkModal() { document.getElementById('ws-link-modal').classList.add('hidden'); wsLinkWs = null; wsLinkId = null; }
+function saveWsLink() {
+  var w = wsFind(wsLinkWs), err = document.getElementById('ws-link-err'); if (!w) { closeWsLinkModal(); return; }
+  var title = String(document.getElementById('ws-link-name').value || '').replace(/[\x00-\x1F\x7F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  var v = validateURL(document.getElementById('ws-link-url').value);
+  if (!v.ok) { err.textContent = v.msg; return; }
+  if (wsLinkId) { w.links.forEach(function(x){ if (x.id === wsLinkId) { x.title = title; x.url = v.url.slice(0, 500); } }); }
+  else {
+    if (w.links.length >= 100) { err.textContent = 'A workspace holds up to 100 links.'; return; }
+    w.links.push({ id:wsNewId(), title:title, url:v.url.slice(0, 500) });
+  }
+  wsOpen[w.id] = true; favSave(); closeWsLinkModal(); renderWorkspaces(); toast('Link saved', '🔗');
+}
+document.getElementById('ws-link-cancel').addEventListener('click', closeWsLinkModal);
+document.getElementById('ws-link-save').addEventListener('click', saveWsLink);
+document.getElementById('ws-link-modal').addEventListener('click', function(e){ if (e.target === this) closeWsLinkModal(); });
+['ws-link-name', 'ws-link-url'].forEach(function(id){
+  document.getElementById(id).addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { e.preventDefault(); saveWsLink(); } else if (e.key === 'Escape') closeWsLinkModal();
+  });
+});
 document.getElementById('ws-new-btn').addEventListener('click', function(){ openWsNameModal(null); });
 document.getElementById('ws-name-cancel').addEventListener('click', closeWsNameModal);
 document.getElementById('ws-name-save').addEventListener('click', saveWsName);
@@ -2377,11 +2443,22 @@ function renderFavPicker() {
     if (sc > 0) rows.push({ t:t, s:sc, i:i });
   });
   if (favAddQ) rows.sort(byScoreThenName);
+  var pwSort = favPickWs ? wsFind(favPickWs) : null, nAdded = 0;
+  function azName(a, b) { return String(a.t.name || '').localeCompare(String(b.t.name || ''), undefined, { sensitivity:'base' }); }
+  if (pwSort) {                                   // workspace picker: already-added tools on top (A–Z), then the rest (A–Z, or by relevance while searching)
+    var added = [], rest = [];
+    rows.forEach(function(r){ (wsHas(pwSort, r.t) ? added : rest).push(r); });
+    added.sort(azName); if (!favAddQ) rest.sort(azName);
+    nAdded = added.length; rows = added.concat(rest);
+  }
   list.innerHTML = '';
   if (!rows.length) { list.innerHTML = '<div class="empty-state" style="padding:24px 10px;"><div>No tools found</div></div>'; return; }
   var frag = document.createDocumentFragment();
-  rows.forEach(function(r){
+  function sep(txt) { var d = document.createElement('div'); d.className = 'fav-pick-sep'; d.textContent = txt; frag.appendChild(d); }
+  rows.forEach(function(r, idx){
     var t = r.t;
+    if (pwSort && nAdded && idx === 0) sep('Already in this workspace (' + nAdded + ')');
+    if (pwSort && nAdded && idx === nAdded && rows.length > nAdded) sep(favAddQ ? 'Other matches' : 'All tools A–Z');
     var lbl = document.createElement('label'); lbl.className = 'fav-pick-row';
     var cb = document.createElement('input'); cb.type = 'checkbox';
     var pw = favPickWs ? wsFind(favPickWs) : null;
@@ -2449,8 +2526,8 @@ document.getElementById('fav-io-import').addEventListener('click', function(){
   favs = favClean(favs.concat(clean));
   cleanWs.forEach(function(iw){                       // merge by name: union the tools, otherwise add as a new workspace
     var ex = null; workspaces.forEach(function(w){ if (w.name.toLowerCase() === iw.name.toLowerCase()) ex = w; });
-    if (ex) ex.tools = favClean(ex.tools.concat(iw.tools)).slice(0, 500);
-    else if (workspaces.length < 50) workspaces.push({ id:wsNewId(), name:iw.name, tools:iw.tools });
+    if (ex) { ex.tools = favClean(ex.tools.concat(iw.tools)).slice(0, 500); var have = Object.create(null); ex.links.forEach(function(l){ have[l.url] = true; }); iw.links.forEach(function(l){ if (!have[l.url] && ex.links.length < 100) ex.links.push(l); }); }
+    else if (workspaces.length < 50) workspaces.push({ id:wsNewId(), name:iw.name, tools:iw.tools, links:iw.links });
   });
   favSave(); updateTabCounts(); renderFavourites(); renderTools(toolsSearchQ);
   favIoMsg('Imported — ' + (favs.length - before) + ' new favourite(s) (' + favs.length + ' total), ' + (workspaces.length - wsBefore) + ' new workspace(s).');

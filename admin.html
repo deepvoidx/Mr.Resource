@@ -440,6 +440,22 @@
   </div>
 </div>
 
+<!-- ── workspaces: add / edit custom link (admin only) ── -->
+<div class="modal-bg hidden" id="ws-link-modal">
+  <div class="modal-box" style="width:min(440px,100%);">
+    <div class="modal-title" id="ws-link-title">Add link</div>
+    <div style="display:grid;gap:12px;">
+      <div><label for="ws-link-name">Title <span style="opacity:.7">(optional)</span></label><input id="ws-link-name" type="text" maxlength="60" placeholder="e.g. Client brief" autocomplete="off" spellcheck="false"/></div>
+      <div><label for="ws-link-url">URL *</label><input id="ws-link-url" type="url" inputmode="url" maxlength="500" placeholder="https://…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"/></div>
+    </div>
+    <div id="ws-link-err" style="font-size:.76rem;min-height:16px;margin-top:6px;color:#f87171;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="ws-link-cancel" type="button">Cancel</button>
+      <button class="btn btn-primary" id="ws-link-save" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
 <!-- ── favourites: backup / restore ── -->
 <div class="modal-bg hidden" id="fav-io-modal">
   <div class="modal-box" style="width:min(520px,100%);">
