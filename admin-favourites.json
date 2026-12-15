@@ -95,7 +95,12 @@
     {
       "id": "w98bebe09e699d9d3",
       "name": "Creator",
-      "tools": [],
+      "tools": [
+        {
+          "k": "okara.ai/agent/influencer",
+          "n": "Okara Influencer Agent"
+        }
+      ],
       "links": []
     }
   ]
