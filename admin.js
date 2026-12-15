@@ -2604,6 +2604,73 @@ function histHeadline(msg, files) {
   return { title: verb + (names.length > 3 ? ' ' + names.length + ' files: ' + shown + ' +' + (names.length - 3) + ' more' : ': ' + shown), sub:msg };
 }
 
+// ── Lines-of-code counter (Home tab): every code file in the repo, refreshed automatically ──
+var LOC_EXT = /\.(html?|css|js|mjs|cjs|jsx|ts|tsx)$/i, LOC_CACHE_KEY = 'mr_loc_cache_v1', LOC_LAST_KEY = 'mr_loc_last_v1';
+var loc = { busy:false, again:false, total:null, shown:0, anim:0 };
+function locBlobLines(b64) {
+  var bin = atob(String(b64 || '').replace(/\s/g, '')), n = 0;
+  for (var i = 0; i < bin.length; i++) if (bin.charCodeAt(i) === 10) n++;
+  if (bin.length && bin.charCodeAt(bin.length - 1) !== 10) n++;
+  return n;
+}
+function locLoadCache() {
+  try { var o = JSON.parse(localStorage.getItem(LOC_CACHE_KEY) || '{}'), out = Object.create(null);
+    if (o && typeof o === 'object') Object.keys(o).forEach(function(k){ if (/^[0-9a-f]{40}$/.test(k) && typeof o[k] === 'number' && o[k] >= 0 && o[k] < 1e7) out[k] = o[k]; });
+    return out; } catch (e) { return Object.create(null); }
+}
+function locRender(total, files, prevTotal, partial) {
+  var numEl = document.getElementById('loc-num'), subEl = document.getElementById('loc-sub'), list = document.getElementById('loc-files');
+  if (!numEl) return;
+  var from = loc.shown, t0 = performance.now(), reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cancelAnimationFrame(loc.anim);
+  function step(now) {
+    var k = reduce ? 1 : Math.min(1, (now - t0) / 700), v = Math.round(from + (total - from) * (1 - Math.pow(1 - k, 3)));
+    numEl.textContent = v.toLocaleString(); loc.shown = v;
+    if (k < 1) loc.anim = requestAnimationFrame(step);
+  }
+  loc.anim = requestAnimationFrame(step);
+  var d = prevTotal == null ? 0 : total - prevTotal;
+  subEl.className = 'loc-sub' + (d > 0 ? ' up' : '');
+  subEl.textContent = 'across ' + files.length + ' code file' + (files.length === 1 ? '' : 's') + (d ? ' · ' + (d > 0 ? '+' : '\u2212') + Math.abs(d).toLocaleString() + ' since last time' : '') + (partial ? ' · some files could not be read' : '');
+  list.innerHTML = '';
+  files.slice().sort(function(a, b){ return b.n - a.n; }).forEach(function(f){
+    var r = document.createElement('div'); r.className = 'loc-row';
+    var a = document.createElement('span'); a.textContent = f.path; a.title = f.path;
+    var b = document.createElement('span'); b.textContent = f.n.toLocaleString();
+    r.appendChild(a); r.appendChild(b); list.appendChild(r);
+  });
+}
+function locRefresh() {
+  if (!S.token) return;
+  if (loc.busy) { loc.again = true; return; }
+  loc.busy = true;
+  var base = 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo, cache = locLoadCache(), fresh = Object.create(null), partial = false;
+  fetch(base + '/git/trees/' + encodeURIComponent(GH.branch) + '?recursive=1', { headers:apiHeaders() })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(t){
+      var files = (t.tree || []).filter(function(x){
+        return x.type === 'blob' && LOC_EXT.test(x.path) && !/(^|\/)node_modules\//.test(x.path) && !/\.min\.(js|css)$/i.test(x.path) && (x.size || 0) < 1500000 && /^[0-9a-f]{40}$/.test(x.sha);
+      });
+      return Promise.all(files.map(function(f){
+        if (cache[f.sha] != null) { fresh[f.sha] = cache[f.sha]; return { path:f.path, n:cache[f.sha] }; }
+        return fetch(base + '/git/blobs/' + f.sha, { headers:apiHeaders() })
+          .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function(b){ var n = locBlobLines(b.content); fresh[f.sha] = n; return { path:f.path, n:n }; })
+          .catch(function(){ partial = true; return null; });
+      }));
+    })
+    .then(function(res){
+      var files = res.filter(Boolean), total = files.reduce(function(a, f){ return a + f.n; }, 0);
+      var prev = loc.total;
+      if (prev == null) { try { var l = parseInt(localStorage.getItem(LOC_LAST_KEY), 10); if (l >= 0) prev = l; } catch (e) {} }
+      locRender(total, files, prev, partial);
+      loc.total = total;
+      try { if (!partial) localStorage.setItem(LOC_LAST_KEY, String(total)); localStorage.setItem(LOC_CACHE_KEY, JSON.stringify(fresh)); } catch (e) {}
+    })
+    .catch(function(){ var s = document.getElementById('loc-sub'); if (s && loc.total == null) s.textContent = 'Could not count lines right now.'; })
+    .then(function(){ loc.busy = false; if (loc.again) { loc.again = false; locRefresh(); } });
+}
+
 // ── Live deploy watcher: no manual refresh needed ──
 var live = { head:null, status:null, timer:0, busy:false, deployedFor:null, failedFor:null, own:null };
 function setDeployBadge(status) {
@@ -2642,12 +2709,12 @@ function liveCheck() {
     var headChanged = !first && head !== live.head;
     var deployed = st === 'built' && (bc ? (bc === head && live.deployedFor !== bc) : wasBuilding);
     var failed = st === 'errored' && bc === head && live.failedFor !== bc;
-    if (first) { if (st === 'built' && bc) live.deployedFor = bc; if (st === 'errored') live.failedFor = bc; }
+    if (first) { if (st === 'built' && bc) live.deployedFor = bc; if (st === 'errored') live.failedFor = bc; locRefresh(); }
     else {
       if (headChanged && head !== live.own && !deployed) toast('New update detected', '🔄');
       if (deployed) { live.deployedFor = bc || head; toast('Deployed — live now', '🚀'); liveReloadPreview(); }
       else if (failed) { live.failedFor = bc; toast('Deploy failed — check History', '⚠️'); }
-      if (headChanged || deployed || failed) { historyLoaded = false; if (S.activeTab === 'history') fetchHistory(true); }
+      if (headChanged || deployed || failed) { locRefresh(); historyLoaded = false; if (S.activeTab === 'history') fetchHistory(true); }
     }
     live.head = head; live.status = st;
   }).catch(function(){}).then(function(){
