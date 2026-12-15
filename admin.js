@@ -1982,6 +1982,11 @@ var FAV_KEY = 'mr_admin_favs_v1';
 var favs = [];
 var favsSearchQ = '';
 var favAddQ = '';
+var WS_KEY = 'mr_admin_ws_v1';
+var workspaces = [];            // [{ id, name, tools:[{k,n}] }] — purpose-based groups of tools
+var wsOpen = Object.create(null);
+var wsEditId = null;            // null = creating, else id being renamed
+var favPickWs = null;           // null = picker adds to favourites, else workspace id
 
 // Stable identity for a tool: host + path of its URL (name if it has no URL)
 function favKey(tool) {
@@ -2007,6 +2012,40 @@ function favClean(arr) {
   return out.slice(0, 2000);
 }
 function favLoad() { try { return favClean(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch (e) { return []; } }
+// Workspaces: storage is untrusted input — validate ids, names, tool lists and sizes
+function wsNewId() {
+  var a = new Uint8Array(8);
+  try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < 8; i++) a[i] = Math.floor(Math.random() * 256); }
+  return 'w' + Array.prototype.map.call(a, function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+}
+function wsCleanName(n) { return String(n == null ? '' : n).replace(/[\x00-\x1F\x7F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); }
+function wsClean(arr) {
+  var out = [], seen = Object.create(null);
+  if (!Array.isArray(arr)) return out;
+  arr.forEach(function(w){
+    if (!w || out.length >= 50) return;
+    var name = wsCleanName(w.name); if (!name) return;
+    var id = (typeof w.id === 'string' && /^[a-z0-9_-]{1,40}$/i.test(w.id)) ? w.id : wsNewId();
+    if (seen[id]) id = wsNewId();
+    seen[id] = true;
+    out.push({ id:id, name:name, tools:favClean(w.tools).slice(0, 500) });
+  });
+  return out;
+}
+function wsLoad() { try { return wsClean(JSON.parse(localStorage.getItem(WS_KEY) || '[]')); } catch (e) { return []; } }
+function wsFind(id) { for (var i = 0; i < workspaces.length; i++) if (workspaces[i].id === id) return workspaces[i]; return null; }
+function wsNameTaken(name, exceptId) {
+  var n = name.toLowerCase();
+  return workspaces.some(function(w){ return w.id !== exceptId && w.name.toLowerCase() === n; });
+}
+function wsHas(ws, tool) { var k = favKey(tool); return ws.tools.some(function(f){ return f.k === k; }); }
+function wsToggleTool(ws, tool) {              // returns true when the tool is now in the workspace
+  var k = favKey(tool), i = -1;
+  for (var j = 0; j < ws.tools.length; j++) if (ws.tools[j].k === k) { i = j; break; }
+  if (i === -1) { if (ws.tools.length >= 500) { toast('A workspace holds up to 500 tools', '⚠️'); return false; } ws.tools.push({ k:k, n:String(tool.name || '').slice(0, 100) }); favSave(); return true; }
+  ws.tools.splice(i, 1); favSave(); return false;
+}
+function favPayload() { return { v:1, favourites:favs.map(function(f){ return { k:f.k, n:f.n }; }), workspaces:workspaces.map(function(w){ return { id:w.id, name:w.name, tools:w.tools.map(function(f){ return { k:f.k, n:f.n }; }) }; }) }; }
 var FAV_FILE = 'admin-favourites.json';
 var favRemote = { sha:null, state:'unknown' };        // unknown | ok | missing | error
 var favPushT = 0, favPushing = false, favDirty = false, favRetries = 0;
@@ -2019,7 +2058,7 @@ function favPush() {
   if (!S.token || favRemote.state === 'unknown' || favRemote.state === 'error') { favStatus('Not synced to the repo — kept in this browser only.', true); return; }
   if (favPushing) { favDirty = true; return; }
   favPushing = true; favDirty = false;
-  var payload = { v:1, favourites:favs.map(function(f){ return { k:f.k, n:f.n }; }) };
+  var payload = favPayload();
   favStatus('Saving to the repo…');
   apiPut(FAV_FILE, payload, favRemote.sha, 'Update favourites')
     .then(function(res){ favRemote.sha = res.content.sha; favRemote.state = 'ok'; favRetries = 0; favStatus('Saved permanently in the repo ✓'); })
@@ -2035,7 +2074,7 @@ function favPush() {
 }
 function favSave() {
   var ok = true;
-  try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); localStorage.setItem(WS_KEY, JSON.stringify(workspaces)); }
   catch (e) { ok = false; toast('Could not save favourites in this browser — relying on the repo copy', '⚠️'); }
   clearTimeout(favPushT); favPushT = setTimeout(favPush, 1200);
   return ok;
@@ -2045,8 +2084,13 @@ function favLoadRemote() {
   return apiGet(FAV_FILE).then(function(d){
     favRemote.sha = d.sha; favRemote.state = 'ok';
     favs = favClean(d.content && d.content.favourites);
-    try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {}
+    var needPush = false;
+    if (d.content && Array.isArray(d.content.workspaces)) workspaces = wsClean(d.content.workspaces);
+    else if (workspaces.length) needPush = true;       // older repo file has no workspaces yet: keep the local ones and publish them
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); localStorage.setItem(WS_KEY, JSON.stringify(workspaces)); } catch (e) {}
     favStatus('Saved permanently in the repo ✓');
+    if (needPush) favPush();
+    renderFavourites();
   }).catch(function(e){
     if (/^404/.test(String(e.message))) {
       favRemote.state = 'missing';
@@ -2055,6 +2099,7 @@ function favLoadRemote() {
   });
 }
 favs = favLoad();
+workspaces = wsLoad();
 // one-off cleanup: the removed Analytics tab stored a URL here
 try { localStorage.removeItem('mr_analytics_url'); } catch (e) {}
 
@@ -2087,6 +2132,14 @@ function favSync() {
     var nk = favKey(t);
     if (nk !== f.k && !favs.some(function(o){ return o !== f && o.k === nk; })) { f.k = nk; changed = true; }
   });
+  workspaces.forEach(function(w){
+    w.tools.forEach(function(f){
+      if (keys[f.k]) return;
+      var t = names[String(f.n || '').toLowerCase()]; if (!t) return;
+      var nk = favKey(t);
+      if (nk !== f.k && !w.tools.some(function(o){ return o !== f && o.k === nk; })) { f.k = nk; changed = true; }
+    });
+  });
   if (changed) favSave();
 }
 
@@ -2099,7 +2152,7 @@ function favShare(name, desc, url) {
 }
 
 // Same card as the public page: accent bar, name (+New), description, domain link, actions
-function buildFavCard(tool) {
+function buildFavCard(tool, wsId) {
   var cats = S.toolsData.categories || [];
   var pc = cats.find(function(c){ return c.id === toolCatIds(tool)[0]; }) || {};
   var card = document.createElement('div');
@@ -2133,8 +2186,14 @@ function buildFavCard(tool) {
     sh.addEventListener('click', function(e){ e.stopPropagation(); favShare(tool.name, tool.description, href); });
     act.appendChild(sh);
   }
-  var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'fcard-btn rm'; rm.textContent = '★ Remove';
-  rm.addEventListener('click', function(e){ e.stopPropagation(); favToggle(tool); renderTools(toolsSearchQ); toast('Removed from My Favourites', '☆'); });
+  var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'fcard-btn rm';
+  if (wsId) {
+    rm.textContent = '\u2715 Remove'; rm.title = 'Remove from this workspace (stays in the catalogue)';
+    rm.addEventListener('click', function(e){ e.stopPropagation(); var w = wsFind(wsId); if (!w) return; if (wsHas(w, tool)) wsToggleTool(w, tool); renderWorkspaces(); toast('Removed from ' + w.name, '\u2715'); });
+  } else {
+    rm.textContent = '★ Remove';
+    rm.addEventListener('click', function(e){ e.stopPropagation(); favToggle(tool); renderTools(toolsSearchQ); toast('Removed from My Favourites', '☆'); });
+  }
   act.appendChild(rm);
   card.appendChild(act);
   return card;
@@ -2143,6 +2202,7 @@ function buildFavCard(tool) {
 function renderFavourites() {
   var list = document.getElementById('favs-list');
   if (!list) return;
+  renderWorkspaces();
   var empty = document.getElementById('favs-empty'), missEl = document.getElementById('favs-missing');
   var cnt = document.getElementById('favs-count');
   list.innerHTML = '';
@@ -2183,6 +2243,110 @@ function renderFavourites() {
   list.appendChild(frag);
 }
 
+// ── workspaces UI ──
+function wsToolMap() {
+  var byKey = Object.create(null);
+  ((S.toolsData && S.toolsData.tools) || []).forEach(function(t){ var k = favKey(t); if (!byKey[k]) byKey[k] = t; });
+  return byKey;
+}
+function wsFillBody(w, body) {
+  body.innerHTML = '';
+  var byKey = wsToolMap(), items = [], missing = 0;
+  w.tools.forEach(function(f){ var t = byKey[f.k]; if (t) items.push(t); else missing++; });
+  if (missing) {
+    var m = document.createElement('div'); m.className = 'fav-missing';
+    var sp = document.createElement('span'); sp.textContent = '⚠ ' + missing + ' saved tool' + (missing > 1 ? 's' : '') + ' no longer match the catalogue.';
+    var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn btn-ghost btn-sm'; cb.textContent = 'Clear them';
+    cb.addEventListener('click', function(){ w.tools = w.tools.filter(function(f){ return !!byKey[f.k]; }); favSave(); renderWorkspaces(); });
+    m.appendChild(sp); m.appendChild(cb); body.appendChild(m);
+  }
+  if (!items.length) {
+    var h = document.createElement('div'); h.className = 'ws-hint'; h.textContent = 'No tools in this workspace yet. Tap “＋ Add tools”.'; body.appendChild(h); return;
+  }
+  var grid = document.createElement('div'); grid.className = 'fav-grid';
+  items.forEach(function(t){ grid.appendChild(buildFavCard(t, w.id)); });
+  body.appendChild(grid);
+}
+function wsCount(w) { var byKey = wsToolMap(), n = 0; w.tools.forEach(function(f){ if (byKey[f.k]) n++; }); return n; }
+function renderWorkspaces() {
+  var list = document.getElementById('ws-list'); if (!list) return;
+  var empty = document.getElementById('ws-empty'), cnt = document.getElementById('ws-count');
+  list.innerHTML = '';
+  if (cnt) cnt.textContent = workspaces.length;
+  if (empty) empty.classList.toggle('hidden', workspaces.length > 0);
+  if (!S.toolsData) return;
+  var frag = document.createDocumentFragment();
+  workspaces.forEach(function(w){
+    var open = !!wsOpen[w.id];
+    var box = document.createElement('div'); box.className = 'ws' + (open ? ' open' : ''); box.setAttribute('data-ws', w.id);
+    var head = document.createElement('div'); head.className = 'ws-head';
+    var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'ws-toggle';
+    tg.setAttribute('aria-expanded', open ? 'true' : 'false'); tg.setAttribute('aria-controls', 'wsb-' + w.id);
+    tg.innerHTML = '<svg class="ws-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    var nm = document.createElement('span'); nm.className = 'ws-name'; nm.textContent = w.name; nm.title = w.name;
+    var bd = document.createElement('span'); bd.className = 'ws-badge'; bd.textContent = wsCount(w);
+    tg.appendChild(nm); tg.appendChild(bd);
+    var act = document.createElement('div'); act.className = 'ws-actions';
+    function mk(label, cls, aria, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm ' + cls; b.textContent = label; b.setAttribute('aria-label', aria + ' ' + w.name); b.addEventListener('click', fn); act.appendChild(b); }
+    mk('＋ Add tools', 'btn-primary', 'Add tools to', function(){ favPickWs = w.id; openFavPicker(); });
+    mk('Rename', 'btn-ghost', 'Rename', function(){ openWsNameModal(w.id); });
+    mk('Delete', 'btn-danger', 'Delete', function(){
+      if (!confirm('Delete workspace "' + w.name + '"? The tools stay in the catalogue and in your favourites.')) return;
+      workspaces = workspaces.filter(function(x){ return x.id !== w.id; }); delete wsOpen[w.id]; favSave(); renderWorkspaces(); toast('Workspace deleted', '🗑');
+    });
+    head.appendChild(tg); head.appendChild(act);
+    var body = document.createElement('div'); body.className = 'ws-body'; body.id = 'wsb-' + w.id; body.hidden = !open;
+    if (open) wsFillBody(w, body);
+    tg.addEventListener('click', function(){
+      var now = !wsOpen[w.id]; wsOpen[w.id] = now;
+      box.classList.toggle('open', now); tg.setAttribute('aria-expanded', now ? 'true' : 'false'); body.hidden = !now;
+      if (now) wsFillBody(w, body); else body.innerHTML = '';
+    });
+    box.appendChild(head); box.appendChild(body); frag.appendChild(box);
+  });
+  list.appendChild(frag);
+}
+function openWsNameModal(id) {
+  wsEditId = id || null;
+  var w = id ? wsFind(id) : null;
+  document.getElementById('ws-name-title').textContent = w ? 'Rename workspace' : 'New workspace';
+  var inp = document.getElementById('ws-name-input'); inp.value = w ? w.name : '';
+  document.getElementById('ws-name-err').textContent = '';
+  document.getElementById('ws-name-modal').classList.remove('hidden');
+  setTimeout(function(){ inp.focus(); inp.select(); }, 60);
+}
+function closeWsNameModal() { document.getElementById('ws-name-modal').classList.add('hidden'); wsEditId = null; }
+function saveWsName() {
+  var inp = document.getElementById('ws-name-input'), err = document.getElementById('ws-name-err');
+  var name = wsCleanName(inp.value);
+  if (!name) { err.textContent = 'Please enter a name.'; return; }
+  if (wsNameTaken(name, wsEditId)) { err.textContent = 'You already have a workspace with that name.'; return; }
+  if (wsEditId) { var w = wsFind(wsEditId); if (!w) { closeWsNameModal(); return; } w.name = name; }
+  else {
+    if (workspaces.length >= 50) { err.textContent = 'You can have up to 50 workspaces.'; return; }
+    var nw = { id:wsNewId(), name:name, tools:[] }; workspaces.push(nw); wsOpen[nw.id] = true;
+  }
+  favSave(); closeWsNameModal(); renderWorkspaces(); toast(wsEditId ? 'Workspace renamed' : 'Workspace created', '🗂');
+}
+document.getElementById('ws-new-btn').addEventListener('click', function(){ openWsNameModal(null); });
+document.getElementById('ws-name-cancel').addEventListener('click', closeWsNameModal);
+document.getElementById('ws-name-save').addEventListener('click', saveWsName);
+document.getElementById('ws-name-modal').addEventListener('click', function(e){ if (e.target === this) closeWsNameModal(); });
+document.getElementById('ws-name-input').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') { e.preventDefault(); saveWsName(); } else if (e.key === 'Escape') closeWsNameModal();
+});
+// tool cards inside workspaces: same click / keyboard behaviour as everywhere else
+document.getElementById('ws-list').addEventListener('click', function(e){
+  if (e.target.closest('button') || e.target.closest('a')) return;
+  var c = e.target.closest('.fcard[data-url]'); if (!c) return;
+  window.open(c.getAttribute('data-url'), '_blank', 'noopener,noreferrer');
+});
+document.getElementById('ws-list').addEventListener('keydown', function(e){
+  if (e.key !== 'Enter' || e.target.closest('button') || e.target.closest('a')) return;
+  var c = e.target.closest('.fcard[data-url]'); if (!c) return;
+  window.open(c.getAttribute('data-url'), '_blank', 'noopener,noreferrer');
+});
+
 // card click / keyboard — same behaviour as the public page
 document.getElementById('favs-list').addEventListener('click', function(e){
   if (e.target.closest('button') || e.target.closest('a')) return;
@@ -2219,8 +2383,13 @@ function renderFavPicker() {
   rows.forEach(function(r){
     var t = r.t;
     var lbl = document.createElement('label'); lbl.className = 'fav-pick-row';
-    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = favIndex(t) !== -1;
-    cb.addEventListener('change', function(){ var on = favToggle(t); cb.checked = on; renderTools(toolsSearchQ); });
+    var cb = document.createElement('input'); cb.type = 'checkbox';
+    var pw = favPickWs ? wsFind(favPickWs) : null;
+    cb.checked = pw ? wsHas(pw, t) : favIndex(t) !== -1;
+    cb.addEventListener('change', function(){
+      if (pw) { cb.checked = wsToggleTool(pw, t); }
+      else { var on = favToggle(t); cb.checked = on; renderTools(toolsSearchQ); }
+    });
     var nm = document.createElement('span'); nm.className = 'fav-pick-name'; nm.textContent = t.name || '';
     var hs = document.createElement('span'); hs.className = 'fav-pick-host'; hs.textContent = toolHost(t.url);
     lbl.appendChild(cb); lbl.appendChild(nm); lbl.appendChild(hs);
@@ -2230,13 +2399,16 @@ function renderFavPicker() {
 }
 function openFavPicker() {
   if (!S.toolsData) { toast('Data is still loading', '⏳'); return; }
+  var pwo = favPickWs ? wsFind(favPickWs) : null;
+  if (favPickWs && !pwo) favPickWs = null;
+  document.getElementById('fav-add-title').textContent = pwo ? '🗂 Add to “' + pwo.name + '”' : '⭐ Add to My Favourites';
   favAddQ = ''; document.getElementById('fav-add-search').value = '';
   renderFavPicker();
   document.getElementById('fav-add-modal').classList.remove('hidden');
   setTimeout(function(){ document.getElementById('fav-add-search').focus(); }, 60);
 }
-function closeFavPicker() { document.getElementById('fav-add-modal').classList.add('hidden'); renderFavourites(); }
-document.getElementById('fav-add-btn').addEventListener('click', openFavPicker);
+function closeFavPicker() { document.getElementById('fav-add-modal').classList.add('hidden'); favPickWs = null; renderFavourites(); }
+document.getElementById('fav-add-btn').addEventListener('click', function(){ favPickWs = null; openFavPicker(); });
 document.getElementById('fav-add-done').addEventListener('click', closeFavPicker);
 document.getElementById('fav-add-x').addEventListener('click', closeFavPicker);
 document.getElementById('fav-add-modal').addEventListener('click', function(e){ if (e.target === this) closeFavPicker(); });
@@ -2250,8 +2422,8 @@ document.getElementById('fav-add-modal').addEventListener('click', function(e){ 
 // ── backup / restore (browser storage is per-device) ──
 function favIoMsg(t, bad) { var m = document.getElementById('fav-io-msg'); m.textContent = t; m.style.color = bad ? '#f87171' : 'var(--mute)'; }
 document.getElementById('fav-io-btn').addEventListener('click', function(){
-  document.getElementById('fav-io-text').value = JSON.stringify({ v:1, favourites:favs }, null, 1);
-  favIoMsg(favs.length + ' favourite(s) in this browser.');
+  document.getElementById('fav-io-text').value = JSON.stringify(favPayload(), null, 1);
+  favIoMsg(favs.length + ' favourite(s) and ' + workspaces.length + ' workspace(s) in this browser.');
   document.getElementById('fav-io-modal').classList.remove('hidden');
 });
 function closeFavIo() { document.getElementById('fav-io-modal').classList.add('hidden'); }
@@ -2259,7 +2431,7 @@ document.getElementById('fav-io-close').addEventListener('click', closeFavIo);
 document.getElementById('fav-io-modal').addEventListener('click', function(e){ if (e.target === this) closeFavIo(); });
 document.getElementById('fav-io-copy').addEventListener('click', function(){
   var ta = document.getElementById('fav-io-text');
-  ta.value = JSON.stringify({ v:1, favourites:favs }, null, 1);
+  ta.value = JSON.stringify(favPayload(), null, 1);
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(ta.value).then(function(){ favIoMsg('Copied.'); }, function(){ ta.select(); favIoMsg('Select all and copy manually.', true); });
   } else { ta.select(); favIoMsg('Select all and copy manually.', true); }
@@ -2271,11 +2443,17 @@ document.getElementById('fav-io-import').addEventListener('click', function(){
   try { data = JSON.parse(raw); } catch (e) { favIoMsg('Not valid JSON.', true); return; }
   var arr = Array.isArray(data) ? data : (data && data.favourites);
   var clean = favClean(arr);
-  if (!clean.length) { favIoMsg('No valid favourites found in that text.', true); return; }
-  var before = favs.length;
+  var cleanWs = (data && !Array.isArray(data)) ? wsClean(data.workspaces) : [];
+  if (!clean.length && !cleanWs.length) { favIoMsg('No valid favourites or workspaces found in that text.', true); return; }
+  var before = favs.length, wsBefore = workspaces.length;
   favs = favClean(favs.concat(clean));
+  cleanWs.forEach(function(iw){                       // merge by name: union the tools, otherwise add as a new workspace
+    var ex = null; workspaces.forEach(function(w){ if (w.name.toLowerCase() === iw.name.toLowerCase()) ex = w; });
+    if (ex) ex.tools = favClean(ex.tools.concat(iw.tools)).slice(0, 500);
+    else if (workspaces.length < 50) workspaces.push({ id:wsNewId(), name:iw.name, tools:iw.tools });
+  });
   favSave(); updateTabCounts(); renderFavourites(); renderTools(toolsSearchQ);
-  favIoMsg('Imported — ' + (favs.length - before) + ' new, ' + favs.length + ' total.');
+  favIoMsg('Imported — ' + (favs.length - before) + ' new favourite(s) (' + favs.length + ' total), ' + (workspaces.length - wsBefore) + ' new workspace(s).');
 });
 
 // ── Category philosophy hint: shown on hover (desktop) / tap (mobile) of any category chip ──

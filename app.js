@@ -438,7 +438,7 @@
   }
 
   // ── Feedback box ─────────────────────────────────────────────
-  var FB_CATS = [['idea', '\uD83D\uDCA1 Idea / suggestion'], ['bug', '\uD83D\uDC1E Bug / something broken'], ['tool', '\uD83D\uDEE0 Problem with a tool'], ['other', '\uD83D\uDCAC Other']];
+  var FB_CATS = [['idea', '\uD83D\uDCA1 Idea / suggestion'], ['bug', '\uD83D\uDC1E Bug / something broken'], ['tool', '\uD83D\uDEE0\uFE0F Problem with a tool'], ['other', '\uD83D\uDCAC Other']];
 
   function fbRateLimit() {                          // 3 messages per 10 minutes per browser (server must enforce its own)
     var key = 'mr_fb_rl', now = Date.now(), data;
@@ -456,6 +456,52 @@
     return s.trim().slice(0, max);
   }
 
+  // Custom dropdown — identical look and behaviour on iOS, Android and desktop (native <select> differs per OS)
+  function fbDdIsOpen() { var m = document.getElementById('fb-dd-menu'); return !!(m && !m.hidden); }
+  function fbDdToggle(open) {
+    var m = document.getElementById('fb-dd-menu'), b = document.getElementById('fb-dd-btn');
+    if (!m || !b) return;
+    m.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { var sel = m.querySelector('[aria-selected="true"]') || m.firstChild; if (sel) sel.focus({ preventScroll: true }); }
+  }
+  function fbSetCat(key) {
+    var c = FB_CATS.filter(function (x) { return x[0] === key; })[0] || FB_CATS[0];
+    document.getElementById('fb-cat').value = c[0];
+    document.getElementById('fb-dd-val').textContent = c[1];
+    Array.prototype.forEach.call(document.querySelectorAll('#fb-dd-menu [role="option"]'), function (li) {
+      li.setAttribute('aria-selected', li.getAttribute('data-k') === c[0] ? 'true' : 'false');
+    });
+  }
+  function fbDdInit() {
+    var menu = document.getElementById('fb-dd-menu'), btn = document.getElementById('fb-dd-btn');
+    FB_CATS.forEach(function (c) {
+      var li = document.createElement('li');
+      li.className = 'fb-dd-opt'; li.setAttribute('role', 'option'); li.setAttribute('tabindex', '-1'); li.setAttribute('data-k', c[0]);
+      var ck = document.createElement('span'); ck.className = 'fb-dd-check'; ck.setAttribute('aria-hidden', 'true'); ck.textContent = '\u2713\uFE0E';
+      var tx = document.createElement('span'); tx.textContent = c[1];
+      li.appendChild(ck); li.appendChild(tx); menu.appendChild(li);
+    });
+    fbSetCat('idea');
+    btn.addEventListener('click', function () { fbDdToggle(!fbDdIsOpen()); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); fbDdToggle(true); }
+    });
+    menu.addEventListener('click', function (e) {
+      var li = e.target.closest('[role="option"]'); if (!li) return;
+      fbSetCat(li.getAttribute('data-k')); fbDdToggle(false); btn.focus({ preventScroll: true });
+    });
+    menu.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll('[role="option"]')), i = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fbDdToggle(false); btn.focus(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); items[Math.min(items.length - 1, i + 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[Math.max(0, i - 1)].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i > -1) { fbSetCat(items[i].getAttribute('data-k')); fbDdToggle(false); btn.focus(); } }
+      else if (e.key === 'Tab') fbDdToggle(false);
+    });
+  }
+
   function buildFeedbackModal() {
     if (document.getElementById('fb-overlay')) return;
     var overlay = document.createElement('div');
@@ -464,14 +510,15 @@
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', 'Send feedback');
-    var opts = FB_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('');
     overlay.innerHTML =
-      '<div class="modal-box" id="fb-modal">' +
+      '<div class="modal-box" id="fb-modal" tabindex="-1">' +
         '<button class="modal-close" id="fb-close" aria-label="Close">\u00d7</button>' +
         '<div class="modal-title">Send Feedback</div>' +
         '<div class="modal-sub">Found a bug, have an idea, or a tool that needs fixing? Tell the developer. Please don\u2019t include personal details \u2014 feedback is stored in a public repository.</div>' +
         '<div id="fb-form">' +
-          '<div class="modal-field"><label class="modal-label" for="fb-cat">Type</label><select class="modal-input" id="fb-cat">' + opts + '</select></div>' +
+          '<div class="modal-field"><label class="modal-label" for="fb-dd-btn">Type</label><input type="hidden" id="fb-cat" value="idea"/>' +
+            '<div class="fb-dd" id="fb-dd"><button type="button" class="modal-input fb-dd-btn" id="fb-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="fb-dd-menu"><span class="fb-dd-val" id="fb-dd-val"></span><svg class="fb-dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+            '<ul class="fb-dd-menu" id="fb-dd-menu" role="listbox" aria-label="Feedback type" hidden></ul></div></div>' +
           '<div class="modal-field"><label class="modal-label" for="fb-msg">Your message</label>' +
             '<textarea class="modal-input" id="fb-msg" rows="5" maxlength="1000" placeholder="What should be improved or fixed?"></textarea>' +
             '<div class="modal-err" id="fb-msg-err"></div><div class="fb-counter" id="fb-counter">0 / 1000</div></div>' +
@@ -487,7 +534,11 @@
         '<div class="modal-success" id="fb-success"><div class="modal-success-icon">\u2713</div><div class="modal-success-text">Thank you! Your feedback has been sent.</div></div>' +
       '</div>';
     document.body.appendChild(overlay);
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeFeedbackModal(); });
+    overlay.addEventListener('click', function (e) {
+      if (fbDdIsOpen() && !e.target.closest('#fb-dd')) { fbDdToggle(false); return; }   // outside tap closes the dropdown first, not the whole box
+      if (e.target === overlay) closeFeedbackModal();
+    });
+    fbDdInit();
     document.getElementById('fb-cancel').addEventListener('click', closeFeedbackModal);
     document.getElementById('fb-close').addEventListener('click', closeFeedbackModal);
     document.getElementById('fb-submit').addEventListener('click', handleFeedback);
@@ -495,7 +546,7 @@
       document.getElementById('fb-counter').textContent = this.value.length + ' / 1000';
     });
     overlay.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeFeedbackModal();
+      if (e.key === 'Escape') { if (fbDdIsOpen()) { fbDdToggle(false); document.getElementById('fb-dd-btn').focus(); } else closeFeedbackModal(); }
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) handleFeedback();   // plain Enter = new line in the message box
     });
   }
@@ -513,11 +564,15 @@
     var sb = document.getElementById('fb-submit'); sb.disabled = false; sb.textContent = 'Send';
     document.getElementById('fb-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
-    setTimeout(function () { var m = document.getElementById('fb-msg'); if (m) m.focus(); }, 80);
+    fbDdToggle(false);
+    // Touch devices: don't auto-focus the textarea (it pops the keyboard and shifts the box differently per OS)
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    setTimeout(function () { var el = document.getElementById(fine ? 'fb-msg' : 'fb-modal'); if (el) el.focus({ preventScroll: true }); }, 80);
   }
 
   function closeFeedbackModal() {
     var o = document.getElementById('fb-overlay');
+    fbDdToggle(false);
     if (o) o.classList.remove('open');
     document.body.style.overflow = '';
     if (fbOpener && fbOpener.focus) setTimeout(function () { fbOpener.focus(); }, 50);

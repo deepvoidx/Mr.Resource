@@ -771,3 +771,24 @@ input[type=checkbox],input[type=radio]{
 .fb-msg{font-size:.84rem;line-height:1.6;color:#ddddf0;white-space:pre-wrap;word-break:break-word;}
 .fb-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;}
 @media(max-width:499px){.fb-meta{margin-left:0;width:100%;}.fb-card{padding:12px;}}
+
+/* ── Workspaces (admin favourites) ── */
+.ws-section{margin-bottom:22px;}
+.ws-list{display:flex;flex-direction:column;gap:10px;}
+.ws-empty{font-size:.78rem;color:var(--mute);border:1px dashed var(--g-bdr);border-radius:12px;padding:14px;line-height:1.5;}
+.ws-subhdr{font-family:'Syne','Trebuchet MS',system-ui,sans-serif;font-size:.95rem;font-weight:700;color:#eeeef8;margin:6px 0 10px;}
+.ws{background:rgba(20,20,30,.9);border:1px solid var(--g-bdr);border-radius:14px;overflow:hidden;}
+.ws.open{border-color:rgba(108,99,255,.38);}
+.ws-head{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 4px;flex-wrap:wrap;}
+.ws-toggle{flex:1 1 180px;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:none;color:#eaeaf6;font:inherit;text-align:left;cursor:pointer;padding:10px;min-height:44px;border-radius:10px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.ws-toggle:hover{background:rgba(255,255,255,.04);}
+.ws-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:1px;}
+.ws-chev{width:14px;height:14px;flex-shrink:0;opacity:.75;transition:transform .2s;}
+.ws.open .ws-chev{transform:rotate(90deg);}
+.ws-name{font-weight:700;font-size:.9rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ws-badge{flex-shrink:0;font-size:.68rem;padding:1px 8px;border-radius:100px;background:rgba(108,99,255,.18);color:#c0bbff;border:1px solid rgba(108,99,255,.34);}
+.ws-actions{display:flex;gap:6px;flex-wrap:wrap;padding:0 4px 0 8px;}
+.ws-body{padding:4px 12px 14px;}
+.ws-body[hidden]{display:none;}
+.ws-hint{font-size:.76rem;color:var(--mute);line-height:1.5;padding:6px 2px 2px;}
+@media(max-width:499px){.ws-actions{width:100%;padding:0 6px 6px;}.ws-actions .btn{flex:1;}}
