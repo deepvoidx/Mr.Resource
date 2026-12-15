@@ -1750,7 +1750,6 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
     if (catFab2) catFab2.classList.toggle('visible', tab === 'categories');
     if (tab === 'stats') renderStats();
     if (tab === 'history') {
-      if (histDotState === 'live' || histDotState === 'failed') setHistDot('');
       // Always fetch fresh — deploy status changes over time
       historyLoaded = false;
       fetchHistory();
@@ -2680,6 +2679,7 @@ function locRefresh() {
 // ── Live deploy watcher: no manual refresh needed ──
 var live = { head:null, status:null, timer:0, busy:false, deployedFor:null, failedFor:null, own:null };
 function setDeployBadge(status) {
+  setHistDot(status === 'built' ? 'live' : (status === 'building' || status === 'queued') ? 'building' : status === 'errored' ? 'failed' : '');
   var badge = document.getElementById('deploy-status-badge'); if (!badge) return;
   if (status === 'built') {
     badge.innerHTML = '<span class="badge-dot" style="background:#10b981;box-shadow:0 0 5px #10b981;"></span> Live';
@@ -2692,15 +2692,12 @@ function setDeployBadge(status) {
     badge.className = 'deploy-badge failed'; badge.style.display = 'inline-flex';
   } else { badge.style.display = 'none'; }
 }
-var histDotState = '', histDotT = 0;
-function setHistDot(state) {
+var histDotState = '';
+function setHistDot(state) {                       // '', 'building' (yellow), 'live' (green), 'failed' (red)
   var d = document.getElementById('hist-dot'); if (!d) return;
-  histDotState = state; clearTimeout(histDotT);
+  histDotState = state;
   d.className = 'tab-dot' + (state ? ' ' + state : '');
   d.title = state === 'building' ? 'Deploying…' : state === 'live' ? 'Deployed' : state === 'failed' ? 'Deploy failed' : '';
-  d.textContent = '';
-  // already looking at History when it finishes: show the result briefly, then clear
-  if ((state === 'live' || state === 'failed') && S.activeTab === 'history') histDotT = setTimeout(function(){ if (histDotState === state) setHistDot(''); }, 5000);
 }
 function liveSchedule(ms) { clearTimeout(live.timer); live.timer = setTimeout(liveCheck, ms); }
 function liveOwn(sha) { live.own = sha || null; liveSchedule(2500); }     // called after our own commit so the check runs right away
@@ -2709,7 +2706,8 @@ function liveReloadPreview() {
   if (src) { try { f.src = src; } catch (e) {} }
 }
 function liveCheck() {
-  if (!S.token || document.hidden || live.busy) { liveSchedule(15000); return; }
+  if (!S.token) { liveSchedule(1500); return; }          // not signed in yet: cheap local re-check, no network
+  if (document.hidden || live.busy) { liveSchedule(15000); return; }
   live.busy = true;
   Promise.all([
     fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/commits?per_page=1', { headers:apiHeaders() }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
@@ -2720,7 +2718,6 @@ function liveCheck() {
     var bc = b ? (typeof b.commit === 'string' ? b.commit : (b.commit && b.commit.sha) || null) : null;
     if (!head) return;
     setDeployBadge(st);
-    if (st === 'building' || st === 'queued') { if (histDotState !== 'building') setHistDot('building'); }
     var wasBuilding = live.status === 'building' || live.status === 'queued';
     var first = live.head === null;
     var headChanged = !first && head !== live.head;
@@ -2729,9 +2726,8 @@ function liveCheck() {
     if (first) { if (st === 'built' && bc) live.deployedFor = bc; if (st === 'errored') live.failedFor = bc; locRefresh(); }
     else {
       if (headChanged && head !== live.own && !deployed) toast('New update detected', '🔄');
-      if (deployed) { live.deployedFor = bc || head; toast('Deployed — live now', '🚀'); liveReloadPreview(); setHistDot('live'); }
-      else if (failed) { live.failedFor = bc; toast('Deploy failed — check History', '⚠️'); setHistDot('failed'); }
-      else if (histDotState === 'building' && st !== 'building' && st !== 'queued') setHistDot(st === 'errored' ? 'failed' : 'live');
+      if (deployed) { live.deployedFor = bc || head; toast('Deployed — live now', '🚀'); liveReloadPreview(); }
+      else if (failed) { live.failedFor = bc; toast('Deploy failed — check History', '⚠️'); }
       if (headChanged || deployed || failed) { locRefresh(); historyLoaded = false; if (S.activeTab === 'history') fetchHistory(true); }
     }
     live.head = head; live.status = st;
