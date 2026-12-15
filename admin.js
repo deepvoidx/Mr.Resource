@@ -1750,6 +1750,7 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
     if (catFab2) catFab2.classList.toggle('visible', tab === 'categories');
     if (tab === 'stats') renderStats();
     if (tab === 'history') {
+      if (histDotState === 'live' || histDotState === 'failed') setHistDot('');
       // Always fetch fresh — deploy status changes over time
       historyLoaded = false;
       fetchHistory();
@@ -2357,6 +2358,7 @@ function saveWsName() {
   var inp = document.getElementById('ws-name-input'), err = document.getElementById('ws-name-err');
   var name = wsCleanName(inp.value);
   if (!name) { err.textContent = 'Please enter a name.'; return; }
+  if (wsEditId) { var cur = wsFind(wsEditId); if (cur && cur.name === name) { closeWsNameModal(); return; } }   // nothing changed: no save, no notification
   if (wsNameTaken(name, wsEditId)) { err.textContent = 'You already have a workspace with that name.'; return; }
   var wasEdit = !!wsEditId;
   if (wsEditId) { var w = wsFind(wsEditId); if (!w) { closeWsNameModal(); return; } w.name = name; }
@@ -2383,7 +2385,11 @@ function saveWsLink() {
   var title = String(document.getElementById('ws-link-name').value || '').replace(/[\x00-\x1F\x7F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
   var v = validateURL(document.getElementById('ws-link-url').value);
   if (!v.ok) { err.textContent = v.msg; return; }
-  if (wsLinkId) { w.links.forEach(function(x){ if (x.id === wsLinkId) { x.title = title; x.url = v.url.slice(0, 500); } }); }
+  if (wsLinkId) {
+    var unchanged = w.links.some(function(x){ return x.id === wsLinkId && x.title === title && x.url === v.url.slice(0, 500); });
+    if (unchanged) { closeWsLinkModal(); return; }                      // nothing changed: no save, no notification
+    w.links.forEach(function(x){ if (x.id === wsLinkId) { x.title = title; x.url = v.url.slice(0, 500); } });
+  }
   else {
     if (w.links.length >= 100) { err.textContent = 'A workspace holds up to 100 links.'; return; }
     w.links.push({ id:wsNewId(), title:title, url:v.url.slice(0, 500) });
@@ -2686,6 +2692,16 @@ function setDeployBadge(status) {
     badge.className = 'deploy-badge failed'; badge.style.display = 'inline-flex';
   } else { badge.style.display = 'none'; }
 }
+var histDotState = '', histDotT = 0;
+function setHistDot(state) {
+  var d = document.getElementById('hist-dot'); if (!d) return;
+  histDotState = state; clearTimeout(histDotT);
+  d.className = 'tab-dot' + (state ? ' ' + state : '');
+  d.title = state === 'building' ? 'Deploying…' : state === 'live' ? 'Deployed' : state === 'failed' ? 'Deploy failed' : '';
+  d.textContent = '';
+  // already looking at History when it finishes: show the result briefly, then clear
+  if ((state === 'live' || state === 'failed') && S.activeTab === 'history') histDotT = setTimeout(function(){ if (histDotState === state) setHistDot(''); }, 5000);
+}
 function liveSchedule(ms) { clearTimeout(live.timer); live.timer = setTimeout(liveCheck, ms); }
 function liveOwn(sha) { live.own = sha || null; liveSchedule(2500); }     // called after our own commit so the check runs right away
 function liveReloadPreview() {
@@ -2704,6 +2720,7 @@ function liveCheck() {
     var bc = b ? (typeof b.commit === 'string' ? b.commit : (b.commit && b.commit.sha) || null) : null;
     if (!head) return;
     setDeployBadge(st);
+    if (st === 'building' || st === 'queued') { if (histDotState !== 'building') setHistDot('building'); }
     var wasBuilding = live.status === 'building' || live.status === 'queued';
     var first = live.head === null;
     var headChanged = !first && head !== live.head;
@@ -2712,8 +2729,9 @@ function liveCheck() {
     if (first) { if (st === 'built' && bc) live.deployedFor = bc; if (st === 'errored') live.failedFor = bc; locRefresh(); }
     else {
       if (headChanged && head !== live.own && !deployed) toast('New update detected', '🔄');
-      if (deployed) { live.deployedFor = bc || head; toast('Deployed — live now', '🚀'); liveReloadPreview(); }
-      else if (failed) { live.failedFor = bc; toast('Deploy failed — check History', '⚠️'); }
+      if (deployed) { live.deployedFor = bc || head; toast('Deployed — live now', '🚀'); liveReloadPreview(); setHistDot('live'); }
+      else if (failed) { live.failedFor = bc; toast('Deploy failed — check History', '⚠️'); setHistDot('failed'); }
+      else if (histDotState === 'building' && st !== 'building' && st !== 'queued') setHistDot(st === 'errored' ? 'failed' : 'live');
       if (headChanged || deployed || failed) { locRefresh(); historyLoaded = false; if (S.activeTab === 'history') fetchHistory(true); }
     }
     live.head = head; live.status = st;
@@ -3043,3 +3061,39 @@ document.getElementById('refresh-btn').addEventListener('click', function(){
     });
   }
 })();
+
+// ── Save buttons stay disabled until something actually changed ──
+function dirtyGuard(modalId, btnId, isDirty) {
+  var modal = document.getElementById(modalId), btn = document.getElementById(btnId);
+  if (!modal || !btn) return;
+  var base = null;
+  function snap() {
+    var parts = [];
+    Array.prototype.forEach.call(modal.querySelectorAll('input,textarea,select'), function(el, i){
+      if (el.type === 'search' || el.type === 'button' || el.type === 'submit') return;
+      parts.push(i + '=' + ((el.type === 'checkbox' || el.type === 'radio') ? (el.checked ? '1' : '0') : el.value));
+    });
+    return parts.join('\u0001');
+  }
+  function apply() {
+    if (modal.classList.contains('hidden')) return;
+    if (btn.disabled && /…|\.\.\./.test(btn.textContent)) return;            // a save is already running
+    var dirty = isDirty ? !!isDirty() : (base !== snap());
+    btn.disabled = !dirty;
+    if (dirty) btn.removeAttribute('title'); else btn.title = 'No changes to save';
+  }
+  new MutationObserver(function(){                                         // runs right after the modal was opened and filled in
+    if (modal.classList.contains('hidden')) { base = null; return; }
+    if (base === null) base = snap();
+    apply();
+  }).observe(modal, { attributes:true, attributeFilter:['class'] });
+  ['input', 'change'].forEach(function(ev){ modal.addEventListener(ev, apply); });
+  modal.addEventListener('click', function(e){ if (!e.target.closest('.modal-actions')) setTimeout(apply, 0); });
+}
+dirtyGuard('tool-modal', 'tm-save');
+dirtyGuard('cat-modal', 'cm-save');
+dirtyGuard('bulk-modal', 'bm-save');
+dirtyGuard('bulk-new-modal', 'bn-save', function(){ return (parseInt(document.getElementById('bn-selected-count').textContent, 10) || 0) > 0; });
+dirtyGuard('ws-name-modal', 'ws-name-save');
+dirtyGuard('ws-link-modal', 'ws-link-save');
+dirtyGuard('fav-io-modal', 'fav-io-import');

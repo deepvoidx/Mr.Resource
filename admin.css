@@ -809,3 +809,9 @@ input[type=checkbox],input[type=radio]{
 .loc-row{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.035);color:#c9c9e6;}
 .loc-row span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .loc-row span:last-child{flex-shrink:0;color:#a9a4ff;font-variant-numeric:tabular-nums;}
+
+/* ── History tab status dot ── */
+.tab-dot{display:none;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle;flex-shrink:0;}
+.tab-dot.building{display:inline-block;background:#f59e0b;box-shadow:0 0 6px #f59e0b;animation:deploy-pulse 1.2s ease-in-out infinite;}
+.tab-dot.live{display:inline-block;background:#10b981;box-shadow:0 0 6px #10b981;}
+.tab-dot.failed{display:inline-block;background:#ef4444;box-shadow:0 0 6px #ef4444;}
