@@ -74,6 +74,10 @@
         {
           "k": "claude.ai",
           "n": "Claude"
+        },
+        {
+          "k": "cloudflare.com/en-in",
+          "n": "Cloudflare"
         }
       ]
     }
