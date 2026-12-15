@@ -99,6 +99,10 @@
         {
           "k": "okara.ai/agent/influencer",
           "n": "Okara Influencer Agent"
+        },
+        {
+          "k": "creatoriq.in/rates/india-guide",
+          "n": "CreatorIQ India Rate Guide"
         }
       ],
       "links": []
