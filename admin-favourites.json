@@ -78,6 +78,10 @@
         {
           "k": "cloudflare.com/en-in",
           "n": "Cloudflare"
+        },
+        {
+          "k": "chatgpt.com",
+          "n": "ChatGPT"
         }
       ]
     }
