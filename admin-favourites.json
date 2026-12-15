@@ -83,6 +83,13 @@
           "k": "chatgpt.com",
           "n": "ChatGPT"
         }
+      ],
+      "links": [
+        {
+          "id": "w3909ec81559b4f28",
+          "title": "Mr Resource (Github)",
+          "url": "https://github.com/deepvoidx/master-resource"
+        }
       ]
     }
   ]
