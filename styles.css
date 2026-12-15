@@ -360,7 +360,7 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
 #topbtn:hover{transform:translateY(-2px) translateZ(0);}
 
 /* ── Submit (+) floating button — matches admin FAB style ── */
-#submit-btn{
+#submit-btn,#help-btn{
   position:fixed;bottom:clamp(60px,8vw,82px);right:clamp(14px,2vw,28px);z-index:90;
   width:clamp(48px,4vw,56px);height:clamp(48px,4vw,56px);border-radius:50%;
   background:rgba(255,255,255,0.12);
@@ -379,7 +379,7 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
   -webkit-transform:translateZ(0);transform:translateZ(0);
   text-shadow:0 0 8px rgba(255,255,255,0.55);
 }
-#submit-btn:hover{
+#submit-btn:hover,#help-btn:hover{
   background:rgba(255,255,255,0.18);
   border-color:rgba(255,255,255,0.48);
   box-shadow:
@@ -564,11 +564,11 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
 
   /* Top / submit buttons — larger tap targets */
   #topbtn{width:42px;height:42px;}
-  #submit-btn{width:44px;height:44px;}
+  #submit-btn,#help-btn{width:44px;height:44px;}
 }
 
 /* ── Touch targets ── */
-.card[data-url],.fb,.tag-pill,.ca-btn,#topbtn,.sort-btn,#submit-btn,.modal-submit,.modal-cancel{
+.card[data-url],.fb,.tag-pill,.ca-btn,#topbtn,.sort-btn,#submit-btn,#help-btn,.modal-submit,.modal-cancel{
   touch-action:manipulation;
 }
 
@@ -614,3 +614,15 @@ select.modal-input{cursor:pointer;}
 .fb-dd-opt:hover,.fb-dd-opt:focus-visible{background:rgba(255,255,255,.09);}
 .fb-dd-check{width:18px;flex-shrink:0;text-align:center;color:#c8c4ff;visibility:hidden;}
 .fb-dd-opt[aria-selected="true"] .fb-dd-check{visibility:visible;}
+
+/* ── Help (?) button: sits directly above the + button, same look & hover animation ── */
+#help-btn{bottom:calc(clamp(60px,8vw,82px) + clamp(48px,4vw,56px) + 12px);font-weight:500;}
+@media(max-width:499px){#help-btn{bottom:calc(clamp(60px,8vw,82px) + 44px + 12px);}}
+#help-overlay{padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));}
+#help-modal{width:min(380px,100%);padding:24px;border-radius:20px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:none;}
+#help-modal .modal-actions{flex-direction:column;}
+#help-modal .modal-submit,#help-modal .modal-cancel{width:100%;min-height:44px;}
+.help-list{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:12px;}
+.help-list li{display:flex;gap:12px;align-items:flex-start;font-size:var(--t-xs);line-height:1.5;color:var(--mute);}
+.help-list li b{display:block;color:#dcdcf0;font-weight:600;font-size:var(--t-sm);margin-bottom:1px;}
+.help-ic{flex-shrink:0;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(108,99,255,.14);border:1px solid rgba(108,99,255,.3);font-size:.9rem;}
