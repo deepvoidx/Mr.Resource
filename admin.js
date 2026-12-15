@@ -2610,7 +2610,7 @@ function histHeadline(msg, files) {
 }
 
 // ── Lines-of-code counter (Home tab): every code file in the repo, refreshed automatically ──
-var LOC_EXT = /\.(html?|css|js|mjs|cjs|jsx|ts|tsx)$/i, LOC_CACHE_KEY = 'mr_loc_cache_v1', LOC_LAST_KEY = 'mr_loc_last_v1';
+var LOC_EXT = /\.(html?|css|scss|sass|less|js|mjs|cjs|jsx|ts|tsx|vue|svelte|py|php|rb|go|java|kt|swift|c|cc|cpp|h|hpp|cs|rs|sh|bash|sql|ya?ml|toml)$/i, LOC_CACHE_KEY = 'mr_loc_cache_v1', LOC_LAST_KEY = 'mr_loc_last_v1';
 var loc = { busy:false, again:false, total:null, shown:0, anim:0 };
 function locBlobLines(b64) {
   var bin = atob(String(b64 || '').replace(/\s/g, '')), n = 0;
@@ -2650,7 +2650,7 @@ function locRefresh() {
   if (loc.busy) { loc.again = true; return; }
   loc.busy = true;
   var base = 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo, cache = locLoadCache(), fresh = Object.create(null), partial = false;
-  fetch(base + '/git/trees/' + encodeURIComponent(GH.branch) + '?recursive=1', { headers:apiHeaders() })
+  fetch(base + '/git/trees/' + encodeURIComponent(GH.branch) + '?recursive=1', { headers:apiHeaders(), cache:'no-store' })
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(t){
       var files = (t.tree || []).filter(function(x){
@@ -2691,12 +2691,24 @@ function setDeployBadge(status) {
     badge.innerHTML = '<span class="badge-dot" style="background:#ef4444;"></span> Deploy Failed';
     badge.className = 'deploy-badge failed'; badge.style.display = 'inline-flex';
   } else { badge.style.display = 'none'; }
+  pulseAll();
 }
+function startPulse(el) {
+  if (!el || el._pulse || !el.animate) return;
+  try {
+    el._pulse = el.animate([{ opacity:1 }, { opacity:.25 }, { opacity:1 }], { duration:1200, iterations:Infinity, easing:'ease-in-out' });
+    el.classList.add('pulse-js');                      // switches the CSS fallback animation off
+  } catch (e) { el._pulse = null; }
+}
+function stopPulse(el) { if (el && el._pulse) { try { el._pulse.cancel(); } catch (e) {} el._pulse = null; el.classList.remove('pulse-js'); } }
+function pulseAll() { Array.prototype.forEach.call(document.querySelectorAll('.deploy-dot-pulse, .tab-dot.building'), startPulse); }
 var histDotState = '';
 function setHistDot(state) {                       // '', 'building' (yellow), 'live' (green), 'failed' (red)
   var d = document.getElementById('hist-dot'); if (!d) return;
   histDotState = state;
+  stopPulse(d);
   d.className = 'tab-dot' + (state ? ' ' + state : '');
+  if (state === 'building') startPulse(d);
   d.title = state === 'building' ? 'Deploying…' : state === 'live' ? 'Deployed' : state === 'failed' ? 'Deploy failed' : '';
 }
 function liveSchedule(ms) { clearTimeout(live.timer); live.timer = setTimeout(liveCheck, ms); }
@@ -2710,7 +2722,7 @@ function liveCheck() {
   if (document.hidden || live.busy) { liveSchedule(15000); return; }
   live.busy = true;
   Promise.all([
-    fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/commits?per_page=1', { headers:apiHeaders() }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+    fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/commits?per_page=1', { headers:apiHeaders(), cache:'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
     apiGetPagesDeployments()
   ]).then(function(res){
     var head = res[0] && res[0][0] && res[0][0].sha || null;
@@ -2721,6 +2733,7 @@ function liveCheck() {
     var wasBuilding = live.status === 'building' || live.status === 'queued';
     var first = live.head === null;
     var headChanged = !first && head !== live.head;
+    var statusChanged = !first && st !== live.status;
     var deployed = st === 'built' && (bc ? (bc === head && live.deployedFor !== bc) : wasBuilding);
     var failed = st === 'errored' && bc === head && live.failedFor !== bc;
     if (first) { if (st === 'built' && bc) live.deployedFor = bc; if (st === 'errored') live.failedFor = bc; locRefresh(); }
@@ -2728,20 +2741,25 @@ function liveCheck() {
       if (headChanged && head !== live.own && !deployed) toast('New update detected', '🔄');
       if (deployed) { live.deployedFor = bc || head; toast('Deployed — live now', '🚀'); liveReloadPreview(); }
       else if (failed) { live.failedFor = bc; toast('Deploy failed — check History', '⚠️'); }
-      if (headChanged || deployed || failed) { locRefresh(); historyLoaded = false; if (S.activeTab === 'history') fetchHistory(true); }
+      if (headChanged || deployed || failed) locRefresh();
+      if (headChanged || deployed || failed || statusChanged) { historyLoaded = false; if (S.activeTab === 'history') fetchHistory(true); }
     }
     live.head = head; live.status = st;
   }).catch(function(){}).then(function(){
     live.busy = false;
-    liveSchedule(live.status === 'building' || live.status === 'queued' ? 5000 : 15000);
+    liveSchedule(live.status === 'building' || live.status === 'queued' ? 4000 : 10000);
   });
 }
-document.addEventListener('visibilitychange', function(){ if (!document.hidden) liveSchedule(400); });
+// iOS freezes timers in background tabs: re-check the moment the page is visible / focused / back online
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) liveSchedule(300); });
+window.addEventListener('focus', function(){ liveSchedule(300); });
+window.addEventListener('pageshow', function(){ liveSchedule(300); });
+window.addEventListener('online', function(){ liveSchedule(300); });
 liveSchedule(4000);
 
 function apiGetCommits() {
   return fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/commits?per_page=20',{
-    headers:apiHeaders()
+    headers:apiHeaders(), cache:'no-store'
   }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
 }
 
@@ -2749,7 +2767,7 @@ function apiGetPagesDeployments() {
   // /pages/builds is the stable GitHub Pages API — returns status:"built"|"building"|"errored"
   // and commit.sha for reliable SHA matching against commit history
   return fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/pages/builds?per_page=10',{
-    headers:apiHeaders()
+    headers:apiHeaders(), cache:'no-store'
   }).then(function(r){ return r.ok ? r.json() : null; })
     .catch(function(){ return null; });
 }
@@ -2875,6 +2893,7 @@ function fetchHistory(silent) {
           '</div>';
         list.appendChild(item);
       });
+      pulseAll();
     })
     .catch(function(e){
       loading.classList.add('hidden'); list.classList.remove('hidden');

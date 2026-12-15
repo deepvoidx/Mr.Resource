@@ -815,3 +815,11 @@ input[type=checkbox],input[type=radio]{
 .tab-dot.building{display:inline-block;background:#f59e0b;box-shadow:0 0 6px #f59e0b;animation:deploy-pulse 1.2s ease-in-out infinite;}
 .tab-dot.live{display:inline-block;background:#10b981;box-shadow:0 0 6px #10b981;}
 .tab-dot.failed{display:inline-block;background:#ef4444;box-shadow:0 0 6px #ef4444;}
+
+/* ── blink fallback (opacity only; the Web Animations API takes over when available) ── */
+@-webkit-keyframes deploy-blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+@keyframes deploy-blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+.tab-dot.building:not(.pulse-js){-webkit-animation:deploy-blink 1.2s ease-in-out infinite;animation:deploy-blink 1.2s ease-in-out infinite;}
+.deploy-dot-pulse:not(.pulse-js){-webkit-animation:deploy-blink 1.2s ease-in-out infinite;animation:deploy-blink 1.2s ease-in-out infinite;}
+.deploy-dot-pulse.pulse-js,.tab-dot.building.pulse-js{-webkit-animation:none;animation:none;}
+.tab-dot,.deploy-dot-pulse{will-change:opacity;-webkit-transform:translateZ(0);transform:translateZ(0);}
