@@ -70,7 +70,12 @@
     {
       "id": "w4e607b71df9a3446",
       "name": "Developiing",
-      "tools": []
+      "tools": [
+        {
+          "k": "claude.ai",
+          "n": "Claude"
+        }
+      ]
     }
   ]
 }
