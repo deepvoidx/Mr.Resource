@@ -12,6 +12,13 @@
   var allTools = [], allCategories = [];
   var TOTAL = 0;
 
+  // ── Read-only bridge for workspace.js (no data is written through it) ──
+  window.MR = Object.freeze({
+    tools: function () { return allTools; },
+    validateURL: validateURL,
+    toast: toast
+  });
+
   // ── Content protection ──────────────────────────────────────
   document.addEventListener('contextmenu', function (e) {
     if (e.target.closest('header') || e.target.tagName === 'IMG') e.preventDefault();
@@ -317,6 +324,7 @@
           '<li><span class="help-ic">\uD83C\uDFF7\uFE0F</span><span><b>Categories &amp; quick filters</b>Tap a category button or a #tag to narrow the list.</span></li>' +
           '<li><span class="help-ic">\u2195\uFE0F</span><span><b>Sort</b>Switch between Default, A \u2192 Z and Recently Added.</span></li>' +
           '<li><span class="help-ic">\uD83D\uDD17</span><span><b>Open &amp; share</b>Tap a card to open the tool, or use Share to send it to someone.</span></li>' +
+          '<li><span class="help-ic">\u25A6</span><span><b>Workspace</b>The grid button opens a full-screen workspace: add tools or links and view them side by side.</span></li>' +
           '<li><span class="help-ic">\uFF0B</span><span><b>Suggest a tool</b>The + button sends a tool to the developer for review.</span></li>' +
         '</ul>' +
         '<div class="modal-actions">' +

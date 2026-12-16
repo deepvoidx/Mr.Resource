@@ -360,7 +360,7 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
 #topbtn:hover{transform:translateY(-2px) translateZ(0);}
 
 /* ── Submit (+) floating button — matches admin FAB style ── */
-#submit-btn,#help-btn{
+#submit-btn,#help-btn,#ws-btn{
   position:fixed;bottom:clamp(60px,8vw,82px);right:clamp(14px,2vw,28px);z-index:90;
   width:clamp(48px,4vw,56px);height:clamp(48px,4vw,56px);border-radius:50%;
   background:rgba(255,255,255,0.12);
@@ -379,7 +379,7 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
   -webkit-transform:translateZ(0);transform:translateZ(0);
   text-shadow:0 0 8px rgba(255,255,255,0.55);
 }
-#submit-btn:hover,#help-btn:hover{
+#submit-btn:hover,#help-btn:hover,#ws-btn:hover{
   background:rgba(255,255,255,0.18);
   border-color:rgba(255,255,255,0.48);
   box-shadow:
@@ -564,11 +564,11 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
 
   /* Top / submit buttons — larger tap targets */
   #topbtn{width:42px;height:42px;}
-  #submit-btn,#help-btn{width:44px;height:44px;}
+  #submit-btn,#help-btn,#ws-btn{width:44px;height:44px;}
 }
 
 /* ── Touch targets ── */
-.card[data-url],.fb,.tag-pill,.ca-btn,#topbtn,.sort-btn,#submit-btn,#help-btn,.modal-submit,.modal-cancel{
+.card[data-url],.fb,.tag-pill,.ca-btn,#topbtn,.sort-btn,#submit-btn,#help-btn,#ws-btn,.modal-submit,.modal-cancel{
   touch-action:manipulation;
 }
 
@@ -626,3 +626,66 @@ select.modal-input{cursor:pointer;}
 .help-list li{display:flex;gap:12px;align-items:flex-start;font-size:var(--t-xs);line-height:1.5;color:var(--mute);}
 .help-list li b{display:block;color:#dcdcf0;font-weight:600;font-size:var(--t-sm);margin-bottom:1px;}
 .help-ic{flex-shrink:0;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(108,99,255,.14);border:1px solid rgba(108,99,255,.3);font-size:.9rem;}
+
+/* ═══════════════════════════════════════════════════════════
+   LIQUID GLASS v2 — iOS-26-style: refractive rim, specular
+   highlight that follows the finger/cursor, spring press.
+   Applies to: + / ? / workspace buttons, modal ×, .lg-glass
+   ═══════════════════════════════════════════════════════════ */
+:root{--lg-spring:cubic-bezier(.34,1.56,.64,1);--lg-fluid:cubic-bezier(.22,1,.36,1);}
+#submit-btn,#help-btn,#ws-btn,.modal-close,.lg-glass{
+  isolation:isolate;overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 45%,rgba(255,255,255,.13) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(200%) brightness(1.12);
+  backdrop-filter:blur(18px) saturate(200%) brightness(1.12);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.60),
+    inset 0 -1.5px 1px rgba(255,255,255,.14),
+    inset 0 0 20px rgba(255,255,255,.08),
+    0 10px 28px rgba(0,0,0,.36),
+    0 2px 6px rgba(0,0,0,.26);
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+  transition:transform .5s var(--lg-spring),background .3s,border-color .3s,box-shadow .35s;
+}
+#submit-btn:hover,#help-btn:hover,#ws-btn:hover,.modal-close:hover,.lg-glass:hover{
+  background:linear-gradient(150deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.11) 45%,rgba(255,255,255,.20) 100%);
+  border-color:rgba(255,255,255,.30);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.75),
+    inset 0 -1.5px 1px rgba(255,255,255,.20),
+    inset 0 0 24px rgba(255,255,255,.12),
+    0 14px 36px rgba(0,0,0,.40),
+    0 0 0 4px rgba(255,255,255,.05);
+}
+#submit-btn:hover,#help-btn:hover,#ws-btn:hover{transform:translateY(-2px) scale(1.06) translateZ(0);}
+.modal-close:hover,.lg-glass:hover{transform:scale(1.06);}
+#submit-btn:active,#help-btn:active,#ws-btn:active{transform:scale(.90) translateZ(0);transition-duration:.12s;}
+.modal-close:active,.lg-glass:active{transform:scale(.90);transition-duration:.12s;}
+/* Specular highlight — follows the pointer via --mx/--my (set by workspace.js) */
+#submit-btn::before,#help-btn::before,#ws-btn::before,.modal-close::before,.lg-glass::before{
+  content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at var(--mx,30%) var(--my,16%),rgba(255,255,255,.52) 0%,rgba(255,255,255,.14) 30%,transparent 62%);
+  opacity:.6;transition:opacity .3s;
+}
+#submit-btn:hover::before,#help-btn:hover::before,#ws-btn:hover::before,.modal-close:hover::before,.lg-glass:hover::before,
+#submit-btn:active::before,#help-btn:active::before,#ws-btn:active::before,.modal-close:active::before,.lg-glass:active::before{opacity:1;}
+/* Refractive rim — bright on opposite corners like iOS glass edges */
+#submit-btn::after,#help-btn::after,#ws-btn::after,.modal-close::after,.lg-glass::after{
+  content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from 215deg at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.06) 22%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.06) 72%,rgba(255,255,255,.95));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+}
+#submit-btn:focus-visible,#help-btn:focus-visible,#ws-btn:focus-visible,.modal-close:focus-visible,.lg-glass:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px;}
+.modal-close{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.60),inset 0 0 14px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.30);}
+/* No backdrop-filter support → denser fill so the button never looks flat/empty */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #submit-btn,#help-btn,#ws-btn,.modal-close,.lg-glass{background:linear-gradient(150deg,rgba(90,90,120,.85),rgba(40,40,60,.9));}
+}
+/* iOS/macOS "Reduce transparency" */
+@media (prefers-reduced-transparency:reduce){
+  #submit-btn,#help-btn,#ws-btn,.modal-close,.lg-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(60,60,86,.92);}
+}
