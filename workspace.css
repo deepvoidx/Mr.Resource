@@ -100,8 +100,8 @@
   box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
   transition:background .18s,border-color .18s,color .18s,transform .12s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
 .ws-cbtn:hover{background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));border-color:rgba(255,255,255,.28);color:#fff;}
-.ws-cbtn.open{flex:1;background:linear-gradient(180deg,#6d64ff,#5448e8);border-color:#8f87ff;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:0 1px 3px rgba(0,0,0,.5),0 0 0 1px rgba(84,72,232,.35),inset 0 1px 0 rgba(255,255,255,.28);}
-.ws-cbtn.open:hover{background:linear-gradient(180deg,#7c74ff,#6358f2);border-color:#a39dff;box-shadow:0 0 16px rgba(108,99,255,.45),0 1px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3);}
+.ws-cbtn.open{flex:1;background:linear-gradient(180deg,rgba(150,142,255,.58),rgba(118,108,255,.40));border-color:rgba(176,170,255,.78);color:#fff;text-shadow:0 1px 1px rgba(20,16,60,.35);box-shadow:0 0 14px rgba(108,99,255,.26),inset 0 1px 0 rgba(255,255,255,.26);}
+.ws-cbtn.open:hover{background:linear-gradient(180deg,rgba(162,155,255,.70),rgba(128,119,255,.52));border-color:rgba(194,189,255,.9);color:#fff;box-shadow:0 0 20px rgba(108,99,255,.42),inset 0 1px 0 rgba(255,255,255,.32);}
 .ws-cbtn.sq{width:36px;padding:0;flex-shrink:0;}
 .ws-cbtn.rm:hover{background:linear-gradient(180deg,rgba(244,63,94,.40),rgba(225,29,72,.20));border-color:rgba(251,113,133,.65);color:#fff;}
 @media(pointer:coarse){.ws-cbtn{height:42px;}.ws-cbtn.sq{width:42px;}}

@@ -2,7 +2,7 @@
 
   // ══════════════════════════════════════════════════════════════
   // WORKER URL — paste your Cloudflare Worker URL here after deploying
-  // e.g. 'https://master-resource-submit.yourname.workers.dev'
+  // e.g. 'https://mr-resource-submit.yourname.workers.dev'
   // The token NEVER goes here — it lives in the Worker environment.
   // ══════════════════════════════════════════════════════════════
   var WORKER_URL = 'https://winter-art-8e2b.anshtripathi872.workers.dev/';   // ← paste your Cloudflare Worker URL here
