@@ -51,7 +51,7 @@
     <button class="tab-btn" data-tab="preview">🌐 Site Preview</button>
     <button class="tab-btn" data-tab="history">📋 History <span class="tab-dot" id="hist-dot" role="status" aria-live="polite"></span></button>
     <button class="tab-btn" data-tab="stats">📊 Stats</button>
-    <button class="tab-btn" data-tab="favourites">⭐ My Favourites <span id="favs-tab-count"></span></button>
+    <button class="tab-btn" data-tab="favourites">🗂 Workspace <span id="favs-tab-count"></span></button>
   </div>
 
   <!-- ── HOME TAB ── -->
@@ -67,7 +67,7 @@
       <div class="loc-emoji" aria-hidden="true">🎉</div>
       <div class="loc-title">Congratulations! Your code is now</div>
       <div class="loc-num"><span id="loc-num">–</span> <small>lines</small></div>
-      <div class="loc-sub" id="loc-sub">Counting every code file…</div>
+      <div class="loc-sub" id="loc-sub">Counting every file…</div>
       <details class="loc-det"><summary>Breakdown by file</summary><div id="loc-files" class="loc-files"></div></details>
     </div>
   </div>
@@ -210,41 +210,50 @@
     </div>
   </div>
 
-  <!-- ── MY FAVOURITES TAB (admin-only; stored in this browser, never published) ── -->
+  <!-- ── WORKSPACE TAB (admin-only): "My Favourites" is the pinned first workspace, custom workspaces follow ── -->
   <div class="tab-content" id="tab-favourites">
     <div class="sec-hdr">
-      <h2>My Favourites</h2>
-      <span class="sec-count" id="favs-count">–</span>
-      <div class="ml-auto flex gap8">
-        <button class="btn btn-ghost btn-sm" id="fav-io-btn" title="Backup / restore your favourites">⇅ Backup</button>
-        <button class="btn btn-primary btn-sm" id="fav-add-btn">＋ Add tools</button>
-      </div>
+      <h2>🗂 Workspace</h2>
+      <span class="sec-count" id="ws-count">0</span>
+      <div class="ml-auto flex gap8"><button class="btn btn-primary btn-sm" id="ws-new-btn" type="button">＋ New workspace</button></div>
     </div>
     <p class="fav-note">Saved permanently in the repo (<code>admin-favourites.json</code>) and mirrored in this browser, so clearing your browser cannot lose them. Tools come from the same list as the public page. <span id="fav-sync"></span></p>
-    <!-- Workspaces: purpose-based groups of tools (expand to see the tools) -->
+    <!-- Pinned workspace: My Favourites (the ☆ stars in the Tools tab feed this one) -->
+    <div class="ws-list ws-pinned-wrap">
+      <div class="ws open ws-pinned" id="ws-fav-box">
+        <div class="ws-head">
+          <button type="button" class="ws-toggle" id="ws-fav-toggle" aria-expanded="true" aria-controls="ws-fav-body">
+            <svg class="ws-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            <span class="ws-name">⭐ My Favourites</span>
+            <span class="ws-badge" id="favs-count">–</span>
+          </button>
+          <div class="ws-actions">
+            <button class="btn btn-ghost btn-sm" id="fav-io-btn" type="button" title="Backup / restore your favourites">⇅ Backup</button>
+            <button class="btn btn-primary btn-sm" id="fav-add-btn" type="button">＋ Add tools</button>
+          </div>
+        </div>
+        <div class="ws-body" id="ws-fav-body">
+          <div class="tools-controls">
+            <div class="admin-search" style="flex:1;min-width:0;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input type="search" id="favs-search" placeholder="Search your favourites…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search favourites"/>
+            </div>
+          </div>
+          <div id="favs-missing" class="fav-missing hidden"></div>
+          <div id="favs-list" class="fav-grid"></div>
+          <div id="favs-empty" class="empty-state hidden">
+            <div class="empty-icon">⭐</div>
+            <div>No favourites yet — tap ☆ on any tool in the Tools tab, or use “＋ Add tools”.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Custom workspaces: purpose-based groups of tools (expand to see the tools) -->
     <div class="ws-section" id="ws-section">
-      <div class="sec-hdr" style="margin-bottom:10px;">
-        <h2 style="font-size:.95rem;">🗂 Workspaces</h2>
-        <span class="sec-count" id="ws-count">0</span>
-        <div class="ml-auto flex gap8"><button class="btn btn-primary btn-sm" id="ws-new-btn" type="button">＋ New workspace</button></div>
-      </div>
       <div id="ws-list" class="ws-list"></div>
-      <div id="ws-empty" class="ws-empty hidden">No workspaces yet. Create one for a purpose (e.g. “Video editing”), then add the tools you use for it.</div>
-    </div>
-    <div class="ws-subhdr">⭐ All Favourites</div>
-    <div class="tools-controls">
-      <div class="admin-search" style="flex:1;min-width:180px;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-        </svg>
-        <input type="search" id="favs-search" placeholder="Search your favourites…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search favourites"/>
-      </div>
-    </div>
-    <div id="favs-missing" class="fav-missing hidden"></div>
-    <div id="favs-list" class="fav-grid"></div>
-    <div id="favs-empty" class="empty-state hidden">
-      <div class="empty-icon">⭐</div>
-      <div>No favourites yet — tap ☆ on any tool in the Tools tab, or use “＋ Add tools”.</div>
+      <div id="ws-empty" class="ws-empty hidden">No custom workspaces yet. Create one for a purpose (e.g. “Video editing”), then add the tools you use for it.</div>
     </div>
   </div>
   <!-- ── Floating Add Tool button ── -->
@@ -420,7 +429,7 @@
   <div class="modal-box" style="width:min(560px,100%);">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
       <div class="modal-title" id="fav-add-title" style="margin-bottom:0;">⭐ Add to My Favourites</div>
-      <button id="fav-add-x" style="background:none;border:none;color:var(--mute);cursor:pointer;font-size:1.3rem;line-height:1;padding:4px 6px;" title="Close" aria-label="Close">✕</button>
+      <button id="fav-add-x" class="x-btn" type="button" title="Close" aria-label="Close">✕</button>
     </div>
     <div class="admin-search" style="margin-bottom:10px;">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

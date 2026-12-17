@@ -228,7 +228,7 @@ function updateTabCounts() {
   if (el1) el1.innerHTML = tc ? '<span class="badge-count">'+tc+'</span>' : '';
   if (el2) el2.innerHTML = cc ? '<span class="badge-count">'+cc+'</span>' : '';
   var el3 = document.getElementById('favs-tab-count');
-  if (el3) el3.innerHTML = (typeof favs !== 'undefined' && favs.length) ? '<span class="badge-count">'+favs.length+'</span>' : '';
+  if (el3) { var wn = 1 + ((typeof workspaces !== 'undefined' && workspaces) ? workspaces.length : 0); el3.innerHTML = '<span class="badge-count">'+wn+'</span>'; }   // pinned My Favourites + custom workspaces
 }
 
 // ── Call after any data mutation to keep stats current ──
@@ -1749,6 +1749,7 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
     if (fab)     fab.classList.toggle('visible', tab === 'tools');
     if (catFab2) catFab2.classList.toggle('visible', tab === 'categories');
     if (tab === 'stats') renderStats();
+    if (tab === 'home') locRefresh();                       // cheap: only changed files are re-read
     if (tab === 'history') {
       // Always fetch fresh — deploy status changes over time
       historyLoaded = false;
@@ -1870,48 +1871,66 @@ document.querySelectorAll('[data-fbf]').forEach(function(b){
 });
 
 // ── Liquid glass tab indicator ────────────────────────────────
-function moveLiquidIndicator(activeBtn) {
+// Positions come from layout values (offsetLeft / offsetWidth), so the :active scale of a pressed tab cannot skew them.
+// Every move starts from where the pill is drawn right now, the previous animation is cancelled first, and the pill is
+// committed to its exact final box straight away — rapid taps, tab-count badges changing a tab's width, resizes and
+// rotation can never leave it half on one tab and half on another.
+var liq = { anim:null, btn:null };
+function liqSet(ind, l, w) { ind.style.left = l + 'px'; ind.style.width = w + 'px'; }
+function liqStop() {
+  var a = liq.anim; liq.anim = null;
+  if (a) { try { a.onfinish = null; a.oncancel = null; a.cancel(); } catch (e) {} }
+}
+function liqReveal(bar, l, w) {                       // keep the active tab inside the scrollable bar
+  var pad = 16, v0 = bar.scrollLeft, v1 = v0 + bar.clientWidth, to = null;
+  if (l - pad < v0) to = Math.max(0, l - pad);
+  else if (l + w + pad > v1) to = l + w + pad - bar.clientWidth;
+  if (to == null) return;
+  try { bar.scrollTo({ left: to, behavior: 'smooth' }); } catch (e) { bar.scrollLeft = to; }
+}
+function moveLiquidIndicator(activeBtn, instant) {
   var ind = document.getElementById('tab-indicator');
   var bar = document.querySelector('.tabs-bar');
   if (!ind || !bar || !activeBtn) return;
-  var barRect = bar.getBoundingClientRect();
-  var btnRect = activeBtn.getBoundingClientRect();
-  var newLeft  = btnRect.left - barRect.left + bar.scrollLeft;
-  var newWidth = btnRect.width;
-
-  // Read current rendered position (parseFloat handles 'px' suffix)
-  var curLeft  = parseFloat(ind.style.left)  || newLeft;
-  var curWidth = parseFloat(ind.style.width) || newWidth;
-
-  // Phase 1: instantly stretch the pill to span from its current left edge
-  // to the far edge of the target button (liquid glass "pull" effect)
-  var isRight   = newLeft > curLeft;
-  var stretchL  = isRight ? curLeft           : newLeft;
-  var stretchW  = isRight
-    ? (newLeft + newWidth) - curLeft          // extend right
-    : (curLeft + curWidth) - newLeft;         // extend left
-
-  ind.style.transition = 'none';
-  ind.style.left  = stretchL + 'px';
-  ind.style.width = stretchW + 'px';
-
-  // Phase 2: spring-contract to final position
-  requestAnimationFrame(function(){
-    requestAnimationFrame(function(){
-      // Left snaps fast; width contracts with a springy overshoot
-      ind.style.transition =
-        'left 0.26s cubic-bezier(0.25, 1.0, 0.5, 1), ' +
-        'width 0.38s cubic-bezier(0.34, 1.56, 0.64, 1)';
-      ind.style.left  = newLeft  + 'px';
-      ind.style.width = newWidth + 'px';
-    });
-  });
+  var tl = activeBtn.offsetLeft, tw = activeBtn.offsetWidth;
+  if (!tw) return;                                    // panel hidden (login screen): the observer re-places it once visible
+  liq.btn = activeBtn;
+  var placed = ind.style.width !== '';
+  var cl = ind.offsetLeft, cw = ind.offsetWidth;      // what is drawn right now, including any running animation
+  if (placed) liqSet(ind, cl, cw);                    // freeze there, then drop the old animation (no jump)
+  liqStop();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (instant || reduce || !placed || !ind.animate || (cl === tl && cw === tw)) { liqSet(ind, tl, tw); liqReveal(bar, tl, tw); return; }
+  var toRight = tl > cl;
+  var sl = toRight ? cl : tl, sw = toRight ? (tl + tw) - cl : (cl + cw) - tl;     // stretched span covering both tabs
+  var a;
+  try {
+    a = ind.animate([
+      { left: cl + 'px', width: cw + 'px' },
+      { left: sl + 'px', width: sw + 'px', offset: .42 },
+      { left: tl + 'px', width: tw + 'px' }
+    ], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)' });
+  } catch (e) { liqSet(ind, tl, tw); liqReveal(bar, tl, tw); return; }
+  liq.anim = a;
+  liqSet(ind, tl, tw);                                // final box is committed now; the animation only draws the way there
+  a.onfinish = a.oncancel = function () { if (liq.anim === a) liq.anim = null; };
+  liqReveal(bar, tl, tw);
 }
-// Set initial position after DOM ready
-requestAnimationFrame(function(){
-  var active = document.querySelector('.tab-btn.active');
-  if (active) moveLiquidIndicator(active);
-});
+// Keep the pill glued to the active tab whenever tab widths change (count badges, fonts, resize, rotation)
+(function () {
+  var raf = 0, bar = document.querySelector('.tabs-bar');
+  function sync() { raf = 0; var a = document.querySelector('.tab-btn.active'); if (a) moveLiquidIndicator(a, true); }
+  function sched() { if (!raf) raf = requestAnimationFrame(sync); }
+  if (window.ResizeObserver && bar) {
+    var ro = new ResizeObserver(sched);
+    ro.observe(bar);
+    Array.prototype.forEach.call(document.querySelectorAll('.tab-btn'), function (b) { ro.observe(b); });
+  }
+  window.addEventListener('resize', sched);
+  window.addEventListener('orientationchange', sched);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sched);
+  sched();
+})();
 
 // ── FAB: Add Tool floating button ─────────────────────────────
 (function(){
@@ -2307,8 +2326,9 @@ function renderWorkspaces() {
   var list = document.getElementById('ws-list'); if (!list) return;
   var empty = document.getElementById('ws-empty'), cnt = document.getElementById('ws-count');
   list.innerHTML = '';
-  if (cnt) cnt.textContent = workspaces.length;
+  if (cnt) cnt.textContent = workspaces.length + 1;      // +1 = the pinned My Favourites workspace
   if (empty) empty.classList.toggle('hidden', workspaces.length > 0);
+  updateTabCounts();
   if (!S.toolsData) return;
   var frag = document.createDocumentFragment();
   workspaces.forEach(function(w){
@@ -2495,6 +2515,15 @@ function openFavPicker() {
 }
 function closeFavPicker() { document.getElementById('fav-add-modal').classList.add('hidden'); favPickWs = null; renderFavourites(); }
 document.getElementById('fav-add-btn').addEventListener('click', function(){ favPickWs = null; openFavPicker(); });
+// Pinned "My Favourites" workspace: collapse / expand like the other workspaces
+(function(){
+  var box = document.getElementById('ws-fav-box'), tg = document.getElementById('ws-fav-toggle'), body = document.getElementById('ws-fav-body');
+  if (!box || !tg || !body) return;
+  tg.addEventListener('click', function(){
+    var now = !box.classList.contains('open');
+    box.classList.toggle('open', now); tg.setAttribute('aria-expanded', now ? 'true' : 'false'); body.hidden = !now;
+  });
+})();
 document.getElementById('fav-add-done').addEventListener('click', closeFavPicker);
 document.getElementById('fav-add-x').addEventListener('click', closeFavPicker);
 document.getElementById('fav-add-modal').addEventListener('click', function(e){ if (e.target === this) closeFavPicker(); });
@@ -2610,17 +2639,19 @@ function histHeadline(msg, files) {
 }
 
 // ── Lines-of-code counter (Home tab): every code file in the repo, refreshed automatically ──
-var LOC_EXT = /\.(html?|css|scss|sass|less|js|mjs|cjs|jsx|ts|tsx|vue|svelte|py|php|rb|go|java|kt|swift|c|cc|cpp|h|hpp|cs|rs|sh|bash|sql|ya?ml|toml)$/i, LOC_CACHE_KEY = 'mr_loc_cache_v1', LOC_LAST_KEY = 'mr_loc_last_v1';
+// Counts EVERY text file in the repo (html/css/js, the .json data files the admin panel edits, docs, config…).
+// Only known binary formats / lockfiles are skipped by name; anything else that turns out to be binary (NUL byte) is skipped by content.
+var LOC_SKIP = /\.(png|jpe?g|gif|webp|avif|bmp|ico|icns|tiff?|psd|svg|woff2?|ttf|otf|eot|pdf|zip|gz|tgz|bz2|7z|rar|mp3|mp4|m4a|wav|ogg|webm|mov|avi|mkv|wasm|bin|exe|dll|so|dylib|class|jar|map)$/i, LOC_LOCK = /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|composer\.lock)$/i, LOC_CACHE_KEY = 'mr_loc_cache_v1', LOC_LAST_KEY = 'mr_loc_last_v1';
 var loc = { busy:false, again:false, total:null, shown:0, anim:0 };
-function locBlobLines(b64) {
+function locBlobLines(b64) {                      // -1 = binary file (not counted)
   var bin = atob(String(b64 || '').replace(/\s/g, '')), n = 0;
-  for (var i = 0; i < bin.length; i++) if (bin.charCodeAt(i) === 10) n++;
+  for (var i = 0; i < bin.length; i++) { var cc = bin.charCodeAt(i); if (cc === 0) return -1; if (cc === 10) n++; }
   if (bin.length && bin.charCodeAt(bin.length - 1) !== 10) n++;
   return n;
 }
 function locLoadCache() {
   try { var o = JSON.parse(localStorage.getItem(LOC_CACHE_KEY) || '{}'), out = Object.create(null);
-    if (o && typeof o === 'object') Object.keys(o).forEach(function(k){ if (/^[0-9a-f]{40}$/.test(k) && typeof o[k] === 'number' && o[k] >= 0 && o[k] < 1e7) out[k] = o[k]; });
+    if (o && typeof o === 'object') Object.keys(o).forEach(function(k){ if (/^[0-9a-f]{40}$/.test(k) && typeof o[k] === 'number' && o[k] >= -1 && o[k] < 1e7) out[k] = o[k]; });
     return out; } catch (e) { return Object.create(null); }
 }
 function locRender(total, files, prevTotal, partial) {
@@ -2636,7 +2667,7 @@ function locRender(total, files, prevTotal, partial) {
   loc.anim = requestAnimationFrame(step);
   var d = prevTotal == null ? 0 : total - prevTotal;
   subEl.className = 'loc-sub' + (d > 0 ? ' up' : '');
-  subEl.textContent = 'across ' + files.length + ' code file' + (files.length === 1 ? '' : 's') + (d ? ' · ' + (d > 0 ? '+' : '\u2212') + Math.abs(d).toLocaleString() + ' since last time' : '') + (partial ? ' · some files could not be read' : '');
+  subEl.textContent = 'across ' + files.length + ' file' + (files.length === 1 ? '' : 's') + (d ? ' · ' + (d > 0 ? '+' : '\u2212') + Math.abs(d).toLocaleString() + ' since last time' : '') + (partial ? ' · some files could not be read' : '');
   list.innerHTML = '';
   files.slice().sort(function(a, b){ return b.n - a.n; }).forEach(function(f){
     var r = document.createElement('div'); r.className = 'loc-row';
@@ -2653,14 +2684,15 @@ function locRefresh() {
   fetch(base + '/git/trees/' + encodeURIComponent(GH.branch) + '?recursive=1', { headers:apiHeaders(), cache:'no-store' })
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(t){
+      if (t.truncated) partial = true;               // GitHub cut the listing (huge repo): say so instead of silently under-counting
       var files = (t.tree || []).filter(function(x){
-        return x.type === 'blob' && LOC_EXT.test(x.path) && !/(^|\/)node_modules\//.test(x.path) && !/\.min\.(js|css)$/i.test(x.path) && (x.size || 0) < 1500000 && /^[0-9a-f]{40}$/.test(x.sha);
+        return x.type === 'blob' && !LOC_SKIP.test(x.path) && !LOC_LOCK.test(x.path) && !/(^|\/)(node_modules|\.git)\//.test(x.path) && !/\.min\.(js|css)$/i.test(x.path) && (x.size || 0) < 3000000 && /^[0-9a-f]{40}$/.test(x.sha);
       });
       return Promise.all(files.map(function(f){
-        if (cache[f.sha] != null) { fresh[f.sha] = cache[f.sha]; return { path:f.path, n:cache[f.sha] }; }
+        if (cache[f.sha] != null) { fresh[f.sha] = cache[f.sha]; return cache[f.sha] < 0 ? null : { path:f.path, n:cache[f.sha] }; }
         return fetch(base + '/git/blobs/' + f.sha, { headers:apiHeaders() })
           .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function(b){ var n = locBlobLines(b.content); fresh[f.sha] = n; return { path:f.path, n:n }; })
+          .then(function(b){ var n = locBlobLines(b.content); fresh[f.sha] = n; return n < 0 ? null : { path:f.path, n:n }; })
           .catch(function(){ partial = true; return null; });
       }));
     })
@@ -2677,10 +2709,13 @@ function locRefresh() {
 }
 
 // ── Live deploy watcher: no manual refresh needed ──
-var live = { head:null, status:null, timer:0, busy:false, deployedFor:null, failedFor:null, own:null };
+var PENDING_MAX_MS = 150000;     // how long a freshly pushed commit may show as "Deploying" before GitHub lists its build
+var live = { head:null, status:null, eff:null, timer:0, busy:false, deployedFor:null, failedFor:null, own:null, pendingFor:null, pendingAt:0 };
 function setDeployBadge(status) {
   setHistDot(status === 'built' ? 'live' : (status === 'building' || status === 'queued') ? 'building' : status === 'errored' ? 'failed' : '');
   var badge = document.getElementById('deploy-status-badge'); if (!badge) return;
+  if (badge._st === status) { pulseAll(); return; }          // unchanged: leave the running pulse alone
+  badge._st = status;
   if (status === 'built') {
     badge.innerHTML = '<span class="badge-dot" style="background:#10b981;box-shadow:0 0 5px #10b981;"></span> Live';
     badge.className = 'deploy-badge live'; badge.style.display = 'inline-flex';
@@ -2705,6 +2740,8 @@ function pulseAll() { Array.prototype.forEach.call(document.querySelectorAll('.d
 var histDotState = '';
 function setHistDot(state) {                       // '', 'building' (yellow), 'live' (green), 'failed' (red)
   var d = document.getElementById('hist-dot'); if (!d) return;
+  if (d._init && histDotState === state) { if (state === 'building') startPulse(d); return; }   // same state: never restart the blink
+  d._init = true;
   histDotState = state;
   stopPulse(d);
   d.className = 'tab-dot' + (state ? ' ' + state : '');
@@ -2729,10 +2766,15 @@ function liveCheck() {
     var b = res[1] && res[1][0] || null, st = b ? b.status : null;
     var bc = b ? (typeof b.commit === 'string' ? b.commit : (b.commit && b.commit.sha) || null) : null;
     if (!head) return;
-    setDeployBadge(st);
     var wasBuilding = live.status === 'building' || live.status === 'queued';
     var first = live.head === null;
     var headChanged = !first && head !== live.head;
+    if (headChanged) { live.pendingFor = head; live.pendingAt = Date.now(); }
+    // Between the push and the moment GitHub lists the new build, the newest build is still the OLD commit's "built".
+    // Show that gap as Deploying (yellow) too — but never for longer than PENDING_MAX_MS.
+    var eff = st;
+    if (st === 'built' && bc && bc !== head && live.pendingFor === head && (Date.now() - live.pendingAt) < PENDING_MAX_MS) eff = 'building';
+    setDeployBadge(eff);
     var statusChanged = !first && st !== live.status;
     var deployed = st === 'built' && (bc ? (bc === head && live.deployedFor !== bc) : wasBuilding);
     var failed = st === 'errored' && bc === head && live.failedFor !== bc;
@@ -2744,10 +2786,10 @@ function liveCheck() {
       if (headChanged || deployed || failed) locRefresh();
       if (headChanged || deployed || failed || statusChanged) { historyLoaded = false; if (S.activeTab === 'history') fetchHistory(true); }
     }
-    live.head = head; live.status = st;
+    live.head = head; live.status = st; live.eff = eff;
   }).catch(function(){}).then(function(){
     live.busy = false;
-    liveSchedule(live.status === 'building' || live.status === 'queued' ? 4000 : 10000);
+    liveSchedule(live.eff === 'building' || live.eff === 'queued' ? 4000 : 10000);
   });
 }
 // iOS freezes timers in background tabs: re-check the moment the page is visible / focused / back online
