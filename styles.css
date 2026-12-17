@@ -60,22 +60,27 @@ h1 span{color:var(--acc);}
 .stat small{font-size:var(--t-xs);color:var(--mute);letter-spacing:1px;text-transform:uppercase;}
 .eyebrow,.stat{-webkit-user-select:none;user-select:none;}
 
-/* ── Sticky ctrl bar — backdrop-filter OK here (1 layer) ── */
+/* ── Sticky ctrl bar: one floating glass panel that binds search + categories together ── */
 .ctrl{
   display:flex;flex-wrap:wrap;gap:clamp(8px,1vw,14px);align-items:flex-start;
-  position:sticky;top:0;z-index:50;
-  padding:clamp(10px,1.2vw,16px) 0 clamp(14px,1.6vw,22px);
-  /* Gradient: solid at top (masks scrolled content) → transparent at bottom
-     (no hard edge, elements feel like they're floating, not on a panel) */
-  background:linear-gradient(
-    to bottom,
-    rgba(8,8,15,0.97) 0%,
-    rgba(8,8,15,0.95) 60%,
-    rgba(8,8,15,0.0) 100%
-  );
+  position:sticky;top:clamp(8px,1.2vw,14px);z-index:50;
+  margin-bottom:clamp(8px,1vw,12px);
+  padding:clamp(10px,1.3vw,18px);
+  border-radius:clamp(14px,1.7vw,22px);
+  background:linear-gradient(180deg,rgba(30,30,48,0.74) 0%,rgba(16,16,28,0.70) 100%);
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:0 14px 38px rgba(0,0,0,0.45),0 2px 8px rgba(0,0,0,0.30),0 0 0 1px rgba(108,99,255,0.05),inset 0 1px 0 rgba(255,255,255,0.08);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
   /* GPU compositing — keeps Android scroll smooth */
   transform:translateZ(0);
   -webkit-transform:translateZ(0);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .ctrl{background:linear-gradient(180deg,rgba(26,26,42,0.97),rgba(16,16,28,0.97));}
+}
+@media (prefers-reduced-transparency:reduce){
+  .ctrl{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,20,34,0.97);}
 }
 
 /* ── Search box — solid background, no backdrop-filter ── */
@@ -162,6 +167,8 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
   /* GPU hint for button press animation */
   -webkit-transform:translateZ(0);transform:translateZ(0);
 }
+/* Mobile pills must be allowed to wrap: the earlier mobile block loses to the base nowrap above, which clipped long names */
+@media(max-width:600px){.fb{white-space:normal;overflow-wrap:anywhere;}}
 .fb:hover{border-color:rgba(255,255,255,0.18);color:#d8d8f0;background:rgba(255,255,255,0.06);}
 .fb:active{transform:scale(0.97) translateZ(0);}
 .fb.active{
