@@ -628,64 +628,65 @@ select.modal-input{cursor:pointer;}
 .help-ic{flex-shrink:0;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(108,99,255,.14);border:1px solid rgba(108,99,255,.3);font-size:.9rem;}
 
 /* ═══════════════════════════════════════════════════════════
-   LIQUID GLASS v2 — iOS-26-style: refractive rim, specular
-   highlight that follows the finger/cursor, spring press.
+   LIQUID GLASS v3 — calm, dark-tinted glass (iOS 26 feel):
+   deep tint, hairline rim, soft top sheen. No white glow.
    Applies to: + / ? / workspace buttons, modal ×, .lg-glass
    ═══════════════════════════════════════════════════════════ */
-:root{--lg-spring:cubic-bezier(.34,1.56,.64,1);--lg-fluid:cubic-bezier(.22,1,.36,1);}
+:root{--lg-spring:cubic-bezier(.32,1.28,.5,1);--lg-fluid:cubic-bezier(.22,1,.36,1);}
 #submit-btn,#help-btn,#ws-btn,.modal-close,.lg-glass{
   isolation:isolate;overflow:hidden;
-  background:linear-gradient(150deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 45%,rgba(255,255,255,.13) 100%);
-  -webkit-backdrop-filter:blur(18px) saturate(200%) brightness(1.12);
-  backdrop-filter:blur(18px) saturate(200%) brightness(1.12);
-  border:1px solid rgba(255,255,255,.16);
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 45%,rgba(255,255,255,.055) 100%),
+    rgba(24,24,40,.42);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.10);
+  color:rgba(255,255,255,.90);
   box-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,.60),
-    inset 0 -1.5px 1px rgba(255,255,255,.14),
-    inset 0 0 20px rgba(255,255,255,.08),
-    0 10px 28px rgba(0,0,0,.36),
-    0 2px 6px rgba(0,0,0,.26);
-  text-shadow:0 1px 2px rgba(0,0,0,.35);
-  transition:transform .5s var(--lg-spring),background .3s,border-color .3s,box-shadow .35s;
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 -1px 0 rgba(0,0,0,.24),
+    0 8px 22px rgba(0,0,0,.34),
+    0 1px 3px rgba(0,0,0,.30);
+  text-shadow:none;
+  transition:transform .45s var(--lg-spring),background .35s,border-color .35s,box-shadow .35s;
 }
 #submit-btn:hover,#help-btn:hover,#ws-btn:hover,.modal-close:hover,.lg-glass:hover{
-  background:linear-gradient(150deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.11) 45%,rgba(255,255,255,.20) 100%);
-  border-color:rgba(255,255,255,.30);
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.045) 45%,rgba(255,255,255,.075) 100%),
+    rgba(28,28,46,.46);
+  border-color:rgba(255,255,255,.15);
   box-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,.75),
-    inset 0 -1.5px 1px rgba(255,255,255,.20),
-    inset 0 0 24px rgba(255,255,255,.12),
-    0 14px 36px rgba(0,0,0,.40),
-    0 0 0 4px rgba(255,255,255,.05);
+    inset 0 1px 0 rgba(255,255,255,.26),
+    inset 0 -1px 0 rgba(0,0,0,.26),
+    0 12px 28px rgba(0,0,0,.38),
+    0 1px 3px rgba(0,0,0,.30);
 }
-#submit-btn:hover,#help-btn:hover,#ws-btn:hover{transform:translateY(-2px) scale(1.06) translateZ(0);}
-.modal-close:hover,.lg-glass:hover{transform:scale(1.06);}
-#submit-btn:active,#help-btn:active,#ws-btn:active{transform:scale(.90) translateZ(0);transition-duration:.12s;}
-.modal-close:active,.lg-glass:active{transform:scale(.90);transition-duration:.12s;}
-/* Specular highlight — follows the pointer via --mx/--my (set by workspace.js) */
+#submit-btn:hover,#help-btn:hover,#ws-btn:hover{transform:translateY(-1px) scale(1.03) translateZ(0);}
+.modal-close:hover,.lg-glass:hover{transform:scale(1.03);}
+#submit-btn:active,#help-btn:active,#ws-btn:active{transform:scale(.94) translateZ(0);transition-duration:.14s;}
+.modal-close:active,.lg-glass:active{transform:scale(.94);transition-duration:.14s;}
+/* Soft sheen — a faint light that drifts toward the finger/cursor (--mx/--my from workspace.js) */
 #submit-btn::before,#help-btn::before,#ws-btn::before,.modal-close::before,.lg-glass::before{
   content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(circle at var(--mx,30%) var(--my,16%),rgba(255,255,255,.52) 0%,rgba(255,255,255,.14) 30%,transparent 62%);
-  opacity:.6;transition:opacity .3s;
+  background:radial-gradient(circle at var(--mx,32%) var(--my,6%),rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 38%,transparent 64%);
+  opacity:.75;transition:opacity .4s;
 }
 #submit-btn:hover::before,#help-btn:hover::before,#ws-btn:hover::before,.modal-close:hover::before,.lg-glass:hover::before,
 #submit-btn:active::before,#help-btn:active::before,#ws-btn:active::before,.modal-close:active::before,.lg-glass:active::before{opacity:1;}
-/* Refractive rim — bright on opposite corners like iOS glass edges */
+/* Hairline rim — brighter at two opposite corners, almost invisible elsewhere */
 #submit-btn::after,#help-btn::after,#ws-btn::after,.modal-close::after,.lg-glass::after{
   content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;
-  background:conic-gradient(from 215deg at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.06) 22%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.06) 72%,rgba(255,255,255,.95));
+  background:conic-gradient(from 215deg at 50% 50%,rgba(255,255,255,.40),rgba(255,255,255,.03) 24%,rgba(255,255,255,.20) 50%,rgba(255,255,255,.03) 74%,rgba(255,255,255,.40));
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;
   mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   mask-composite:exclude;
 }
-#submit-btn:focus-visible,#help-btn:focus-visible,#ws-btn:focus-visible,.modal-close:focus-visible,.lg-glass:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px;}
-.modal-close{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.60),inset 0 0 14px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.30);}
-/* No backdrop-filter support → denser fill so the button never looks flat/empty */
+#submit-btn:focus-visible,#help-btn:focus-visible,#ws-btn:focus-visible,.modal-close:focus-visible,.lg-glass:focus-visible{outline:2px solid rgba(160,150,255,.85);outline-offset:3px;}
+.modal-close{box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(0,0,0,.22),0 4px 12px rgba(0,0,0,.30);}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  #submit-btn,#help-btn,#ws-btn,.modal-close,.lg-glass{background:linear-gradient(150deg,rgba(90,90,120,.85),rgba(40,40,60,.9));}
+  #submit-btn,#help-btn,#ws-btn,.modal-close,.lg-glass{background:linear-gradient(155deg,rgba(70,70,96,.92),rgba(34,34,52,.95));}
 }
-/* iOS/macOS "Reduce transparency" */
 @media (prefers-reduced-transparency:reduce){
-  #submit-btn,#help-btn,#ws-btn,.modal-close,.lg-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(60,60,86,.92);}
+  #submit-btn,#help-btn,#ws-btn,.modal-close,.lg-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(48,48,70,.95);}
 }
