@@ -24,6 +24,7 @@
     expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
     shrink: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
   };
   function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICON[name] + '</svg>'; }  // static strings only
@@ -91,7 +92,7 @@
 
   // ── Window ───────────────────────────────────────────────────
   var root, grid, empty, titleEl, nameInput, metaEl, sheet, sheetBox, sheetTitle, sheetBody, opener = null, built = false;
-  var panes = {}, maxId = null, sheetOpen = false, prevOverflow = '';
+  var panes = {}, openId = null, sheetOpen = false, prevOverflow = '';
 
   function build() {
     if (built) return; built = true;
@@ -99,7 +100,7 @@
 
     var head = h('div', 'ws-head');
     var brand = h('div', 'ws-brand');
-    var logo = h('span', 'ws-logo lg-glass'); logo.innerHTML = svg('ws');
+    var logo = h('span', 'ws-logo'); logo.innerHTML = svg('ws');
     var tw = h('div', 'ws-titlewrap');
     titleEl = h('h2', 'ws-title', state.name);
     nameInput = h('input', 'ws-name'); nameInput.type = 'text'; nameInput.maxLength = NAME_MAX; nameInput.hidden = true;
@@ -109,11 +110,11 @@
     brand.appendChild(logo); brand.appendChild(tw);
 
     var actions = h('div', 'ws-actions');
-    var bRen = btn('ws-btn lg-glass', 'pencil', 'Rename workspace', 'Rename');
-    var bTools = btn('ws-btn lg-glass', 'tools', 'Add tools', 'Add tools');
-    var bLink = btn('ws-btn lg-glass', 'link', 'Add link', 'Add link');
+    var bRen = btn('ws-btn ghost', 'pencil', 'Rename workspace', 'Rename');
+    var bTools = btn('ws-btn ghost', 'tools', 'Add tools', 'Add tools');
+    var bLink = btn('ws-btn ghost', 'link', 'Add link', 'Add link');
     actions.appendChild(bRen); actions.appendChild(bTools); actions.appendChild(bLink);
-    var bClose = btn('ws-ibtn ws-close lg-glass', 'close', 'Close workspace');
+    var bClose = btn('ws-ibtn ws-close', 'close', 'Close workspace');
 
     head.appendChild(brand); head.appendChild(actions); head.appendChild(bClose);
 
@@ -126,7 +127,7 @@
     sheet = h('div', 'ws-sheet');
     var box = sheetBox = h('div', 'ws-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
     var bh = h('div', 'ws-box-head'); sheetTitle = h('div', 'ws-box-title');
-    var sClose = btn('ws-ibtn lg-glass', 'close', 'Close');
+    var sClose = btn('ws-ibtn', 'close', 'Close');
     bh.appendChild(sheetTitle); bh.appendChild(sClose);
     sheetBody = h('div', 'ws-box-body');
     box.appendChild(bh); box.appendChild(sheetBody); sheet.appendChild(box);
@@ -151,7 +152,7 @@
       e.stopPropagation();                         // keep app.js global shortcuts out of the workspace
       if (e.key !== 'Escape') return;
       e.preventDefault();
-      if (sheetOpen) closeSheet(); else if (maxId) unmax(); else close();
+      if (sheetOpen) closeSheet(); else if (openId) minimize(); else close();
     });
   }
 
@@ -180,7 +181,7 @@
     setTimeout(function () { root.focus({ preventScroll: true }); }, 60);
   }
   function close() {
-    endRename(true); closeSheet(); unmax();
+    endRename(true); closeSheet(); minimize();
     root.classList.remove('open');
     lock(false);
     if (opener && opener.focus) setTimeout(function () { opener.focus(); }, 50);
@@ -212,7 +213,7 @@
     });
     Object.keys(panes).forEach(function (id) {
       if (seen[id]) return;
-      if (maxId === id) unmax();
+      if (openId === id) openId = null;
       panes[id].destroy(); delete panes[id];
     });
     var n = state.items.length;
@@ -221,37 +222,53 @@
     layout();
     if (sheetOpen) refreshSheet();
   }
-  function destroyPanes() { Object.keys(panes).forEach(function (id) { panes[id].destroy(); delete panes[id]; }); maxId = null; }
+  function destroyPanes() { Object.keys(panes).forEach(function (id) { panes[id].destroy(); delete panes[id]; }); openId = null; }
 
-  // ── Panes ────────────────────────────────────────────────────
+  // ── Cards (the divided screen) + full windows (opened on click) ──
   function likelyBlocked(u) {
     var hn = host(u);
     return LIKELY_BLOCKED.some(function (b) { return hn === b || hn.slice(-(b.length + 1)) === '.' + b; });
   }
   function openTab(u) { window.open(u, '_blank', 'noopener,noreferrer'); }
+  function findTool(u) {
+    var ts = MR.tools() || [];
+    for (var i = 0; i < ts.length; i++) {
+      var t = ts[i];
+      if (t && typeof t.url === 'string') { var c = checkUrl(t.url); if (c.ok && c.url === u) return t; }
+    }
+    return null;
+  }
 
   function makePane(it) {
-    var el = h('section', 'ws-pane'); el.setAttribute('aria-label', it.n);
-    var head = h('header', 'ws-phead');
-    head.appendChild(h('span', 'ws-fav', (it.n.charAt(0) || '•').toUpperCase()));
-    var ttl = h('span', 'ws-ptitle', it.n); ttl.title = it.u; head.appendChild(ttl);
-    var bMin = btn('ws-ibtn ws-min lg-glass', 'shrink', 'Minimize', 'Minimize');
-    var bMax = btn('ws-ibtn ws-expand lg-glass', 'expand', 'Open in full window');
-    var bExt = btn('ws-ibtn ws-ext lg-glass', 'ext', 'Open in new tab');
-    var bDel = btn('ws-ibtn ws-del lg-glass', 'close', 'Remove from workspace');
-    head.appendChild(bMin); head.appendChild(bMax); head.appendChild(bExt); head.appendChild(bDel);
+    var tool = it.k === 'tool' ? findTool(it.u) : null, cat = null;
+    if (tool) {
+      var ids = (Array.isArray(tool.categories) && tool.categories.length) ? tool.categories : (tool.category ? [tool.category] : []);
+      (MR.cats() || []).forEach(function (c) { if (!cat && c && c.id === ids[0]) cat = c; });
+    }
+    var color = (cat && typeof cat.color === 'string' && /^#[0-9a-f]{3,8}$/i.test(cat.color)) ? cat.color : '';
+    var initial = (it.n.charAt(0) || '•').toUpperCase();
 
-    var body = h('div', 'ws-frame');
-    var spin = h('div', 'ws-spin'); spin.setAttribute('aria-hidden', 'true');
-    var fb = h('div', 'ws-fb'); var fbMsg = h('p'); var fbAct = h('div', 'ws-fb-actions');
-    var fbOpen = btn('ws-btn primary lg-glass', 'ext', 'Open in new tab', 'Open in new tab');
-    var fbTry = btn('ws-btn lg-glass', 'expand', 'Try showing it here', 'Try here');
-    fbOpen.lastChild.className = ''; fbTry.lastChild.className = '';   // labels always visible in the fallback card
-    fbAct.appendChild(fbOpen); fbAct.appendChild(fbTry); fb.appendChild(fbMsg); fb.appendChild(fbAct);
-    body.appendChild(spin); body.appendChild(fb);
-    el.appendChild(head); el.appendChild(body);
+    // ── card ──
+    var card = h('article', 'ws-card'); card.tabIndex = 0; card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Open ' + it.n + ' in a full window');
+    if (color) card.style.setProperty('--ca', color);
+    var desc = tool ? String(tool.description || '') : '';
+    var legacyWarn = /^\s*(?:\u26A0\uFE0F?\s*)?SECURITY WARNING\s*:/i.test(desc);
+    card.appendChild(h('span', 'ws-state', '\u25CF Open'));
+    card.appendChild(h('span', 'ws-av', initial));
+    var nm = h('span', 'ws-card-name'); nm.appendChild(h('span', 'ws-card-name-t', it.n));
+    if (tool && (tool.warning || legacyWarn)) nm.appendChild(h('span', 'ws-warn', '\u26A0 ' + String(tool.warningLabel || 'Warning').slice(0, 16)));
+    card.appendChild(nm);
+    card.appendChild(h('span', 'ws-card-desc', tool ? (legacyWarn ? '' : desc) : 'Custom link'));
+    card.appendChild(h('span', 'ws-card-host', host(it.u)));
+    var act = h('div', 'ws-card-actions');
+    var cOpen = h('button', 'ws-cbtn', '\u2922 Open'); cOpen.type = 'button';
+    var cTab = h('button', 'ws-cbtn', '\u2197 New tab'); cTab.type = 'button';
+    var cDel = h('button', 'ws-cbtn rm', '\u2715 Remove'); cDel.type = 'button';
+    act.appendChild(cOpen); act.appendChild(cTab); act.appendChild(cDel); card.appendChild(act);
 
-    var frame = null, timer = 0;
+    // ── full window (built the first time the card is opened; kept alive when minimized) ──
+    var win = null, frame = null, timer = 0, spin, fb, fbMsg, fbTry, bMin;
     function showFb(msg) { fbMsg.textContent = msg; fb.classList.add('show'); spin.classList.add('gone'); }
     function start() {
       fb.classList.remove('show'); spin.classList.remove('gone');
@@ -265,43 +282,72 @@
       frame.title = it.n;
       frame.addEventListener('load', function () { clearTimeout(timer); fb.classList.remove('show'); spin.classList.add('gone'); frame.classList.add('on'); });
       frame.src = it.u;
-      body.appendChild(frame);
+      frameBox.appendChild(frame);
       timer = setTimeout(function () { showFb('This is taking long, or ' + host(it.u) + ' refuses to be shown inside other sites.'); }, SLOW_MS);
     }
-    fbOpen.addEventListener('click', function () { openTab(it.u); });
-    fbTry.addEventListener('click', start);
-    bExt.addEventListener('click', function (e) { e.stopPropagation(); openTab(it.u); });
-    bDel.addEventListener('click', function (e) { e.stopPropagation(); removeItem(it.id); MR.toast('Removed from workspace', '🗑️'); });
-    bMax.addEventListener('click', function (e) { e.stopPropagation(); toggleMax(it.id); });
-    bMin.addEventListener('click', function (e) { e.stopPropagation(); unmax(); });
-    head.addEventListener('click', function (e) { if (e.target.closest('button')) return; toggleMax(it.id); });
+    var frameBox;
+    function buildWin() {
+      win = h('section', 'ws-win'); win.setAttribute('role', 'dialog'); win.setAttribute('aria-label', it.n);
+      if (color) win.style.setProperty('--ca', color);
+      var head = h('header', 'ws-whead');
+      head.appendChild(h('span', 'ws-fav', initial));
+      var ttl = h('span', 'ws-wtitle', it.n); ttl.title = it.u; head.appendChild(ttl);
+      bMin = btn('ws-btn ghost ws-min', 'shrink', 'Minimize', 'Minimize');
+      var bExt = btn('ws-ibtn', 'ext', 'Open in new tab');
+      head.appendChild(bMin); head.appendChild(bExt);
+      frameBox = h('div', 'ws-frame');
+      spin = h('div', 'ws-spin'); spin.setAttribute('aria-hidden', 'true');
+      fb = h('div', 'ws-fb'); fbMsg = h('p'); var fbAct = h('div', 'ws-fb-actions');
+      var fbOpen = btn('ws-btn primary', 'ext', 'Open in new tab', 'Open in new tab');
+      fbTry = btn('ws-btn ghost', 'expand', 'Try showing it here', 'Try here');
+      fbOpen.lastChild.className = ''; fbTry.lastChild.className = '';    // labels always visible here
+      fbAct.appendChild(fbOpen); fbAct.appendChild(fbTry); fb.appendChild(fbMsg); fb.appendChild(fbAct);
+      frameBox.appendChild(spin); frameBox.appendChild(fb);
+      win.appendChild(head); win.appendChild(frameBox); root.appendChild(win);
+      fbOpen.addEventListener('click', function () { openTab(it.u); });
+      fbTry.addEventListener('click', start);
+      bExt.addEventListener('click', function () { openTab(it.u); });
+      bMin.addEventListener('click', minimize);
+      if (/^http:/i.test(it.u)) { showFb('This link is not secure (http), so browsers won\u2019t show it inside this page.'); fbTry.hidden = true; }
+      else if (likelyBlocked(it.u)) showFb(host(it.u) + ' usually blocks being shown inside other sites, so it would stay blank here.');
+      else start();
+    }
 
-    if (/^http:/i.test(it.u)) { showFb('This link is not secure (http), so browsers won’t show it inside this page.'); fbTry.hidden = true; }
-    else if (likelyBlocked(it.u)) showFb(host(it.u) + ' usually blocks being shown inside other sites, so this pane would stay blank.');
-    else start();
+    card.addEventListener('click', function (e) { if (e.target.closest('button')) return; openWin(it.id); });
+    card.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); openWin(it.id); } });
+    cOpen.addEventListener('click', function () { openWin(it.id); });
+    cTab.addEventListener('click', function () { openTab(it.u); });
+    cDel.addEventListener('click', function () { removeItem(it.id); MR.toast('Removed from workspace', '\uD83D\uDDD1\uFE0F'); });
 
     return {
-      el: el,
+      el: card,
+      open: function () {
+        if (!win) buildWin();
+        card.classList.add('opened');
+        void win.offsetWidth; win.classList.add('show');
+        setTimeout(function () { if (bMin) bMin.focus({ preventScroll: true }); }, 80);
+      },
+      minimize: function (noFocus) {
+        if (win) win.classList.remove('show');
+        if (!noFocus) setTimeout(function () { card.focus({ preventScroll: true }); }, 50);
+      },
       destroy: function () {
         clearTimeout(timer);
         if (frame) { try { frame.src = 'about:blank'; } catch (e) {} }
-        if (el.parentNode) el.parentNode.removeChild(el);
-      },
-      focusMin: function () { bMin.focus({ preventScroll: true }); },
-      focusMax: function () { bMax.focus({ preventScroll: true }); }
+        if (win && win.parentNode) win.parentNode.removeChild(win);
+        if (card.parentNode) card.parentNode.removeChild(card);
+      }
     };
   }
-  function toggleMax(id) {
-    if (maxId === id) { unmax(); return; }
-    unmax();
+  function openWin(id) {
     if (!panes[id]) return;
-    maxId = id; panes[id].el.classList.add('ws-max');
-    setTimeout(function () { if (panes[id]) panes[id].focusMin(); }, 60);
+    if (openId && openId !== id && panes[openId]) panes[openId].minimize(true);
+    openId = id; panes[id].open();
   }
-  function unmax() {
-    if (!maxId) return;
-    var p = panes[maxId]; maxId = null;
-    if (p) { p.el.classList.remove('ws-max'); p.focusMax(); }
+  function minimize() {
+    if (!openId) return;
+    var p = panes[openId]; openId = null;
+    if (p) p.minimize();
   }
 
   // ── Sheet: add tools / add link ──────────────────────────────
@@ -318,15 +364,17 @@
     if (!sheetOpen) return;
     sheetOpen = false; sheet.classList.remove('open');
   }
-  function note() { return h('p', 'ws-note', 'Some sites (ChatGPT, Google, GitHub and many others) refuse to be shown inside other pages. Those panes offer an “Open in new tab” button instead. Sites that need a login may not stay signed in inside a pane.'); }
+  function note() { return h('p', 'ws-note', 'Some sites (ChatGPT, Google, GitHub and many others) refuse to be shown inside other pages; their window offers “Open in new tab” instead. Sites that need a login may not stay signed in.'); }
 
+  function sep(txt) { var d = h('div', 'ws-pick-sep', txt); return d; }
   function buildToolsSheet() {
-    sheetTitle.textContent = 'Add tools';
-    var cats = MR.cats() || [], byId = {}, chipCat = 'all', tq = '';
-    cats.forEach(function (c) { if (c && c.id) byId[c.id] = c; });
+    sheetTitle.textContent = '\uD83D\uDDC2 Add to \u201C' + state.name + '\u201D';
+    var cats = MR.cats() || [], chipCat = 'all', tq = '';
     var tools = (MR.tools() || []).filter(function (t) { return t && t.name && typeof t.url === 'string' && checkUrl(t.url).ok; });
 
-    var q = h('input', 'ws-input'); q.type = 'search'; q.placeholder = 'Search ' + tools.length + ' tools…'; q.autocomplete = 'off'; q.spellcheck = false; q.setAttribute('aria-label', 'Search tools');
+    var sw = h('div', 'ws-search'); sw.innerHTML = svg('search');
+    var q = h('input', 'ws-input'); q.type = 'search'; q.placeholder = 'Search all tools\u2026'; q.autocomplete = 'off'; q.spellcheck = false; q.setAttribute('aria-label', 'Search tools to add');
+    sw.appendChild(q);
     var chips = h('div', 'ws-chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Filter by category');
     function chip(id, label) {
       var b = h('button', 'ws-chip', label); b.type = 'button'; b.setAttribute('aria-pressed', id === 'all' ? 'true' : 'false');
@@ -340,44 +388,59 @@
     chip('all', 'All');
     cats.forEach(function (c) { if (c && c.id) chip(c.id, (c.icon ? c.icon + ' ' : '') + String(c.short || c.label || c.id)); });
 
-    var list = h('div', 'ws-list');
-    var none = h('p', 'ws-none', tools.length ? 'No tools match.' : 'Tools are still loading — close this and try again in a moment.'); none.hidden = !!tools.length;
+    var list = h('div', 'ws-pick-list');
+    var none = h('div', 'ws-none', tools.length ? 'No tools found' : 'Tools are still loading \u2014 close this and try again in a moment.'); none.hidden = !!tools.length;
     list.appendChild(none);
-    tools.forEach(function (t) {
-      var url = checkUrl(t.url).url;
-      var ids = (Array.isArray(t.categories) && t.categories.length) ? t.categories : (t.category ? [t.category] : []);
-      var col = byId[ids[0]] && byId[ids[0]].color;
-      var row = h('button', 'ws-tcard'); row.type = 'button';
-      if (typeof col === 'string' && /^#[0-9a-f]{3,8}$/i.test(col)) row.style.setProperty('--ca', col);
-      var top = h('span', 'ws-tc-top'); top.appendChild(h('span', 'ws-tc-name', String(t.name)));
-      var desc = String(t.description || ''), legacyWarn = /^\s*(?:\u26A0\uFE0F?\s*)?SECURITY WARNING\s*:/i.test(desc);
-      if (t.warning || legacyWarn) { var wb = h('span', 'warn-badge', '\u26A0 ' + String(t.warningLabel || 'Warning').slice(0, 16)); top.appendChild(wb); }
-      var tick = h('span', 'ws-tick'); tick.innerHTML = svg('check'); top.appendChild(tick);
-      row.appendChild(top);
-      row.appendChild(h('span', 'ws-tc-desc', legacyWarn ? '' : desc));
-      row.appendChild(h('span', 'ws-tc-url', host(url)));
-      rowMap.push({ row: row, url: url, cats: ids, hay: [t.name, t.description, url, (t.tags || []).join(' ')].join(' ').toLowerCase() });
-      list.appendChild(row);
-      row.addEventListener('click', function () {
-        var i = indexOfUrl(url);
-        if (i > -1) { removeItem(state.items[i].id); return; }
-        if (addItem(t.name, url, 'tool') === 'full') MR.toast('Workspace is full (' + MAX + '). Remove one first.', '⚠️');
+
+    // already-added tools first (A–Z), then everything else A–Z — like the admin picker
+    function az(a, b) { return String(a.name).localeCompare(String(b.name), undefined, { sensitivity: 'base' }); }
+    var added = [], rest = [];
+    tools.forEach(function (t) { (indexOfUrl(checkUrl(t.url).url) > -1 ? added : rest).push(t); });
+    added.sort(az); rest.sort(az);
+    var seps = [];
+    function addSep(txt) { var d = sep(txt); seps.push(d); list.appendChild(d); }
+    function addRows(arr) {
+      arr.forEach(function (t) {
+        var url = checkUrl(t.url).url;
+        var ids = (Array.isArray(t.categories) && t.categories.length) ? t.categories : (t.category ? [t.category] : []);
+        var lbl = h('label', 'ws-pick-row');
+        var cb = document.createElement('input'); cb.type = 'checkbox';
+        lbl.appendChild(cb); lbl.appendChild(h('span', 'ws-pick-name', String(t.name))); lbl.appendChild(h('span', 'ws-pick-host', host(url)));
+        rowMap.push({ row: lbl, cb: cb, url: url, cats: ids, hay: [t.name, t.description, url, (t.tags || []).join(' ')].join(' ').toLowerCase() });
+        list.appendChild(lbl);
+        cb.addEventListener('change', function () {
+          if (!cb.checked) { var i = indexOfUrl(url); if (i > -1) removeItem(state.items[i].id); return; }
+          if (addItem(t.name, url, 'tool') === 'full') { cb.checked = false; MR.toast('Workspace is full (' + MAX + '). Remove one first.', '\u26A0\uFE0F'); }
+        });
       });
-    });
+    }
+    if (added.length) addSep('Already in this workspace (' + added.length + ')');
+    addRows(added);
+    if (added.length && rest.length) addSep('All tools A\u2013Z');
+    addRows(rest);
+
     function applyFilter() {
       var any = false;
       rowMap.forEach(function (r) {
         var show = (chipCat === 'all' || r.cats.indexOf(chipCat) > -1) && (!tq || r.hay.indexOf(tq) > -1);
         r.row.hidden = !show; if (show) any = true;
       });
+      // hide a separator when none of its rows are visible
+      var kids = Array.prototype.slice.call(list.children), cur = null, vis = false;
+      kids.forEach(function (el) {
+        if (el === none) return;
+        if (el.className === 'ws-pick-sep') { if (cur) cur.hidden = !vis; cur = el; vis = false; }
+        else if (!el.hidden) vis = true;
+      });
+      if (cur) cur.hidden = !vis;
       none.hidden = any || !tools.length;
     }
     q.addEventListener('input', function () { tq = q.value.trim().toLowerCase(); applyFilter(); });
 
     var foot = h('div', 'ws-foot'); countEl = h('span', 'ws-note');
-    var done = h('button', 'ws-btn primary lg-glass', 'Done'); done.type = 'button'; done.addEventListener('click', closeSheet);
+    var done = h('button', 'ws-btn primary', 'Done'); done.type = 'button'; done.addEventListener('click', closeSheet);
     foot.appendChild(countEl); foot.appendChild(done);
-    sheetBody.appendChild(q); sheetBody.appendChild(chips); sheetBody.appendChild(list); sheetBody.appendChild(note()); sheetBody.appendChild(foot);
+    sheetBody.appendChild(sw); sheetBody.appendChild(chips); sheetBody.appendChild(list); sheetBody.appendChild(note()); sheetBody.appendChild(foot);
     refreshSheet();
     if (window.matchMedia && matchMedia('(pointer:fine)').matches) setTimeout(function () { q.focus({ preventScroll: true }); }, 120);
   }
@@ -386,14 +449,15 @@
     var full = state.items.length >= MAX;
     rowMap.forEach(function (r) {
       var on = indexOfUrl(r.url) > -1;
-      r.row.setAttribute('aria-pressed', on ? 'true' : 'false');
+      r.cb.checked = on;
+      r.cb.disabled = full && !on;
       r.row.classList.toggle('dis', full && !on);
     });
     countEl.textContent = state.items.length + ' of ' + MAX + ' added';
   }
 
   function buildLinkSheet() {
-    sheetTitle.textContent = 'Add link';
+    sheetTitle.textContent = '\uD83D\uDD17 Add link';
     var f1 = h('div'); var l1 = h('label', 'ws-label', 'Website URL'); var u = h('input', 'ws-input');
     u.type = 'url'; u.placeholder = 'https://example.com'; u.autocomplete = 'off'; u.spellcheck = false; u.setAttribute('inputmode', 'url'); u.id = 'ws-url'; l1.setAttribute('for', 'ws-url');
     f1.appendChild(l1); f1.appendChild(u);
@@ -401,7 +465,7 @@
     nm.type = 'text'; nm.maxLength = NAME_MAX; nm.placeholder = 'e.g. Reference docs'; nm.autocomplete = 'off'; nm.id = 'ws-lname'; l2.setAttribute('for', 'ws-lname');
     f2.appendChild(l2); f2.appendChild(nm);
     var err = h('div', 'ws-err'); err.setAttribute('role', 'alert');
-    var add = h('button', 'ws-btn primary lg-glass', 'Add to workspace'); add.type = 'button';
+    var add = h('button', 'ws-btn primary', 'Add link'); add.type = 'button';
     function submit() {
       var c = checkUrl(u.value);
       if (!c.ok) { err.textContent = c.msg; return; }
@@ -412,7 +476,9 @@
     }
     add.addEventListener('click', submit);
     [u, nm].forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } }); i.addEventListener('input', function () { err.textContent = ''; }); });
-    sheetBody.appendChild(f1); sheetBody.appendChild(f2); sheetBody.appendChild(err); sheetBody.appendChild(note()); sheetBody.appendChild(add);
+    var cancel = h('button', 'ws-btn ghost', 'Cancel'); cancel.type = 'button'; cancel.addEventListener('click', closeSheet);
+    var acts = h('div', 'ws-row-actions'); acts.appendChild(cancel); acts.appendChild(add);
+    sheetBody.appendChild(f1); sheetBody.appendChild(f2); sheetBody.appendChild(err); sheetBody.appendChild(note()); sheetBody.appendChild(acts);
     if (window.matchMedia && matchMedia('(pointer:fine)').matches) setTimeout(function () { u.focus({ preventScroll: true }); }, 120);
   }
 
