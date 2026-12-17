@@ -1,19 +1,15 @@
 /* Mr. Resource — Workspace (user side)
-   Full-screen liquid-glass window: add tools / links, split-screen panes,
-   per-pane full window + minimize. Data lives only in this browser (localStorage).
+   Full-screen liquid-glass window: add tools / links, shown as cards that open in a
+   new tab. Data lives only in this browser (localStorage).
    Security: every URL is validated (http/https only, no credentials, never our own
-   origin); all user text is rendered with textContent; iframes are sandboxed with no
-   top-navigation; nothing is ever sent to a server. */
+   origin); all user text is rendered with textContent; links open with
+   noopener,noreferrer; no iframes are used; nothing is ever sent to a server. */
 (function () {
   'use strict';
   if (!window.MR) return;                         // app.js bridge missing → do nothing
 
-  var KEY = 'mr_workspace_v1', MAX = 50, MAX_ALIVE = 3, NAME_MAX = 40, SLOW_MS = 12000;   // MAX_ALIVE = full windows kept loaded at once
+  var KEY = 'mr_workspace_v1', MAX = 50, NAME_MAX = 40;
   var DEFAULT_NAME = 'My Workspace';
-  // Best-effort list of sites that are known to refuse being embedded (X-Frame-Options / frame-ancestors).
-  var LIKELY_BLOCKED = ['google.com', 'chatgpt.com', 'openai.com', 'claude.ai', 'github.com', 'x.com', 'twitter.com',
-    'facebook.com', 'instagram.com', 'linkedin.com', 'reddit.com', 'discord.com', 'netflix.com', 'youtube.com'];
-  var SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads';
 
   var ICON = {
     ws: '<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V6A1.5 1.5 0 0 1 10 4.5h4A1.5 1.5 0 0 1 15.5 6v1.5"/><path d="M3 13h18"/><rect x="10.2" y="11.6" width="3.6" height="2.8" rx=".8"/>',
@@ -21,8 +17,6 @@
     tools: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
     link: '<path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/>',
     close: '<path d="M18 6 6 18M6 6l12 12"/>',
-    expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
-    shrink: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
     trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>',
@@ -93,7 +87,7 @@
 
   // ── Window ───────────────────────────────────────────────────
   var root, grid, empty, titleEl, nameInput, metaEl, sheet, sheetBox, sheetTitle, sheetBody, opener = null, built = false;
-  var panes = {}, alive = [], openId = null, sheetOpen = false, prevOverflow = '';
+  var panes = {}, sheetOpen = false, prevOverflow = '';
 
   function build() {
     if (built) return; built = true;
@@ -124,7 +118,7 @@
     empty = h('div', 'ws-empty');
     empty.innerHTML = svg('ws');
     empty.appendChild(h('b', '', 'Your workspace is empty'));
-    empty.appendChild(h('span', '', 'Add tools from the directory or paste any link. They open side by side here, and you can expand any one to a full window.'));
+    empty.appendChild(h('span', '', 'Add tools from the directory or paste any link. Each one shows up as a card you can open in a new tab with one tap.'));
 
     sheet = h('div', 'ws-sheet');
     var box = sheetBox = h('div', 'ws-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
@@ -155,7 +149,7 @@
       e.stopPropagation();                         // keep app.js global shortcuts out of the workspace
       if (e.key !== 'Escape') return;
       e.preventDefault();
-      if (sheetOpen) closeSheet(); else if (openId) minimize(); else close();
+      if (sheetOpen) closeSheet(); else close();
     });
   }
 
@@ -184,11 +178,11 @@
     setTimeout(function () { root.focus({ preventScroll: true }); }, 60);
   }
   function close() {
-    endRename(true); closeSheet(); minimize();
+    endRename(true); closeSheet();
     root.classList.remove('open');
     lock(false);
     if (opener && opener.focus) setTimeout(function () { opener.focus(); }, 50);
-    setTimeout(function () { if (!root.classList.contains('open')) destroyPanes(); }, 650);   // free memory, stop audio/video
+    setTimeout(function () { if (!root.classList.contains('open')) destroyPanes(); }, 650);   // free memory
   }
   window.addEventListener('pagehide', function () { if (built) lock(false); });
 
@@ -196,11 +190,10 @@
     var seen = {};
     state.items.forEach(function (it) {
       seen[it.id] = 1;
-      if (!panes[it.id]) { panes[it.id] = makePane(it); grid.appendChild(panes[it.id].el); }   // append-only: moving an iframe would reload it
+      if (!panes[it.id]) { panes[it.id] = makePane(it); grid.appendChild(panes[it.id].el); }   // append-only: existing cards are never re-created
     });
     Object.keys(panes).forEach(function (id) {
       if (seen[id]) return;
-      if (openId === id) openId = null;
       panes[id].destroy(); delete panes[id];
     });
     var n = state.items.length;
@@ -208,13 +201,9 @@
     metaEl.textContent = n + (n === 1 ? ' item' : ' items') + ' \u00B7 saved on this device';
     if (sheetOpen) refreshSheet();
   }
-  function destroyPanes() { Object.keys(panes).forEach(function (id) { panes[id].destroy(); delete panes[id]; }); openId = null; alive = []; }
+  function destroyPanes() { Object.keys(panes).forEach(function (id) { panes[id].destroy(); delete panes[id]; }); }
 
-  // ── Cards (the divided screen) + full windows (opened on click) ──
-  function likelyBlocked(u) {
-    var hn = host(u);
-    return LIKELY_BLOCKED.some(function (b) { return hn === b || hn.slice(-(b.length + 1)) === '.' + b; });
-  }
+  // ── Cards ──
   function openTab(u) { window.open(u, '_blank', 'noopener,noreferrer'); }
   function findTool(u) {
     var ts = MR.tools() || [];
@@ -232,114 +221,33 @@
       (MR.cats() || []).forEach(function (c) { if (!cat && c && c.id === ids[0]) cat = c; });
     }
     var color = (cat && typeof cat.color === 'string' && /^#[0-9a-f]{3,8}$/i.test(cat.color)) ? cat.color : '';
-    var initial = (it.n.charAt(0) || '•').toUpperCase();
 
     // ── card (same structure as the admin workspace cards) ──
-    var card = h('article', 'ws-card'); card.tabIndex = 0; card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', 'Open ' + it.n + ' in a full window');
+    var card = h('article', 'ws-card'); card.tabIndex = 0; card.setAttribute('role', 'link');
+    card.setAttribute('aria-label', 'Open ' + it.n + ' in a new tab');
     if (color) card.style.setProperty('--ca', color);
     var desc = tool ? String(tool.description || '') : '';
     var legacyWarn = /^\s*(?:\u26A0\uFE0F?\s*)?SECURITY WARNING\s*:/i.test(desc);
     var nm = h('div', 'ws-card-name'); nm.appendChild(h('span', 'ws-card-name-t', it.n));
     if (tool && (tool.warning || legacyWarn)) nm.appendChild(h('span', 'ws-warn', '\u26A0 ' + String(tool.warningLabel || 'Warning').slice(0, 16)));
-    nm.appendChild(h('span', 'ws-state', '\u25CF Open'));
     card.appendChild(nm);
     card.appendChild(h('div', 'ws-card-desc', tool ? (legacyWarn ? '' : desc) : 'Custom link'));
     card.appendChild(h('div', 'ws-card-host', host(it.u) + ' \u2197'));
     var act = h('div', 'ws-card-actions');
-    var cOpen = btn('ws-cbtn open', 'expand', 'Open in full window', 'Open');
-    var cTab = btn('ws-cbtn sq', 'ext', 'Open in new tab');
+    var cOpen = btn('ws-cbtn open', 'ext', 'Open in new tab', 'Open');
     var cDel = btn('ws-cbtn sq rm', 'trash', 'Remove from workspace');
     cOpen.lastChild.className = '';
-    act.appendChild(cOpen); act.appendChild(cTab); act.appendChild(cDel); card.appendChild(act);
+    act.appendChild(cOpen); act.appendChild(cDel); card.appendChild(act);
 
-    // ── full window (built the first time the card is opened; kept alive when minimized) ──
-    var win = null, frame = null, timer = 0, spin, fb, fbMsg, fbTry, bMin;
-    function showFb(msg) { fbMsg.textContent = msg; fb.classList.add('show'); spin.classList.add('gone'); }
-    function start() {
-      fb.classList.remove('show'); spin.classList.remove('gone');
-      if (frame && frame.parentNode) frame.parentNode.removeChild(frame);
-      clearTimeout(timer);
-      frame = document.createElement('iframe');
-      frame.setAttribute('sandbox', SANDBOX);
-      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      frame.setAttribute('allow', 'fullscreen; clipboard-write');
-      frame.setAttribute('allowfullscreen', '');
-      frame.title = it.n;
-      frame.addEventListener('load', function () { clearTimeout(timer); fb.classList.remove('show'); spin.classList.add('gone'); frame.classList.add('on'); });
-      frame.src = it.u;
-      frameBox.appendChild(frame);
-      timer = setTimeout(function () { showFb('This is taking long, or ' + host(it.u) + ' refuses to be shown inside other sites.'); }, SLOW_MS);
-    }
-    var frameBox;
-    function buildWin() {
-      win = h('section', 'ws-win'); win.setAttribute('role', 'dialog'); win.setAttribute('aria-label', it.n);
-      if (color) win.style.setProperty('--ca', color);
-      var head = h('header', 'ws-whead');
-      head.appendChild(h('span', 'ws-fav', initial));
-      var ttl = h('span', 'ws-wtitle', it.n); ttl.title = it.u; head.appendChild(ttl);
-      bMin = btn('ws-btn ghost ws-min', 'shrink', 'Minimize', 'Minimize');
-      var bExt = btn('ws-ibtn', 'ext', 'Open in new tab');
-      head.appendChild(bMin); head.appendChild(bExt);
-      frameBox = h('div', 'ws-frame');
-      spin = h('div', 'ws-spin'); spin.setAttribute('aria-hidden', 'true');
-      fb = h('div', 'ws-fb'); fbMsg = h('p'); var fbAct = h('div', 'ws-fb-actions');
-      var fbOpen = btn('ws-btn primary', 'ext', 'Open in new tab', 'Open in new tab');
-      fbTry = btn('ws-btn ghost', 'expand', 'Try showing it here', 'Try here');
-      fbOpen.lastChild.className = ''; fbTry.lastChild.className = '';    // labels always visible here
-      fbAct.appendChild(fbOpen); fbAct.appendChild(fbTry); fb.appendChild(fbMsg); fb.appendChild(fbAct);
-      frameBox.appendChild(spin); frameBox.appendChild(fb);
-      win.appendChild(head); win.appendChild(frameBox); root.appendChild(win);
-      fbOpen.addEventListener('click', function () { openTab(it.u); });
-      fbTry.addEventListener('click', start);
-      bExt.addEventListener('click', function () { openTab(it.u); });
-      bMin.addEventListener('click', minimize);
-      if (/^http:/i.test(it.u)) { showFb('This link is not secure (http), so browsers won\u2019t show it inside this page.'); fbTry.hidden = true; }
-      else if (likelyBlocked(it.u)) showFb(host(it.u) + ' usually blocks being shown inside other sites, so it would stay blank here.');
-      else start();
-    }
-
-    card.addEventListener('click', function (e) { if (e.target.closest('button')) return; openWin(it.id); });
-    card.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); openWin(it.id); } });
-    cOpen.addEventListener('click', function () { openWin(it.id); });
-    cTab.addEventListener('click', function () { openTab(it.u); });
+    card.addEventListener('click', function (e) { if (e.target.closest('button')) return; openTab(it.u); });
+    card.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); openTab(it.u); } });
+    cOpen.addEventListener('click', function () { openTab(it.u); });
     cDel.addEventListener('click', function () { removeItem(it.id); MR.toast('Removed from workspace', '\uD83D\uDDD1\uFE0F'); });
 
     return {
       el: card,
-      open: function () {
-        if (!win) buildWin();
-        card.classList.add('opened');
-        void win.offsetWidth; win.classList.add('show');
-        setTimeout(function () { if (bMin) bMin.focus({ preventScroll: true }); }, 80);
-      },
-      minimize: function (noFocus) {
-        if (win) win.classList.remove('show');
-        if (!noFocus) setTimeout(function () { card.focus({ preventScroll: true }); }, 50);
-      },
-      dropWin: function () {                      // unload the page (frees memory) but keep the card
-        clearTimeout(timer);
-        if (frame) { try { frame.src = 'about:blank'; } catch (e) {} }
-        if (win && win.parentNode) win.parentNode.removeChild(win);
-        win = null; frame = null; card.classList.remove('opened');
-      },
-      destroy: function () {
-        this.dropWin();
-        if (card.parentNode) card.parentNode.removeChild(card);
-      }
+      destroy: function () { if (card.parentNode) card.parentNode.removeChild(card); }
     };
-  }
-  function openWin(id) {
-    if (!panes[id]) return;
-    if (openId && openId !== id && panes[openId]) panes[openId].minimize(true);
-    openId = id; panes[id].open();
-    alive = alive.filter(function (x) { return x !== id && panes[x]; }); alive.push(id);
-    while (alive.length > MAX_ALIVE) { var old = alive.shift(); if (old !== id && panes[old]) panes[old].dropWin(); }
-  }
-  function minimize() {
-    if (!openId) return;
-    var p = panes[openId]; openId = null;
-    if (p) p.minimize();
   }
 
   // ── Sheet: add tools / add link ──────────────────────────────
@@ -356,7 +264,7 @@
     if (!sheetOpen) return;
     sheetOpen = false; sheet.classList.remove('open');
   }
-  function note() { return h('p', 'ws-note', 'Some sites (ChatGPT, Google, GitHub and many others) refuse to be shown inside other pages; their window offers “Open in new tab” instead. Sites that need a login may not stay signed in.'); }
+  function note() { return h('p', 'ws-note', 'Tools and links open in a new tab. Your workspace is saved on this device only.'); }
 
   function sep(txt) { var d = h('div', 'ws-pick-sep', txt); return d; }
   function buildToolsSheet() {
@@ -454,7 +362,7 @@
     var cancel = h('button', 'ws-btn ghost', 'Cancel'); cancel.type = 'button'; cancel.addEventListener('click', closeSheet);
     var go = btn('ws-btn danger', 'trash', 'Delete workspace', 'Delete workspace'); go.lastChild.className = '';
     go.addEventListener('click', function () {
-      minimize(); state.name = DEFAULT_NAME; state.items = [];
+      state.name = DEFAULT_NAME; state.items = [];
       try { localStorage.removeItem(KEY); } catch (e) {}
       titleEl.textContent = state.name; closeSheet(); render(); MR.toast('Workspace deleted', '\uD83D\uDDD1\uFE0F');
     });
