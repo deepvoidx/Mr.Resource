@@ -15,6 +15,7 @@
   // ── Read-only bridge for workspace.js (no data is written through it) ──
   window.MR = Object.freeze({
     tools: function () { return allTools; },
+    cats: function () { return allCategories; },
     validateURL: validateURL,
     toast: toast
   });

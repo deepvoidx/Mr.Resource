@@ -16,7 +16,7 @@
   var SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads';
 
   var ICON = {
-    ws: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+    ws: '<rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M3 9h18M10 9v11M10 14.5h11"/>',
     pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
     tools: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
     link: '<path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/>',
@@ -90,7 +90,7 @@
   fab.addEventListener('click', open);
 
   // ── Window ───────────────────────────────────────────────────
-  var root, grid, empty, titleEl, nameInput, metaEl, sheet, sheetTitle, sheetBody, opener = null, built = false;
+  var root, grid, empty, titleEl, nameInput, metaEl, sheet, sheetBox, sheetTitle, sheetBody, opener = null, built = false;
   var panes = {}, maxId = null, sheetOpen = false, prevOverflow = '';
 
   function build() {
@@ -124,7 +124,7 @@
     empty.appendChild(h('span', '', 'Add tools from the directory or paste any link. They open side by side here, and you can expand any one to a full window.'));
 
     sheet = h('div', 'ws-sheet');
-    var box = h('div', 'ws-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    var box = sheetBox = h('div', 'ws-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
     var bh = h('div', 'ws-box-head'); sheetTitle = h('div', 'ws-box-title');
     var sClose = btn('ws-ibtn lg-glass', 'close', 'Close');
     bh.appendChild(sheetTitle); bh.appendChild(sClose);
@@ -310,6 +310,7 @@
   function openSheet(kind) {
     if (!nameInput.hidden) endRename(true);
     sheetKind = kind; clearBody(); rowMap = []; countEl = null;
+    sheetBox.classList.toggle('wide', kind === 'tools');
     if (kind === 'tools') buildToolsSheet(); else buildLinkSheet();
     sheetOpen = true; sheet.classList.add('open');
   }
@@ -321,18 +322,41 @@
 
   function buildToolsSheet() {
     sheetTitle.textContent = 'Add tools';
+    var cats = MR.cats() || [], byId = {}, chipCat = 'all', tq = '';
+    cats.forEach(function (c) { if (c && c.id) byId[c.id] = c; });
     var tools = (MR.tools() || []).filter(function (t) { return t && t.name && typeof t.url === 'string' && checkUrl(t.url).ok; });
+
     var q = h('input', 'ws-input'); q.type = 'search'; q.placeholder = 'Search ' + tools.length + ' tools…'; q.autocomplete = 'off'; q.spellcheck = false; q.setAttribute('aria-label', 'Search tools');
+    var chips = h('div', 'ws-chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Filter by category');
+    function chip(id, label) {
+      var b = h('button', 'ws-chip', label); b.type = 'button'; b.setAttribute('aria-pressed', id === 'all' ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        chipCat = id;
+        Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); applyFilter();
+      });
+      chips.appendChild(b);
+    }
+    chip('all', 'All');
+    cats.forEach(function (c) { if (c && c.id) chip(c.id, (c.icon ? c.icon + ' ' : '') + String(c.short || c.label || c.id)); });
+
     var list = h('div', 'ws-list');
-    if (!tools.length) list.appendChild(h('p', 'ws-note', 'Tools are still loading — close this and try again in a moment.'));
+    var none = h('p', 'ws-none', tools.length ? 'No tools match.' : 'Tools are still loading — close this and try again in a moment.'); none.hidden = !!tools.length;
+    list.appendChild(none);
     tools.forEach(function (t) {
       var url = checkUrl(t.url).url;
-      var row = h('button', 'ws-row'); row.type = 'button';
-      var main = h('span', 'ws-row-main'); main.appendChild(h('span', 'ws-row-name', String(t.name))); main.appendChild(h('span', 'ws-row-sub', host(url)));
-      var tick = h('span', 'ws-tick'); tick.innerHTML = svg('check');
-      row.appendChild(main); row.appendChild(tick);
-      var hay = [t.name, t.description, url, (t.tags || []).join(' ')].join(' ').toLowerCase();
-      rowMap.push({ row: row, url: url, name: String(t.name), hay: hay });
+      var ids = (Array.isArray(t.categories) && t.categories.length) ? t.categories : (t.category ? [t.category] : []);
+      var col = byId[ids[0]] && byId[ids[0]].color;
+      var row = h('button', 'ws-tcard'); row.type = 'button';
+      if (typeof col === 'string' && /^#[0-9a-f]{3,8}$/i.test(col)) row.style.setProperty('--ca', col);
+      var top = h('span', 'ws-tc-top'); top.appendChild(h('span', 'ws-tc-name', String(t.name)));
+      var desc = String(t.description || ''), legacyWarn = /^\s*(?:\u26A0\uFE0F?\s*)?SECURITY WARNING\s*:/i.test(desc);
+      if (t.warning || legacyWarn) { var wb = h('span', 'warn-badge', '\u26A0 ' + String(t.warningLabel || 'Warning').slice(0, 16)); top.appendChild(wb); }
+      var tick = h('span', 'ws-tick'); tick.innerHTML = svg('check'); top.appendChild(tick);
+      row.appendChild(top);
+      row.appendChild(h('span', 'ws-tc-desc', legacyWarn ? '' : desc));
+      row.appendChild(h('span', 'ws-tc-url', host(url)));
+      rowMap.push({ row: row, url: url, cats: ids, hay: [t.name, t.description, url, (t.tags || []).join(' ')].join(' ').toLowerCase() });
       list.appendChild(row);
       row.addEventListener('click', function () {
         var i = indexOfUrl(url);
@@ -340,14 +364,20 @@
         if (addItem(t.name, url, 'tool') === 'full') MR.toast('Workspace is full (' + MAX + '). Remove one first.', '⚠️');
       });
     });
-    q.addEventListener('input', function () {
-      var v = q.value.trim().toLowerCase();
-      rowMap.forEach(function (r) { r.row.hidden = !!v && r.hay.indexOf(v) === -1; });
-    });
+    function applyFilter() {
+      var any = false;
+      rowMap.forEach(function (r) {
+        var show = (chipCat === 'all' || r.cats.indexOf(chipCat) > -1) && (!tq || r.hay.indexOf(tq) > -1);
+        r.row.hidden = !show; if (show) any = true;
+      });
+      none.hidden = any || !tools.length;
+    }
+    q.addEventListener('input', function () { tq = q.value.trim().toLowerCase(); applyFilter(); });
+
     var foot = h('div', 'ws-foot'); countEl = h('span', 'ws-note');
     var done = h('button', 'ws-btn primary lg-glass', 'Done'); done.type = 'button'; done.addEventListener('click', closeSheet);
     foot.appendChild(countEl); foot.appendChild(done);
-    sheetBody.appendChild(q); sheetBody.appendChild(list); sheetBody.appendChild(note()); sheetBody.appendChild(foot);
+    sheetBody.appendChild(q); sheetBody.appendChild(chips); sheetBody.appendChild(list); sheetBody.appendChild(note()); sheetBody.appendChild(foot);
     refreshSheet();
     if (window.matchMedia && matchMedia('(pointer:fine)').matches) setTimeout(function () { q.focus({ preventScroll: true }); }, 120);
   }
