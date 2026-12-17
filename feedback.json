@@ -15,6 +15,14 @@
       "name": "",
       "submittedAt": "2026-12-17T08:53:54.166Z",
       "status": "new"
+    },
+    {
+      "id": "f7a48d8c-e4fd-4743-9276-45f710352714",
+      "category": "other",
+      "message": "Test 2 from developer to check whether feedback is working after the rename from \"master- resource\" to Mr.Resource\".",
+      "name": "Ansh Tripathi",
+      "submittedAt": "2026-12-17T22:30:04.659Z",
+      "status": "new"
     }
   ]
 }
