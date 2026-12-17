@@ -1,6 +1,6 @@
 // CONFIG
 // ═══════════════════════════════════════════════════════
-var GH = { owner:'deepvoidx', repo:'master-resource', branch:'main' };
+var GH = { owner:'deepvoidx', repo:'Mr.Resource', branch:'main' };
 var MAX_ATTEMPTS = 3;
 var LOCK_MS      = 5 * 60 * 1000;  // 5 min lockout
 var UNDO_MS      = 10000; // 10 seconds
@@ -1748,15 +1748,19 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
     var catFab2 = document.getElementById('add-cat-fab');
     if (fab)     fab.classList.toggle('visible', tab === 'tools');
     if (catFab2) catFab2.classList.toggle('visible', tab === 'categories');
-    if (tab === 'stats') renderStats();
-    if (tab === 'home') locRefresh();                       // cheap: only changed files are re-read
     if (tab === 'history') {
       // Always fetch fresh — deploy status changes over time
       historyLoaded = false;
       fetchHistory();
     }
-    if (tab === 'favourites') renderFavourites();
-    if (tab === 'feedback') loadFeedback();
+    // Heavy renders start one frame later, so the pill's first frame is painted before the main thread gets busy
+    requestAnimationFrame(function(){ setTimeout(function(){
+      if (S.activeTab !== tab) return;                      // user already moved on
+      if (tab === 'stats') renderStats();
+      if (tab === 'home') locRefresh();                     // cheap: only changed files are re-read
+      if (tab === 'favourites') renderFavourites();
+      if (tab === 'feedback') loadFeedback();
+    }, 0); });
     if (tab === 'preview') {
       requestAnimationFrame(function(){
         var activeBtn = document.querySelector('.device-btn.active');
@@ -1875,7 +1879,7 @@ document.querySelectorAll('[data-fbf]').forEach(function(b){
 // Every move starts from where the pill is drawn right now, the previous animation is cancelled first, and the pill is
 // committed to its exact final box straight away — rapid taps, tab-count badges changing a tab's width, resizes and
 // rotation can never leave it half on one tab and half on another.
-var liq = { anim:null, btn:null };
+var liq = { anim:null, btn:null, tl:null, tw:null };
 function liqSet(ind, l, w) { ind.style.left = l + 'px'; ind.style.width = w + 'px'; }
 function liqStop() {
   var a = liq.anim; liq.anim = null;
@@ -1888,6 +1892,9 @@ function liqReveal(bar, l, w) {                       // keep the active tab ins
   if (to == null) return;
   try { bar.scrollTo({ left: to, behavior: 'smooth' }); } catch (e) { bar.scrollLeft = to; }
 }
+// The pill's real box (left/width) is always committed to the target first; the animation only moves a TRANSFORM
+// (translateX + scaleX, origin = left edge) from the old box back to identity. Transforms run on the compositor, so a
+// busy main thread (tab content rendering, GitHub calls) can no longer freeze the pill half-way between two tabs.
 function moveLiquidIndicator(activeBtn, instant) {
   var ind = document.getElementById('tab-indicator');
   var bar = document.querySelector('.tabs-bar');
@@ -1895,31 +1902,37 @@ function moveLiquidIndicator(activeBtn, instant) {
   var tl = activeBtn.offsetLeft, tw = activeBtn.offsetWidth;
   if (!tw) return;                                    // panel hidden (login screen): the observer re-places it once visible
   liq.btn = activeBtn;
-  var placed = ind.style.width !== '';
-  var cl = ind.offsetLeft, cw = ind.offsetWidth;      // what is drawn right now, including any running animation
-  if (placed) liqSet(ind, cl, cw);                    // freeze there, then drop the old animation (no jump)
-  liqStop();
+  var placed = ind.style.width !== '', cl = tl, cw = tw;
+  if (placed) {                                       // box drawn right now, including a running animation (sub-pixel exact)
+    var ir = ind.getBoundingClientRect(), br = bar.getBoundingClientRect();
+    if (ir.width >= 1) { cl = ir.left - br.left + bar.scrollLeft - bar.clientLeft; cw = ir.width; } else placed = false;
+  }
+  liqStop();                                          // drop the old animation; inline left/width already hold its target
+  liqSet(ind, tl, tw); liq.tl = tl; liq.tw = tw;      // final box is committed now
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (instant || reduce || !placed || !ind.animate || (cl === tl && cw === tw)) { liqSet(ind, tl, tw); liqReveal(bar, tl, tw); return; }
+  if (instant || reduce || !placed || !ind.animate || (Math.abs(cl - tl) < .5 && Math.abs(cw - tw) < .5)) { liqReveal(bar, tl, tw); return; }
   var toRight = tl > cl;
-  var sl = toRight ? cl : tl, sw = toRight ? (tl + tw) - cl : (cl + cw) - tl;     // stretched span covering both tabs
+  var sl = toRight ? cl : tl, sw = (toRight ? (tl + tw) : (cl + cw)) - sl;       // stretched span covering both tabs
   var a;
   try {
     a = ind.animate([
-      { left: cl + 'px', width: cw + 'px' },
-      { left: sl + 'px', width: sw + 'px', offset: .42 },
-      { left: tl + 'px', width: tw + 'px' }
+      { transform: 'translateX(' + (cl - tl) + 'px) scaleX(' + (cw / tw) + ')' },
+      { transform: 'translateX(' + (sl - tl) + 'px) scaleX(' + (sw / tw) + ')', offset: .42 },
+      { transform: 'translateX(0px) scaleX(1)' }
     ], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)' });
-  } catch (e) { liqSet(ind, tl, tw); liqReveal(bar, tl, tw); return; }
+  } catch (e) { liqReveal(bar, tl, tw); return; }
   liq.anim = a;
-  liqSet(ind, tl, tw);                                // final box is committed now; the animation only draws the way there
   a.onfinish = a.oncancel = function () { if (liq.anim === a) liq.anim = null; };
   liqReveal(bar, tl, tw);
 }
 // Keep the pill glued to the active tab whenever tab widths change (count badges, fonts, resize, rotation)
 (function () {
   var raf = 0, bar = document.querySelector('.tabs-bar');
-  function sync() { raf = 0; var a = document.querySelector('.tab-btn.active'); if (a) moveLiquidIndicator(a, true); }
+  function sync() {
+    raf = 0; var a = document.querySelector('.tab-btn.active'); if (!a) return;
+    if (a === liq.btn && a.offsetLeft === liq.tl && a.offsetWidth === liq.tw) return;   // nothing really moved: let the running animation finish
+    moveLiquidIndicator(a, true);
+  }
   function sched() { if (!raf) raf = requestAnimationFrame(sync); }
   if (window.ResizeObserver && bar) {
     var ro = new ResizeObserver(sched);
@@ -2711,6 +2724,10 @@ function locRefresh() {
 // ── Live deploy watcher: no manual refresh needed ──
 var PENDING_MAX_MS = 150000;     // how long a freshly pushed commit may show as "Deploying" before GitHub lists its build
 var live = { head:null, status:null, eff:null, timer:0, busy:false, deployedFor:null, failedFor:null, own:null, pendingFor:null, pendingAt:0 };
+function deployEffStatus(st, bc, head) {          // push -> build gap counts as Deploying; used by the live watcher AND the History tab
+  if (st === 'built' && bc && head && bc !== head && live.pendingFor === head && (Date.now() - live.pendingAt) < PENDING_MAX_MS) return 'building';
+  return st;
+}
 function setDeployBadge(status) {
   setHistDot(status === 'built' ? 'live' : (status === 'building' || status === 'queued') ? 'building' : status === 'errored' ? 'failed' : '');
   var badge = document.getElementById('deploy-status-badge'); if (!badge) return;
@@ -2772,8 +2789,7 @@ function liveCheck() {
     if (headChanged) { live.pendingFor = head; live.pendingAt = Date.now(); }
     // Between the push and the moment GitHub lists the new build, the newest build is still the OLD commit's "built".
     // Show that gap as Deploying (yellow) too — but never for longer than PENDING_MAX_MS.
-    var eff = st;
-    if (st === 'built' && bc && bc !== head && live.pendingFor === head && (Date.now() - live.pendingAt) < PENDING_MAX_MS) eff = 'building';
+    var eff = deployEffStatus(st, bc, head);
     setDeployBadge(eff);
     var statusChanged = !first && st !== live.status;
     var deployed = st === 'built' && (bc ? (bc === head && live.deployedFor !== bc) : wasBuilding);
@@ -2851,7 +2867,8 @@ function fetchHistory(silent) {
       // updated_at = when the build finished; created_at = when it started
       var latestBuildTime   = latestBuild ? (latestBuild.updated_at || latestBuild.created_at || null) : null;
 
-      setDeployBadge(latestBuildStatus);
+      var lbc = latestBuild ? (typeof latestBuild.commit === 'string' ? latestBuild.commit : (latestBuild.commit && latestBuild.commit.sha) || null) : null;
+      setDeployBadge(deployEffStatus(latestBuildStatus, lbc, commits[0] && commits[0].sha));
 
       // ── Auto-poll while a build is in progress, stop once settled ──────────
       if (latestBuildStatus === 'building' || latestBuildStatus === 'queued') {

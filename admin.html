@@ -12,7 +12,7 @@
 <!-- ═══════════ LOGIN ═══════════ -->
 <div id="login-screen">
   <div class="login-card glass">
-    <div class="login-logo">Master <span>Resource</span></div>
+    <div class="login-logo">Mr. <span>Resource</span></div>
     <div class="login-sub">Admin Panel</div>
     <div class="lockout-msg" id="lockout-msg"></div>
     <div style="margin-bottom:10px;">
@@ -31,7 +31,7 @@
 <div id="admin-panel">
   <div class="topbar">
     <div>
-      <div class="topbar-logo">Master <span>Resource</span> Admin</div>
+      <div class="topbar-logo">Mr. <span>Resource</span> Admin</div>
       <div class="topbar-sub" id="gh-user"></div>
     </div>
     <div class="topbar-status ml-auto">
@@ -168,7 +168,7 @@
   <div class="tab-content" id="tab-preview">
     <div class="sec-hdr" style="margin-bottom:8px;">
       <h2>Site Preview</h2>
-      <a href="https://deepvoidx.github.io/master-resource/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm ml-auto">Open ↗</a>
+      <a href="https://deepvoidx.github.io/Mr.Resource/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm ml-auto">Open ↗</a>
     </div>
     <div class="preview-device-bar">
       <span style="font-size:.74rem;color:var(--mute);">View as:</span>
@@ -179,7 +179,7 @@
     <div class="preview-wrap desktop" id="preview-wrap">
       <iframe
         id="site-preview-frame"
-        src="https://deepvoidx.github.io/master-resource/"
+        src="https://deepvoidx.github.io/Mr.Resource/"
         style="width:100%;height:calc(100vh - 160px);min-height:400px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#08080f;display:block;"
         loading="lazy"
         title="Site Preview"
@@ -218,11 +218,16 @@
       <div class="ml-auto flex gap8"><button class="btn btn-primary btn-sm" id="ws-new-btn" type="button">＋ New workspace</button></div>
     </div>
     <p class="fav-note">Saved permanently in the repo (<code>admin-favourites.json</code>) and mirrored in this browser, so clearing your browser cannot lose them. Tools come from the same list as the public page. <span id="fav-sync"></span></p>
+    <!-- Custom workspaces: purpose-based groups of tools (expand to see the tools) -->
+    <div class="ws-section" id="ws-section">
+      <div id="ws-list" class="ws-list"></div>
+      <div id="ws-empty" class="ws-empty hidden">No custom workspaces yet. Create one for a purpose (e.g. “Video editing”), then add the tools you use for it.</div>
+    </div>
     <!-- Pinned workspace: My Favourites (the ☆ stars in the Tools tab feed this one) -->
     <div class="ws-list ws-pinned-wrap">
-      <div class="ws open ws-pinned" id="ws-fav-box">
+      <div class="ws ws-pinned" id="ws-fav-box">
         <div class="ws-head">
-          <button type="button" class="ws-toggle" id="ws-fav-toggle" aria-expanded="true" aria-controls="ws-fav-body">
+          <button type="button" class="ws-toggle" id="ws-fav-toggle" aria-expanded="false" aria-controls="ws-fav-body">
             <svg class="ws-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
             <span class="ws-name">⭐ My Favourites</span>
             <span class="ws-badge" id="favs-count">–</span>
@@ -232,7 +237,7 @@
             <button class="btn btn-primary btn-sm" id="fav-add-btn" type="button">＋ Add tools</button>
           </div>
         </div>
-        <div class="ws-body" id="ws-fav-body">
+        <div class="ws-body" id="ws-fav-body" hidden>
           <div class="tools-controls">
             <div class="admin-search" style="flex:1;min-width:0;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -249,11 +254,6 @@
           </div>
         </div>
       </div>
-    </div>
-    <!-- Custom workspaces: purpose-based groups of tools (expand to see the tools) -->
-    <div class="ws-section" id="ws-section">
-      <div id="ws-list" class="ws-list"></div>
-      <div id="ws-empty" class="ws-empty hidden">No custom workspaces yet. Create one for a purpose (e.g. “Video editing”), then add the tools you use for it.</div>
     </div>
   </div>
   <!-- ── Floating Add Tool button ── -->

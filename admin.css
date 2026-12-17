@@ -196,7 +196,8 @@ textarea{resize:vertical;min-height:70px;}
   pointer-events: none;
   /* transition intentionally omitted — JS sets it per-frame for stretch effect */
   z-index: 0;
-  will-change: left, width;
+  transform-origin: 0 50%;
+  will-change: transform;
   backdrop-filter: blur(20px) saturate(200%);
   -webkit-backdrop-filter: blur(20px) saturate(200%);
 }
@@ -773,8 +774,8 @@ input[type=checkbox],input[type=radio]{
 @media(max-width:499px){.fb-meta{margin-left:0;width:100%;}.fb-card{padding:12px;}}
 
 /* ── Workspaces (admin favourites) ── */
-.ws-section{margin-bottom:22px;}
-.ws-pinned-wrap{margin-bottom:10px;}
+.ws-section{margin-bottom:10px;}
+.ws-pinned-wrap{margin-bottom:22px;}
 .ws-pinned{border-color:rgba(245,158,11,.38);}
 .ws-pinned.open{border-color:rgba(245,158,11,.5);}
 .ws-pinned .tools-controls{margin-top:0;}
