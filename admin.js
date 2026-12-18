@@ -201,7 +201,7 @@ function validateURL(raw) {
 
 function safeColor(raw) {
   var c = String(raw||'').trim();
-  return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#6c63ff';
+  return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#3b719f';
 }
 
 // ═══════════════════════════════════════════════════════
@@ -353,7 +353,7 @@ function wireUndoListeners() {
 function buildPreviewCard(name, desc, url, catId) {
   var cat = (S.toolsData && S.toolsData.categories)
     ? (S.toolsData.categories.find(function(c){ return c.id===catId; })||{}) : {};
-  var color = safeColor(cat.color || '#6c63ff');
+  var color = safeColor(cat.color || '#3b719f');
   var domain = '';
   try { domain = new URL(/^https?:\/\//.test(url)?url:'https://'+url).hostname; } catch(e){ domain=url; }
   var div = document.createElement('div');
@@ -1368,7 +1368,7 @@ function renderBnList(q) {
     cb.type = 'checkbox';
     cb.setAttribute('data-idx', idx);
     cb.checked = bnSelected.has(idx);
-    cb.style.cssText = 'width:16px;height:16px;flex-shrink:0;cursor:pointer;accent-color:#6c63ff;';
+    cb.style.cssText = 'width:16px;height:16px;flex-shrink:0;cursor:pointer;accent-color:#3b719f;';
     var nameSpan = document.createElement('span');
     nameSpan.style.cssText = 'flex:1;font-size:.82rem;color:#ddddf0;';
     nameSpan.textContent = tool.name;
@@ -1604,7 +1604,7 @@ function openCatModal(idx) {
   var isNew = idx === -1;
   document.getElementById('cat-modal-title').textContent = isNew ? 'Add Category' : 'Edit Category';
   document.getElementById('cm-err').textContent = '';
-  var cat = isNew ? { id:'', label:'', short:'', icon:'📦', color:'#6c63ff' }
+  var cat = isNew ? { id:'', label:'', short:'', icon:'📦', color:'#3b719f' }
                   : S.toolsData.categories[idx];
   // Show ID field only when creating — it's a permanent slug that can't change
   var idRow = document.getElementById('cm-id-row');
@@ -1623,8 +1623,8 @@ function openCatModal(idx) {
   document.getElementById('cm-p-flags').value = ph.flags;
   document.getElementById('cm-p-note').value = ph.note;
   document.getElementById('cm-icon').value = cat.icon||'';
-  document.getElementById('cm-color').value = cat.color||'#6c63ff';
-  document.getElementById('cm-color-text').value = cat.color||'#6c63ff';
+  document.getElementById('cm-color').value = cat.color||'#3b719f';
+  document.getElementById('cm-color-text').value = cat.color||'#3b719f';
   document.getElementById('cat-modal').classList.remove('hidden');
 }
 
@@ -3023,7 +3023,7 @@ function renderStats() {
   rows.forEach(function(r){
     var cat=r.cat, count=r.count, pct=Math.round((count/maxC)*100);
     html+='<div class="bar-row"><div class="bar-label" title="'+esc(cat.label)+'">'+esc(cat.icon||'')+'&nbsp;'+esc(cat.short||cat.label)+'</div>'+
-      '<div class="bar-track"><div class="bar-fill" style="width:0%;background:'+safeColor(cat.color||'#6c63ff')+'" data-pct="'+pct+'"></div></div>'+
+      '<div class="bar-track"><div class="bar-fill" style="width:0%;background:'+safeColor(cat.color||'#3b719f')+'" data-pct="'+pct+'"></div></div>'+
       '<div class="bar-count">'+count+'</div></div>';
   });
 

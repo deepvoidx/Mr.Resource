@@ -156,11 +156,12 @@
     });
   }
 
-  // ── Collapsed category height = bottom of the 3rd row, measured on this device (never cuts a row in half) ──
+  // ── Category box height = bottom of the 4th row, measured on this device (never cuts a row in half).
+  //    Anything beyond 4 rows slides up/down inside the box. ──
   function fitFwrap() {
-    var fw = document.getElementById('fwrap'), outerEl = document.getElementById('fwrap-outer');
-    if (!fw || !outerEl) return;
-    var top0 = fw.getBoundingClientRect().top, kids = fw.children, rowTops = [], bottoms = [];
+    var fw = document.getElementById('fwrap');
+    if (!fw) return;
+    var top0 = fw.getBoundingClientRect().top - fw.scrollTop, kids = fw.children, rowTops = [], bottoms = [];
     for (var i = 0; i < kids.length; i++) {
       var r = kids[i].getBoundingClientRect();
       if (!r.width) continue;
@@ -170,23 +171,7 @@
       bottoms[k] = Math.max(bottoms[k], r.bottom - top0);
     }
     var rows = rowTops.length;
-    if (rows) fw.style.setProperty('--fw-h', Math.ceil(bottoms[Math.min(rows, 3) - 1]) + 'px');
-    var toggle = document.getElementById('fb-showmore-btn');
-    if (rows <= 3) {
-      if (toggle) toggle.remove();
-      fw.classList.remove('expanded');
-      return;
-    }
-    if (toggle) return;
-    toggle = document.createElement('button');
-    toggle.id = 'fb-showmore-btn';
-    toggle.className = 'fb-showmore';
-    toggle.textContent = 'Show more \u25be';
-    toggle.addEventListener('click', function () {
-      var expanded = fw.classList.toggle('expanded');
-      toggle.textContent = expanded ? 'Show less \u25b4' : 'Show more \u25be';
-    });
-    outerEl.appendChild(toggle);
+    if (rows) fw.style.setProperty('--fw-h', Math.ceil(bottoms[Math.min(rows, 4) - 1]) + 'px');
   }
   var fitBound = false;
 
@@ -204,11 +189,7 @@
     }
 
     fwrap.innerHTML = '';
-    fwrap.classList.remove('expanded');
-
-    // Remove any stale show-more button
-    var existing = document.getElementById('fb-showmore-btn');
-    if (existing) existing.remove();
+    fwrap.scrollTop = 0;
 
     var all = document.createElement('button');
     all.className = 'fb active';
@@ -227,7 +208,7 @@
       fwrap.appendChild(btn);
     });
 
-    // After layout: measure the 3 collapsed rows on this device; re-measure on resize / rotation / font load
+    // After layout: measure the 4 visible rows on this device; re-measure on resize / rotation / font load
     requestAnimationFrame(fitFwrap);
     if (!fitBound) {
       fitBound = true;
@@ -917,7 +898,7 @@
         grid.className = 'grid';
         matched.forEach(function (tool) {
           var cat = getPrimaryCat(tool);
-          var card = buildCard(tool, cat.color || '#6c63ff');
+          var card = buildCard(tool, cat.color || '#3b719f');
           if (flash) { card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
           grid.appendChild(card);
         });
@@ -944,7 +925,7 @@
       }
       matched.forEach(function (tool) {
         var cat  = getPrimaryCat(tool);
-        var card = buildCard(tool, cat.color || '#6c63ff');
+        var card = buildCard(tool, cat.color || '#3b719f');
         if (flash) { card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
         flatGrid.appendChild(card);
       });
