@@ -254,7 +254,7 @@ function toast(msg, icon) {
 // ═══════════════════════════════════════════════════════
 function loadData() {
   return Promise.all([
-    apiGet('tools.json').then(function(d){ S.toolsData = d.content; S.toolsSha = d.sha; }),
+    apiGet('tools.json').then(function(d){ S.toolsData = d.content; S.toolsSha = d.sha; sortCatsAZ(S.toolsData && S.toolsData.categories); }),
     apiGet('pending.json').catch(function(){
       // pending.json might not exist yet
       S.pendingData = { pending:[] }; S.pendingSha = null;
@@ -1581,6 +1581,14 @@ function renderCategories(q) {
   cs.addEventListener('keydown', function(e){ if (e.key === 'Escape' && this.value) { this.value = ''; go(''); } });
 })();
 
+// Categories are always kept A→Z (by the name shown in the admin list). Sorted in place, so list positions stay valid.
+function sortCatsAZ(arr) {
+  if (!Array.isArray(arr)) return;
+  arr.sort(function(a, b){
+    return String((a && (a.label || a.short || a.id)) || '').localeCompare(String((b && (b.label || b.short || b.id)) || ''), 'en', { sensitivity: 'base', numeric: true });
+  });
+}
+
 function moveCat(fromIdx, toIdx) {
   var snap = JSON.parse(JSON.stringify(S.toolsData));
   var cats = S.toolsData.categories;
@@ -1671,12 +1679,14 @@ document.getElementById('cm-save').addEventListener('click', function(){
 
   var isNew = editCatIdx===-1;
   var prevCat = isNew ? null : JSON.parse(JSON.stringify(S.toolsData.categories[editCatIdx]));
+  var catsBackup = JSON.parse(JSON.stringify(S.toolsData.categories));   // whole list, restored if the save fails
   if (isNew) { S.toolsData.categories.push(cat); }
   else {
     S.toolsData.categories[editCatIdx] = Object.assign(S.toolsData.categories[editCatIdx], cat);
     if (!desc) delete S.toolsData.categories[editCatIdx].description;   // cleared in the form = removed
     if (!storePhil) delete S.toolsData.categories[editCatIdx].philosophy;   // empty or back to the code default
   }
+  sortCatsAZ(S.toolsData.categories);                                       // new / renamed category lands in its A→Z place
 
   apiPut('tools.json', S.toolsData, S.toolsSha, (isNew?'Add':'Edit')+' category: '+label)
     .then(function(res){
@@ -1688,7 +1698,7 @@ document.getElementById('cm-save').addEventListener('click', function(){
     .catch(function(e){
       btn.disabled=false; btn.textContent='Save Category';
       errEl.textContent='Error: '+e.message;
-      if(isNew) S.toolsData.categories.pop(); else if (prevCat) S.toolsData.categories[editCatIdx] = prevCat;
+      S.toolsData.categories = catsBackup;
     });
 });
 

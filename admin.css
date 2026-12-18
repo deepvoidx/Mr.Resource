@@ -516,7 +516,8 @@ textarea{resize:vertical;min-height:70px;}
 .bm-row-err{color:#f87171;font-size:.72rem;min-height:12px;margin-top:6px;}
 .bm-add-row-btn{width:100%;margin-top:4px;border-style:dashed;justify-content:center;font-size:.8rem;}
 /* cat-move buttons in categories tab */
-.cat-move-btns{display:flex;flex-direction:column;gap:2px;flex-shrink:0;}
+.cat-move-btns{display:none !important;} /* categories are always A→Z, manual ▲▼ ordering is switched off */
+.cat-move-btns-old{display:flex;flex-direction:column;gap:2px;flex-shrink:0;}
 .cat-move-btns .btn{padding:2px 7px;font-size:.72rem;line-height:1;min-width:28px;}
 @media(max-width:560px){
   .bm-tool-grid{grid-template-columns:1fr;}

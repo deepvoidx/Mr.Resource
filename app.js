@@ -149,6 +149,47 @@
     return allCategories.find(function (c) { return c.id === ids[0]; }) || {};
   }
 
+  // ── Categories are always listed A→Z by the name that is shown on screen ──
+  function sortedCats(keyFn) {
+    return allCategories.slice().sort(function (a, b) {
+      return String(keyFn(a) || '').localeCompare(String(keyFn(b) || ''), 'en', { sensitivity: 'base', numeric: true });
+    });
+  }
+
+  // ── Collapsed category height = bottom of the 3rd row, measured on this device (never cuts a row in half) ──
+  function fitFwrap() {
+    var fw = document.getElementById('fwrap'), outerEl = document.getElementById('fwrap-outer');
+    if (!fw || !outerEl) return;
+    var top0 = fw.getBoundingClientRect().top, kids = fw.children, rowTops = [], bottoms = [];
+    for (var i = 0; i < kids.length; i++) {
+      var r = kids[i].getBoundingClientRect();
+      if (!r.width) continue;
+      var t = r.top - top0, k = -1;
+      for (var q = 0; q < rowTops.length; q++) { if (Math.abs(rowTops[q] - t) < 4) { k = q; break; } }
+      if (k === -1) { rowTops.push(t); bottoms.push(0); k = rowTops.length - 1; }
+      bottoms[k] = Math.max(bottoms[k], r.bottom - top0);
+    }
+    var rows = rowTops.length;
+    if (rows) fw.style.setProperty('--fw-h', Math.ceil(bottoms[Math.min(rows, 3) - 1]) + 'px');
+    var toggle = document.getElementById('fb-showmore-btn');
+    if (rows <= 3) {
+      if (toggle) toggle.remove();
+      fw.classList.remove('expanded');
+      return;
+    }
+    if (toggle) return;
+    toggle = document.createElement('button');
+    toggle.id = 'fb-showmore-btn';
+    toggle.className = 'fb-showmore';
+    toggle.textContent = 'Show more \u25be';
+    toggle.addEventListener('click', function () {
+      var expanded = fw.classList.toggle('expanded');
+      toggle.textContent = expanded ? 'Show less \u25b4' : 'Show more \u25be';
+    });
+    outerEl.appendChild(toggle);
+  }
+  var fitBound = false;
+
   // ── Build category filter buttons ────────────────────────────
   function buildFilterButtons() {
     var fwrap = document.getElementById('fwrap');
@@ -175,7 +216,7 @@
     all.textContent = 'All';
     fwrap.appendChild(all);
 
-    allCategories.forEach(function (cat) {
+    sortedCats(function (c) { return c.short || c.label; }).forEach(function (cat) {
       var btn = document.createElement('button');
       btn.className = 'fb';
       btn.setAttribute('data-f', cat.id);
@@ -186,22 +227,14 @@
       fwrap.appendChild(btn);
     });
 
-    // After layout — only add toggle if content overflows 3 rows
-    requestAnimationFrame(function () {
-      var outerEl = document.getElementById('fwrap-outer');
-      if (!outerEl) return;
-      if (fwrap.scrollHeight <= fwrap.offsetHeight + 4) return;
-
-      var toggle = document.createElement('button');
-      toggle.id = 'fb-showmore-btn';
-      toggle.className = 'fb-showmore';
-      toggle.textContent = 'Show more \u25be';
-      toggle.addEventListener('click', function () {
-        var expanded = fwrap.classList.toggle('expanded');
-        toggle.textContent = expanded ? 'Show less \u25b4' : 'Show more \u25be';
-      });
-      outerEl.appendChild(toggle);
-    });
+    // After layout: measure the 3 collapsed rows on this device; re-measure on resize / rotation / font load
+    requestAnimationFrame(fitFwrap);
+    if (!fitBound) {
+      fitBound = true;
+      var fitT = 0;
+      window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitFwrap, 150); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFwrap);
+    }
   }
 
   // ── Build grouped category view ──────────────────────────────
@@ -213,7 +246,7 @@
     if (statsEl)   statsEl.textContent = TOTAL;
     if (statCatEl) statCatEl.textContent = allCategories.length;
 
-    allCategories.forEach(function (cat) {
+    sortedCats(function (c) { return c.label; }).forEach(function (cat) {
       // Include tools that have this category in their categories list
       var tools = allTools.filter(function (t) {
         return getCatIds(t).indexOf(cat.id) !== -1;
