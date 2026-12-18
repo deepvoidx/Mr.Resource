@@ -999,7 +999,7 @@ function tmAddRow() {
   rowEl.style.marginBottom = '12px';
   var hdr = document.createElement('div');
   hdr.className = 'bm-tool-row-hdr';
-  hdr.innerHTML = '<span class="bm-tool-num" style="font-weight:600;font-size:.82rem;color:#c0c0d8;">Tool '+tmRowCount+'</span>' +
+  hdr.innerHTML = '<span class="bm-tool-num" style="font-weight:600;font-size:.82rem;color:#c1cbd7;">Tool '+tmRowCount+'</span>' +
     '<button class="btn btn-danger btn-sm bm-remove-btn" type="button" style="margin-left:auto;">🗑 Remove</button>';
   hdr.querySelector('.bm-remove-btn').addEventListener('click', function(){
     rowEl.remove();
@@ -1370,7 +1370,7 @@ function renderBnList(q) {
     cb.checked = bnSelected.has(idx);
     cb.style.cssText = 'width:16px;height:16px;flex-shrink:0;cursor:pointer;accent-color:#3b719f;';
     var nameSpan = document.createElement('span');
-    nameSpan.style.cssText = 'flex:1;font-size:.82rem;color:#ddddf0;';
+    nameSpan.style.cssText = 'flex:1;font-size:.82rem;color:#dee6ef;';
     nameSpan.textContent = tool.name;
     row.appendChild(cb);
     row.appendChild(nameSpan);
@@ -1545,7 +1545,7 @@ function renderCategories(q) {
     row.innerHTML =
       '<div class="cat-icon-preview" style="background:'+sc+'22;border:1px solid '+sc+'55">'+esc(cat.icon||'')+'</div>' +
       '<div style="flex:1;min-width:0;">' +
-        '<div style="font-weight:600;color:#ddddf0;font-size:.88rem;">'+esc(cat.label)+'</div>' +
+        '<div style="font-weight:600;color:#dee6ef;font-size:.88rem;">'+esc(cat.label)+'</div>' +
         '<div style="font-size:.72rem;color:var(--mute);">ID: '+esc(cat.id)+'&nbsp;·&nbsp;'+toolCount+' tools</div>' +
         '<div class="cat-desc'+(cat.description?'':' empty')+'"'+(cat.description?' title="'+esc(cat.description)+'"':'')+'>'+(cat.description?esc(cat.description):'No philosophy yet — tap ✎ to describe what belongs here.')+'</div>' +
         philosophyHtml(cat) +
@@ -3012,7 +3012,7 @@ function renderStats() {
       '<div class="stat-card"><div class="stat-card-num">'+emptyCats+'</div><div class="stat-card-label">Empty Categories</div></div>' +
       '<div class="stat-card'+(uncategorised?' warn':'')+'"><div class="stat-card-num">'+uncategorised+'</div><div class="stat-card-label">Uncategorised</div></div>' +
     '</div>' +
-    '<h2 style="margin-bottom:12px;font-size:.88rem;color:#c0c0d8;">Tools per Category</h2>' +
+    '<h2 style="margin-bottom:12px;font-size:.88rem;color:#c1cbd7;">Tools per Category</h2>' +
     '<div class="bar-chart">';
 
   if (uncategorised) {
@@ -3027,7 +3027,7 @@ function renderStats() {
       '<div class="bar-count">'+count+'</div></div>';
   });
 
-  html+='</div><h2 style="margin:20px 0 12px;font-size:.88rem;color:#c0c0d8;">Recently Added</h2><div class="recent-tools-grid">';
+  html+='</div><h2 style="margin:20px 0 12px;font-size:.88rem;color:#c1cbd7;">Recently Added</h2><div class="recent-tools-grid">';
   recent.forEach(function(t){
     var first = toolCatIds(t)[0];
     var cat=(cats.find(function(c){return c.id===first;})||{});
