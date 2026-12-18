@@ -964,3 +964,12 @@ input[type=checkbox],input[type=radio]{
   #refresh-btn{font-size:0;padding:5px 11px;}
   #refresh-btn::before{content:"\21BB";font-size:.9rem;line-height:1;}
 }
+
+/* Workspace cards: action buttons wrap instead of poking out of the card; link cards keep room for the wrapped row */
+.fcard-actions{flex-wrap:wrap;}
+@media(max-width:499px){.fcard-custom .fcard-desc{-webkit-line-clamp:1;}}
+
+/* Tools search: full width on phones (the column layout used align-items:flex-start, which shrank it) */
+@media(max-width:499px){
+  .tools-controls>.admin-search{align-self:stretch;width:100%;min-width:0!important;flex:0 0 auto!important;}
+}
