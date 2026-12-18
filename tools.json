@@ -1,11 +1,25 @@
 {
   "categories": [
     {
+      "id": "ai-agents",
+      "label": "AI Agents & Automation",
+      "short": "AI Agents",
+      "icon": "⚙️",
+      "color": "#551029"
+    },
+    {
       "id": "ai-assistants",
       "label": "AI Assistants",
-      "short": "Assistants",
+      "short": "Ai Assistants",
       "icon": "🤖",
       "color": "#6c63ff"
+    },
+    {
+      "id": "ai-detection",
+      "label": "AI Detection",
+      "short": "AI Detection",
+      "icon": "🔍",
+      "color": "#ef4444"
     },
     {
       "id": "ai-directories",
@@ -15,25 +29,25 @@
       "color": "#8b5cf6"
     },
     {
-      "id": "image-gen",
-      "label": "Image Generation",
-      "short": "Image Gen",
-      "icon": "🖼️",
-      "color": "#ec4899"
-    },
-    {
-      "id": "video-gen",
-      "label": "Video Generation",
-      "short": "Video Gen",
-      "icon": "🎬",
-      "color": "#f59e0b"
-    },
-    {
       "id": "audio",
       "label": "Audio & Music",
       "short": "Audio",
       "icon": "🎵",
       "color": "#10b981"
+    },
+    {
+      "id": "career-&-jobs",
+      "label": "Career & Jobs",
+      "short": "Career & Jobs",
+      "icon": "🎯",
+      "color": "#14d011"
+    },
+    {
+      "id": "content",
+      "label": "Content Creation",
+      "short": "Content",
+      "icon": "🎥",
+      "color": "#a855f7"
     },
     {
       "id": "design",
@@ -51,13 +65,6 @@
       "description": "Raw materials for designers: free PNG/vector/logo libraries, PSD mockups, fonts, LUTs, templates and cinematic stills for reference. Software you design WITH goes in Design; AI that generates the picture goes in Image Generation."
     },
     {
-      "id": "writing",
-      "label": "Writing & AI Tools",
-      "short": "Writing",
-      "icon": "✍️",
-      "color": "#06b6d4"
-    },
-    {
       "id": "dev",
       "label": "Developer & Code",
       "short": "Dev Tools",
@@ -65,11 +72,25 @@
       "color": "#3b82f6"
     },
     {
-      "id": "research",
-      "label": "Research & Knowledge",
-      "short": "Research",
-      "icon": "📚",
-      "color": "#0ea5e9"
+      "id": "fun",
+      "label": "Fun & Games",
+      "short": "Fun",
+      "icon": "🎮",
+      "color": "#f43f5e"
+    },
+    {
+      "id": "image-gen",
+      "label": "Image Generation",
+      "short": "Image Gen",
+      "icon": "🖼️",
+      "color": "#ec4899"
+    },
+    {
+      "id": "india",
+      "label": "India Resources",
+      "short": "India",
+      "icon": "🇮🇳",
+      "color": "#ff9933"
     },
     {
       "id": "study",
@@ -77,6 +98,35 @@
       "short": "Education",
       "icon": "🎓",
       "color": "#84cc16"
+    },
+    {
+      "id": "streaming",
+      "label": "Movies & Streaming",
+      "short": "Streaming",
+      "icon": "🍿",
+      "color": "#e11d48"
+    },
+    {
+      "id": "public-knowledge",
+      "label": "News & Public Knowledge",
+      "short": "Public Knowledge",
+      "icon": "📰",
+      "color": "#0674db"
+    },
+    {
+      "id": "osint",
+      "label": "OSINT & Recon",
+      "short": "OSINT",
+      "icon": "🕵️",
+      "color": "#b91c1c"
+    },
+    {
+      "id": "other",
+      "label": "Other & Unsorted",
+      "short": "Other",
+      "icon": "🧩",
+      "color": "#94a3b8",
+      "description": "Holding area for entries that are real and worth keeping but do not fit any category. Review it regularly: when three or more similar entries pile up, promote them into a new category."
     },
     {
       "id": "self-improvement",
@@ -87,25 +137,18 @@
       "description": "Tools for focus, thinking and personal systems: mental-model libraries, study/focus timers, note-system templates, fitness and wellbeing programmes. If the goal is learning a subject, use Learning & Education."
     },
     {
-      "id": "ai-detection",
-      "label": "AI Detection",
-      "short": "AI Detection",
-      "icon": "🔍",
-      "color": "#ef4444"
+      "id": "prompt",
+      "label": "Prompt Engineering",
+      "short": "Prompt Engineering",
+      "icon": "💡",
+      "color": "#e21296"
     },
     {
-      "id": "content",
-      "label": "Content Creation",
-      "short": "Content",
-      "icon": "🎥",
-      "color": "#a855f7"
-    },
-    {
-      "id": "streaming",
-      "label": "Movies & Streaming",
-      "short": "Streaming",
-      "icon": "🍿",
-      "color": "#e11d48"
+      "id": "research",
+      "label": "Research & Knowledge",
+      "short": "Research",
+      "icon": "📚",
+      "color": "#0ea5e9"
     },
     {
       "id": "security",
@@ -115,11 +158,19 @@
       "color": "#64748b"
     },
     {
-      "id": "fun",
-      "label": "Fun & Games",
-      "short": "Fun",
-      "icon": "🎮",
-      "color": "#f43f5e"
+      "id": "seo-analytics",
+      "label": "SEO & Analytics",
+      "short": "SEO",
+      "icon": "📈",
+      "color": "#16a34a"
+    },
+    {
+      "id": "shopping",
+      "label": "Shopping & Marketplaces",
+      "short": "Shopping",
+      "icon": "🛒",
+      "color": "#a16207",
+      "description": "Stores, marketplaces and buying aids: bookstores, price comparison and shopping assistants. Entries must be real merchants or buying tools; shared-account resellers need a warning prefix."
     },
     {
       "id": "social",
@@ -136,19 +187,11 @@
       "color": "#0284c7"
     },
     {
-      "id": "shopping",
-      "label": "Shopping & Marketplaces",
-      "short": "Shopping",
-      "icon": "🛒",
-      "color": "#a16207",
-      "description": "Stores, marketplaces and buying aids: bookstores, price comparison and shopping assistants. Entries must be real merchants or buying tools; shared-account resellers need a warning prefix."
-    },
-    {
-      "id": "prompt",
-      "label": "Prompt Engineering",
-      "short": "Prompt Engineering",
-      "icon": "💡",
-      "color": "#e21296"
+      "id": "video-gen",
+      "label": "Video Generation",
+      "short": "Video Gen",
+      "icon": "🎬",
+      "color": "#f59e0b"
     },
     {
       "id": "website-builders",
@@ -158,54 +201,11 @@
       "color": "#d8db14"
     },
     {
-      "id": "career-&-jobs",
-      "label": "Career & Jobs",
-      "short": "Career & Jobs",
-      "icon": "🎯",
-      "color": "#14d011"
-    },
-    {
-      "id": "ai-agents",
-      "label": "AI Agents & Automation",
-      "short": "AI Agents",
-      "icon": "⚙️",
-      "color": "#551029"
-    },
-    {
-      "id": "public-knowledge",
-      "label": "News & Public Knowledge",
-      "short": "Public Knowledge",
-      "icon": "📰",
-      "color": "#0674db"
-    },
-    {
-      "id": "india",
-      "label": "India Resources",
-      "short": "India",
-      "icon": "🇮🇳",
-      "color": "#ff9933"
-    },
-    {
-      "id": "osint",
-      "label": "OSINT & Recon",
-      "short": "OSINT",
-      "icon": "🕵️",
-      "color": "#b91c1c"
-    },
-    {
-      "id": "seo-analytics",
-      "label": "SEO & Analytics",
-      "short": "SEO",
-      "icon": "📈",
-      "color": "#16a34a"
-    },
-    {
-      "id": "other",
-      "label": "Other & Unsorted",
-      "short": "Other",
-      "icon": "🧩",
-      "color": "#94a3b8",
-      "description": "Holding area for entries that are real and worth keeping but do not fit any category. Review it regularly: when three or more similar entries pile up, promote them into a new category."
+      "id": "writing",
+      "label": "Writing & AI Tools",
+      "short": "Writing",
+      "icon": "✍️",
+      "color": "#06b6d4"
     }
   ],
   "tools": [
