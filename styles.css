@@ -707,6 +707,16 @@ select.modal-input{cursor:pointer;}
 @keyframes fw-nudge{0%,100%{transform:translateY(-1px);}50%{transform:translateY(3px);}}
 @media (prefers-reduced-motion:reduce){.fw-arrow::before{animation:none;}}
 
+/* ── Phones: pinned pane uses as little vertical space as possible and is a bit wider (6px from each screen edge, never touching) ── */
+@media(max-width:600px){
+  .ctrl{
+    top:env(safe-area-inset-top,0px);
+    margin-left:calc(-1 * (var(--pad-x) - 6px));
+    margin-right:calc(-1 * (var(--pad-x) - 6px));
+    margin-bottom:6px;
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════
    LIGHT MODE (day) — follows the system setting, updates live.
    White → #57c7d6 gradient background + liquid-glass surfaces.
