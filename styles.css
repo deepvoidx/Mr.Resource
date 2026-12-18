@@ -60,48 +60,49 @@ h1 span{color:var(--acc);}
 .stat small{font-size:var(--t-xs);color:var(--mute);letter-spacing:1px;text-transform:uppercase;}
 .eyebrow,.stat{-webkit-user-select:none;user-select:none;}
 
-/* ── Sticky ctrl bar: one floating glass panel that binds search + categories together ── */
+/* ── Sticky ctrl bar: one quiet floating glass panel that binds search + categories together ── */
 .ctrl{
   display:flex;flex-wrap:wrap;gap:clamp(8px,1vw,14px);align-items:flex-start;
   position:sticky;top:clamp(8px,1.2vw,14px);z-index:50;
   margin-bottom:clamp(8px,1vw,12px);
-  padding:clamp(10px,1.3vw,18px);
-  border-radius:clamp(14px,1.7vw,22px);
-  background:linear-gradient(180deg,rgba(30,30,48,0.74) 0%,rgba(16,16,28,0.70) 100%);
-  border:1px solid rgba(255,255,255,0.09);
-  box-shadow:0 14px 38px rgba(0,0,0,0.45),0 2px 8px rgba(0,0,0,0.30),0 0 0 1px rgba(108,99,255,0.05),inset 0 1px 0 rgba(255,255,255,0.08);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(160%);
+  padding:clamp(10px,1.2vw,16px);
+  border-radius:clamp(14px,1.6vw,20px);
+  background:linear-gradient(180deg,rgba(24,24,38,0.60),rgba(15,15,26,0.56));
+  border:1px solid rgba(255,255,255,0.06);
+  box-shadow:0 8px 24px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.04);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
   /* GPU compositing — keeps Android scroll smooth */
   transform:translateZ(0);
   -webkit-transform:translateZ(0);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .ctrl{background:linear-gradient(180deg,rgba(26,26,42,0.97),rgba(16,16,28,0.97));}
+  .ctrl{background:linear-gradient(180deg,rgba(22,22,36,0.97),rgba(15,15,26,0.97));}
 }
 @media (prefers-reduced-transparency:reduce){
-  .ctrl{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,20,34,0.97);}
+  .ctrl{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,30,0.97);}
 }
 
 /* ── Search box — solid background, no backdrop-filter ── */
 .sw{flex:1 1 clamp(180px,30vw,520px);max-width:600px;position:relative;}
-.sw svg{position:absolute;left:clamp(10px,1.2vw,16px);top:50%;transform:translateY(-50%);color:#55557a;pointer-events:none;width:clamp(13px,1.4vw,20px);height:clamp(13px,1.4vw,20px);}
+.sw svg{position:absolute;left:clamp(10px,1.2vw,16px);top:50%;transform:translateY(-50%);color:#62628a;pointer-events:none;width:clamp(13px,1.4vw,20px);height:clamp(13px,1.4vw,20px);}
 input[type=search]{
   width:100%;
-  background:rgba(22,22,34,0.95);
-  border:1px solid var(--g-bdr);color:var(--txt);
+  background:rgba(8,8,16,0.38);
+  border:1px solid rgba(255,255,255,0.07);color:var(--txt);
   padding:clamp(10px,1.1vw,15px) clamp(12px,1.5vw,20px) clamp(10px,1.1vw,15px) clamp(36px,3.8vw,52px);
   border-radius:clamp(10px,1.2vw,16px);
   font-family:'DM Sans',-apple-system,sans-serif;font-size:16px;
   outline:none;-webkit-appearance:none;appearance:none;
-  transition:border-color .2s,box-shadow .2s;
-  box-shadow:inset 0 1px 0 var(--g-shine),0 2px 8px rgba(0,0,0,0.25);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.22);
 }
 input[type=search]:focus{
-  border-color:rgba(108,99,255,0.52);
-  box-shadow:0 0 0 3px rgba(108,99,255,0.12),inset 0 1px 0 var(--g-shine);
+  border-color:rgba(108,99,255,0.40);
+  background:rgba(8,8,16,0.46);
+  box-shadow:0 0 0 3px rgba(108,99,255,0.08),inset 0 1px 2px rgba(0,0,0,0.22);
 }
-input[type=search]::placeholder{color:#44446a;}
+input[type=search]::placeholder{color:#5e5e82;}
 input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
 
 /* ── Category filter panel ── */
@@ -111,7 +112,7 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
   align-items:flex-start;
   gap:clamp(4px,.6vw,8px);
   overflow:hidden;
-  max-height:124px; /* ~3 rows of pills + gaps */
+  max-height:var(--fw-h,124px); /* JS sets --fw-h to the bottom of the 3rd row so no row is ever cut in half */
   transition:max-height .38s cubic-bezier(.4,0,.2,1);
 }
 .fwrap.expanded{max-height:1000px;}
@@ -126,26 +127,15 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
     max-width:100%;
     box-sizing:border-box;
     overflow:hidden;
-    max-height:180px; /* 3 rows of ~54px (fits 2-line text) + 2×6px gaps */
+    max-height:var(--fw-h,132px);
   }
   .fwrap.expanded{max-height:2000px;}
-  .fb{
-    white-space:normal;
-    text-align:center;
-    width:100%;
-    max-width:100%;
-    padding:7px 4px;
-    font-size:.68rem;
-    line-height:1.3;
-    box-sizing:border-box;
-    overflow:hidden;
-  }
   .fwrap-outer{width:100%;max-width:100%;overflow:hidden;box-sizing:border-box;}
 }
 
 .fb-showmore{
-  background:rgba(108,99,255,.12);
-  border:1px solid rgba(108,99,255,.38);color:#b8b4ff;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.09);color:#a9a9c8;
   padding:clamp(5px,.7vw,10px) clamp(10px,1.3vw,18px);
   border-radius:100px;font-size:var(--t-xs);
   font-family:'DM Sans',-apple-system,sans-serif;
@@ -154,32 +144,39 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
   transition:background .15s,border-color .15s,color .15s;
   width:100%;margin-top:6px;text-align:center;
 }
-.fb-showmore:hover{background:rgba(108,99,255,.2);border-color:rgba(108,99,255,.55);}
+@media(hover:hover){.fb-showmore:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#d4d4ee;}}
 .fb{
-  background:rgba(22,22,34,0.92);
-  border:1px solid var(--g-bdr);color:var(--mute);
-  padding:clamp(5px,.7vw,10px) clamp(10px,1.3vw,20px);
-  border-radius:100px;font-size:var(--t-xs);
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.025));
+  border:1px solid rgba(255,255,255,0.09);color:#a4a4c0;
+  padding:clamp(6px,.7vw,9px) clamp(11px,1.3vw,18px);
+  min-height:clamp(32px,2.6vw,38px);
+  border-radius:100px;font-size:var(--t-xs);font-weight:500;line-height:1.25;
   font-family:'DM Sans',-apple-system,sans-serif;
   cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;
-  transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
-  box-shadow:inset 0 1px 0 var(--g-shine),0 1px 3px rgba(0,0,0,0.2);
+  -webkit-user-select:none;user-select:none;
+  transition:background .18s,border-color .18s,color .18s,box-shadow .18s,transform .12s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 1px 2px rgba(0,0,0,0.28);
   /* GPU hint for button press animation */
   -webkit-transform:translateZ(0);transform:translateZ(0);
 }
-/* Mobile pills must be allowed to wrap: the earlier mobile block loses to the base nowrap above, which clipped long names */
-@media(max-width:600px){.fb{white-space:normal;overflow-wrap:anywhere;}}
-.fb:hover{border-color:rgba(255,255,255,0.18);color:#d8d8f0;background:rgba(255,255,255,0.06);}
-.fb:active{transform:scale(0.97) translateZ(0);}
+/* hover only on devices that really hover — touch screens never get a stuck "hovered" pill */
+@media(hover:hover){
+  .fb:hover{background:linear-gradient(180deg,rgba(255,255,255,0.085),rgba(255,255,255,0.045));border-color:rgba(255,255,255,0.16);color:#e4e4f6;}
+}
+.fb:active{transform:scale(0.98) translateZ(0);box-shadow:inset 0 1px 2px rgba(0,0,0,0.30);}
+.fb:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(150,143,255,0.85);}
+/* Selected: a quiet violet tint. Same weight, same border width, same padding as unselected, so the pill never changes size. */
 .fb.active{
-  background:rgba(108,99,255,0.22);
-  border-color:rgba(108,99,255,0.70);
-  color:#f0eeff;
-  font-weight:600;
-  /* No backdrop-filter — iOS compositor creates a separate blur layer
-     behind the button border, which reads as two stacked boxes */
-  box-shadow:0 0 0 1px rgba(108,99,255,0.22),0 4px 18px rgba(108,99,255,0.20);
-  /* No text-shadow — glow at high opacity hurts readability on mobile */
+  background:linear-gradient(180deg,rgba(108,99,255,0.28),rgba(108,99,255,0.16));
+  border-color:rgba(128,120,255,0.55);
+  color:#f1efff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.10),0 1px 2px rgba(0,0,0,0.25);
+}
+/* Phone: equal cells; long names wrap instead of clipping; every pill has the same minimum height.
+   Must stay AFTER the base .fb rule — the earlier copy of these rules lost to it and never applied. */
+@media(max-width:600px){
+  .fb{width:100%;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;padding:5px 4px;font-size:.68rem;min-height:40px;}
 }
 
 /* ── ctrl-meta ── */
