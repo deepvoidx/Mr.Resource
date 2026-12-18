@@ -687,6 +687,26 @@ select.modal-input{cursor:pointer;}
   #submit-btn,#help-btn,#ws-btn,.modal-close,.lg-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(49,58,69,.95);}
 }
 
+/* ── Search row: full-width search + pinned "All" (never scrolls away) ── */
+.srow{display:flex;align-items:stretch;gap:clamp(8px,1vw,12px);width:100%;flex:1 1 100%;min-width:0;}
+.srow .sw{flex:1 1 auto;min-width:0;width:auto;max-width:none;}
+.pin-all{flex:none;display:flex;}
+.pin-all .fb{width:auto;max-width:none;flex:none;white-space:nowrap;margin:0;padding:0 clamp(16px,2vw,30px);min-height:44px;height:100%;font-size:clamp(.78rem,.9vw + .5rem,.92rem);font-weight:600;}
+
+/* ── Category box: visible scroll affordance (rail + hint), native scrollbar hidden ── */
+.fw-box{position:relative;}
+.fwrap{padding-right:12px;scrollbar-width:none;}
+.fwrap::-webkit-scrollbar{display:none;width:0;height:0;}
+.fw-rail{display:none;position:absolute;top:0;bottom:0;right:0;width:5px;border-radius:5px;background:rgba(255,255,255,.12);pointer-events:none;}
+.fw-thumb{display:block;width:100%;border-radius:5px;background:rgba(130,178,220,.90);will-change:transform;}
+.fwrap-outer.scrollable .fw-rail{display:block;}
+.fw-hint{display:none;align-items:center;justify-content:center;gap:6px;height:20px;margin-top:6px;font-size:.7rem;letter-spacing:.2px;color:var(--mute);pointer-events:none;-webkit-user-select:none;user-select:none;}
+.fwrap-outer.scrollable .fw-hint{display:flex;}
+.fw-arrow::before{content:"\25BE";display:inline-block;font-size:.95rem;line-height:1;color:#8fbbe0;animation:fw-nudge 1.3s ease-in-out infinite;}
+.fwrap-outer.at-end .fw-arrow::before{content:"\25B4";animation:none;}
+@keyframes fw-nudge{0%,100%{transform:translateY(-1px);}50%{transform:translateY(3px);}}
+@media (prefers-reduced-motion:reduce){.fw-arrow::before{animation:none;}}
+
 /* ═══════════════════════════════════════════════════════════
    LIGHT MODE (day) — follows the system setting, updates live.
    White → #57c7d6 gradient background + liquid-glass surfaces.
@@ -828,4 +848,8 @@ select.modal-input{cursor:pointer;}
   .fb-dd-check{color:#1f5f80;}
   .help-list li b{color:#0f2132;}
   .help-ic{background:rgba(255,255,255,.6);border-color:rgba(59,113,159,.34);}
+  .fw-rail{background:rgba(24,100,118,.16);}
+  .fw-thumb{background:rgba(59,113,159,.85);}
+  .fw-arrow::before{color:#2e6290;}
+  .fw-hint{color:#3f5368;}
 }

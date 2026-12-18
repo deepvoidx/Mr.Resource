@@ -4,6 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="robots" content="noindex,nofollow"/>
+<meta name="color-scheme" content="dark light"/>
+<meta name="theme-color" content="#0a121a" media="(prefers-color-scheme: dark)"/>
+<meta name="theme-color" content="#d9f3f7" media="(prefers-color-scheme: light)"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.github.com https://winter-art-8e2b.anshtripathi872.workers.dev; img-src 'self' data: https:; frame-src https://deepvoidx.github.io; object-src 'none'; base-uri 'self';"/>
 <title>Admin — Mr. Resource</title>
 <link rel="stylesheet" href="admin.css"/>
@@ -31,14 +34,14 @@
 <div id="admin-panel">
   <div class="topbar">
     <div>
-      <div class="topbar-logo">Mr. <span>Resource</span> Admin</div>
+      <div class="topbar-logo">Mr. <span>Resource</span><span class="admin-badge">Admin</span></div>
       <div class="topbar-sub" id="gh-user"></div>
     </div>
     <div class="topbar-status ml-auto">
       <div class="status-dot"></div>Connected
     </div>
     <button class="btn btn-ghost btn-sm" id="refresh-btn" title="Reload data">↻ Refresh</button>
-    <button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button>
+    <button class="btn btn-danger btn-sm" id="logout-btn">Sign Out</button>
   </div>
 
   <div class="tabs-bar">

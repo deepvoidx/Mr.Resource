@@ -33,6 +33,7 @@
   </header>
 
   <div class="ctrl">
+    <div class="srow">
     <div class="sw">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
@@ -41,6 +42,9 @@
         placeholder="Search tools, categories&#8230;"
         autocomplete="off" autocorrect="off"
         autocapitalize="off" spellcheck="false"/>
+    </div>
+    <!-- "All" is pinned here (outside the scrolling category box); injected by app.js -->
+    <div class="pin-all" id="pin-all"></div>
     </div>
     <!-- Category filter buttons are injected here by app.js -->
     <div class="fwrap" id="fwrap"></div>

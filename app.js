@@ -172,6 +172,25 @@
     }
     var rows = rowTops.length;
     if (rows) fw.style.setProperty('--fw-h', Math.ceil(bottoms[Math.min(rows, 4) - 1]) + 'px');
+    updateFwScroll();
+  }
+
+  // Scroll affordance: always-visible rail + thumb and a direction hint, shown only when more than 4 rows exist
+  function updateFwScroll() {
+    var fw = document.getElementById('fwrap'), outer = document.getElementById('fwrap-outer');
+    if (!fw || !outer) return;
+    var ch = fw.clientHeight, sh = fw.scrollHeight, more = sh - ch > 2;
+    outer.classList.toggle('scrollable', more);
+    if (!more) return;
+    var thumb = document.getElementById('fw-thumb'), hint = document.getElementById('fw-hint');
+    var th = Math.max(28, Math.round(ch * ch / sh)), max = sh - ch;
+    var y = max > 0 ? Math.round(fw.scrollTop / max * (ch - th)) : 0;
+    thumb.style.height = th + 'px';
+    thumb.style.transform = 'translateY(' + y + 'px)';
+    var atEnd = fw.scrollTop >= max - 2;
+    outer.classList.toggle('at-end', atEnd);
+    var t = hint.lastChild, msg = atEnd ? 'Scroll up for the first categories' : 'Scroll for more categories';
+    if (t.textContent !== msg) t.textContent = msg;
   }
   var fitBound = false;
 
@@ -179,23 +198,38 @@
   function buildFilterButtons() {
     var fwrap = document.getElementById('fwrap');
 
-    // Wrap fwrap in outer container once
+    // Wrap fwrap in outer container once: outer > [ box > [ fwrap, scroll-rail ], hint ]
     if (!document.getElementById('fwrap-outer')) {
       var outer = document.createElement('div');
       outer.id = 'fwrap-outer';
       outer.className = 'fwrap-outer';
       fwrap.parentNode.insertBefore(outer, fwrap);
-      outer.appendChild(fwrap);
+      var box = document.createElement('div');
+      box.className = 'fw-box';
+      box.appendChild(fwrap);
+      var rail = document.createElement('div');
+      rail.className = 'fw-rail'; rail.setAttribute('aria-hidden', 'true');
+      var thumb = document.createElement('i');
+      thumb.id = 'fw-thumb'; thumb.className = 'fw-thumb';
+      rail.appendChild(thumb); box.appendChild(rail);
+      outer.appendChild(box);
+      var hint = document.createElement('div');
+      hint.id = 'fw-hint'; hint.className = 'fw-hint'; hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML = '<span class="fw-arrow"></span><span class="fw-txt"></span>';
+      outer.appendChild(hint);
+      fwrap.addEventListener('scroll', updateFwScroll, { passive: true });
     }
 
     fwrap.innerHTML = '';
     fwrap.scrollTop = 0;
 
+    // "All" is pinned next to the search box (outside the scrolling box) so it is always reachable
+    var pin = document.getElementById('pin-all');
     var all = document.createElement('button');
     all.className = 'fb active';
     all.setAttribute('data-f', 'all');
     all.textContent = 'All';
-    fwrap.appendChild(all);
+    if (pin) { pin.innerHTML = ''; pin.appendChild(all); } else { fwrap.appendChild(all); }
 
     sortedCats(function (c) { return c.short || c.label; }).forEach(function (cat) {
       var btn = document.createElement('button');
@@ -969,7 +1003,7 @@
   document.getElementById('srch').addEventListener('input', function () { apply(false); });
 
   // ── Multi-select category filter ─────────────────────────────
-  document.getElementById('fwrap').addEventListener('click', function (e) {
+  function onFbClick(e) {
     var b = e.target.closest('.fb'); if (!b) return;
     var fid = b.getAttribute('data-f');
     if (fid === 'all') {
@@ -983,7 +1017,9 @@
       syncAllBtn();
     }
     apply(true);
-  });
+  }
+  document.getElementById('fwrap').addEventListener('click', onFbClick);
+  document.getElementById('pin-all').addEventListener('click', onFbClick);
 
   // ── Tag pill toggle ──────────────────────────────────────────
   document.getElementById('tags-row').addEventListener('click', function (e) {
