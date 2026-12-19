@@ -707,6 +707,17 @@ select.modal-input{cursor:pointer;}
 @keyframes fw-nudge{0%,100%{transform:translateY(-1px);}50%{transform:translateY(3px);}}
 @media (prefers-reduced-motion:reduce){.fw-arrow::before{animation:none;}}
 
+/* ── PC / tablet: equal-size category buttons in a tidy grid (2 rows visible, rest scrolls) ── */
+@media(min-width:601px){
+  .fwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(172px,15vw,210px),1fr));gap:8px;align-items:stretch;}
+  .fwrap>.fb{width:100%;max-width:100%;box-sizing:border-box;min-height:40px;white-space:nowrap;}
+}
+/* Mouse devices: bigger, draggable scroll rail */
+@media(hover:hover) and (pointer:fine){
+  .fw-rail{width:8px;pointer-events:auto;cursor:pointer;}
+  .fw-thumb{cursor:grab;}
+}
+
 /* ── Phones: pinned pane uses as little vertical space as possible and is a bit wider (6px from each screen edge, never touching) ── */
 @media(max-width:600px){
   .ctrl{

@@ -157,7 +157,7 @@
   }
 
   // ── Category box height = bottom of the 4th row, measured on this device (never cuts a row in half).
-  //    Anything beyond 4 rows slides up/down inside the box. ──
+  //    Anything beyond 3 rows (phones) / 2 rows (PC) slides up/down inside the box. ──
   function fitFwrap() {
     var fw = document.getElementById('fwrap');
     if (!fw) return;
@@ -171,7 +171,8 @@
       bottoms[k] = Math.max(bottoms[k], r.bottom - top0);
     }
     var rows = rowTops.length;
-    if (rows) fw.style.setProperty('--fw-h', Math.ceil(bottoms[Math.min(rows, 4) - 1]) + 'px');
+    var maxRows = window.matchMedia('(max-width:600px)').matches ? 3 : 2; // phones 3 rows, PC 2 rows
+    if (rows) fw.style.setProperty('--fw-h', Math.ceil(bottoms[Math.min(rows, maxRows) - 1]) + 'px');
     updateFwScroll();
   }
 
@@ -212,6 +213,23 @@
       var thumb = document.createElement('i');
       thumb.id = 'fw-thumb'; thumb.className = 'fw-thumb';
       rail.appendChild(thumb); box.appendChild(rail);
+      // Mouse users (PC): the rail is draggable / clickable like a normal scrollbar
+      rail.addEventListener('pointerdown', function (e) {
+        if (window.matchMedia('(hover:none)').matches) return;
+        var fw = document.getElementById('fwrap'), ch = fw.clientHeight, th = thumb.offsetHeight, max = fw.scrollHeight - ch;
+        if (max <= 0 || ch - th <= 0) return;
+        var startY = e.clientY, startTop = fw.scrollTop;
+        if (e.target !== thumb) {
+          var rr = rail.getBoundingClientRect();
+          fw.scrollTop = Math.max(0, Math.min(1, (e.clientY - rr.top - th / 2) / (ch - th))) * max;
+          startTop = fw.scrollTop;
+        }
+        try { rail.setPointerCapture(e.pointerId); } catch (_) {}
+        function mv(ev) { fw.scrollTop = startTop + (ev.clientY - startY) * max / (ch - th); }
+        function up() { rail.removeEventListener('pointermove', mv); rail.removeEventListener('pointerup', up); rail.removeEventListener('pointercancel', up); }
+        rail.addEventListener('pointermove', mv); rail.addEventListener('pointerup', up); rail.addEventListener('pointercancel', up);
+        e.preventDefault();
+      });
       outer.appendChild(box);
       var hint = document.createElement('div');
       hint.id = 'fw-hint'; hint.className = 'fw-hint'; hint.setAttribute('aria-hidden', 'true');
