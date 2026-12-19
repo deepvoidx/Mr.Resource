@@ -725,6 +725,11 @@ select.modal-input{cursor:pointer;}
   .fwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(172px,15vw,210px),1fr));gap:8px;align-items:stretch;}
   .fwrap>.fb{width:100%;max-width:100%;box-sizing:border-box;min-height:40px;white-space:nowrap;}
 }
+/* PC: 6 equal category buttons per row (matches the 6 tool cards per row) */
+@media(min-width:1200px){
+  .fwrap{grid-template-columns:repeat(6,minmax(0,1fr));}
+  .fwrap>.fb{padding-left:6px;padding-right:6px;font-size:clamp(.68rem,.5vw + .2rem,.8rem);}
+}
 /* Mouse devices: bigger, draggable scroll rail */
 @media(hover:hover) and (pointer:fine){
   .fw-rail{width:8px;pointer-events:auto;cursor:pointer;}
