@@ -707,6 +707,19 @@ select.modal-input{cursor:pointer;}
 @keyframes fw-nudge{0%,100%{transform:translateY(-1px);}50%{transform:translateY(3px);}}
 @media (prefers-reduced-motion:reduce){.fw-arrow::before{animation:none;}}
 
+/* ── PC: 6 tool cards per row ── */
+@media(min-width:1200px){
+  .grid{grid-template-columns:repeat(6,minmax(0,1fr));}
+}
+
+/* ── Card descriptions: always end on a whole line (no half-cut last line).
+   The line-clamp alone is ignored when the text is a growing flex item, so the box is capped
+   at an exact number of lines (line-height 1.55) and the next element (link/buttons) is pinned to the card bottom. ── */
+.tool-desc{flex:0 1 auto;max-height:calc(4 * 1.55em);}
+.tool-desc + *{margin-top:auto;}
+.card.is-warn .tool-desc{max-height:calc(1 * 1.55em);}
+@media(max-width:499px){.tool-desc{max-height:calc(3 * 1.55em);}}
+
 /* ── PC / tablet: equal-size category buttons in a tidy grid (2 rows visible, rest scrolls) ── */
 @media(min-width:601px){
   .fwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(172px,15vw,210px),1fr));gap:8px;align-items:stretch;}
