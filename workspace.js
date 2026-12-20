@@ -170,15 +170,28 @@
     if (on) { prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; }
     else document.body.style.overflow = prevOverflow;
   }
-  function open() {
+  // ── Browser Back / Forward: the workspace and its add-sheet each take one history step ──
+  function hDepth() { var s = history.state; return (s && typeof s === 'object' && s.mrWs) ? s.mrWs : 0; }
+  function hPush(d) { try { history.pushState({ mrWs: d }, '', '#workspace'); } catch (e) {} }
+  if (hDepth() > 0) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }   // stale step after a reload
+  function open() { openNow(); if (hDepth() < 1) hPush(1); }
+  function openNow() {
     build(); opener = document.activeElement;
     titleEl.textContent = state.name; render();
     lock(true);
     root.classList.add('open');
     setTimeout(function () { root.focus({ preventScroll: true }); }, 60);
   }
-  function close() {
-    endRename(true); closeSheet();
+  function close() {                                     // X button / Esc: unwind the history steps so Back stays in sync
+    if (root && root.classList.contains('open') && hDepth() > 0) {
+      history.go(-hDepth());
+      setTimeout(function () { if (root.classList.contains('open')) closeNow(); }, 450);   // safety net if no popstate arrives
+      return;
+    }
+    closeNow();
+  }
+  function closeNow() {
+    endRename(true); closeSheetNow();
     root.classList.remove('open');
     lock(false);
     if (opener && opener.focus) setTimeout(function () { opener.focus(); }, 50);
@@ -259,11 +272,29 @@
     sheetBox.classList.toggle('wide', kind === 'tools');
     if (kind === 'tools') buildToolsSheet(); else if (kind === 'delete') buildDeleteSheet(); else buildLinkSheet();
     sheetOpen = true; sheet.classList.add('open');
+    if (hDepth() < 2) hPush(2);
   }
   function closeSheet() {
     if (!sheetOpen) return;
+    if (hDepth() >= 2) {
+      history.back();
+      setTimeout(function () { if (sheetOpen) closeSheetNow(); }, 450);
+      return;
+    }
+    closeSheetNow();
+  }
+  function closeSheetNow() {
+    if (!sheetOpen) return;
     sheetOpen = false; sheet.classList.remove('open');
   }
+  window.addEventListener('popstate', function () {
+    if (!built) return;
+    var d = hDepth(), isOpen = root.classList.contains('open');
+    if (d < 2 && sheetOpen) closeSheetNow();
+    if (d < 1 && isOpen) closeNow();
+    else if (d >= 1 && !isOpen) openNow();                // Forward button
+    if (d >= 2 && !sheetOpen) { try { history.replaceState({ mrWs: 1 }, '', '#workspace'); } catch (e) {} }
+  });
   function note() { return h('p', 'ws-note', 'Tools and links open in a new tab. Your workspace is saved on this device only.'); }
 
   function sep(txt) { var d = h('div', 'ws-pick-sep', txt); return d; }

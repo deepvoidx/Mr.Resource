@@ -731,7 +731,7 @@
     if (!FB_CATS.some(function (c) { return c[0] === cat; })) cat = 'other';
     if (message.length < 10) { errEl.textContent = 'Please write at least 10 characters.'; msgEl.classList.add('error'); return; }
     if (document.getElementById('fb-hp').value) {                      // honeypot filled = bot: pretend success, send nothing
-      document.getElementById('fb-form').style.display = 'none'; document.getElementById('fb-success').style.display = ''; return;
+      document.getElementById('fb-form').style.display = 'none'; document.getElementById('fb-success').style.display = 'block'; return;
     }
     var rl = fbRateLimit(); if (!rl.ok) { gErr.textContent = rl.msg; return; }
     if (!WORKER_URL) { gErr.textContent = 'Feedback is not configured yet. Try again soon.'; return; }
@@ -745,7 +745,7 @@
         if (r.status === 429) throw new Error('Too many messages \u2014 please try again later.');
         if (!r.ok) throw new Error('Could not send feedback right now. Please try again later.');
         document.getElementById('fb-form').style.display = 'none';
-        document.getElementById('fb-success').style.display = '';
+        document.getElementById('fb-success').style.display = 'block';
         setTimeout(closeFeedbackModal, 4500);
       })
       .catch(function (err) {
