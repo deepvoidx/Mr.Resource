@@ -72,6 +72,14 @@
       "color": "#3b82f6"
     },
     {
+      "id": "finance",
+      "label": "Finance & Quant",
+      "short": "Finance",
+      "icon": "📊",
+      "color": "#0f766e",
+      "description": "Quantitative-finance learning material and reference lists: option-pricing and numerical-methods courses, notebooks, curated quant library lists and primers. Not brokers, signals or get-rich-quick trading tools; those need a legitimacy review and a warning prefix."
+    },
+    {
       "id": "fun",
       "label": "Fun & Games",
       "short": "Fun",
@@ -3882,6 +3890,275 @@
         "content",
         "india"
       ]
+    },
+    {
+      "name": "Disboard",
+      "description": "Public directory of Discord servers - search by tag or category (gaming, programming, study, art and more) and join; owners can list and 'bump' their own server. Roughly 75,000 servers listed at last check, all user-submitted.",
+      "url": "https://disboard.org/",
+      "category": "social",
+      "tags": [
+        "discord",
+        "servers",
+        "communities",
+        "directory"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "warning": "Open listing site: anyone can list a server, and the homepage mixes in explicit 18+/NSFW servers. Vet a server before joining, never share personal details or click unknown links inside it, and respect age restrictions."
+    },
+    {
+      "name": "FreeMP3s",
+      "description": "Search-and-download site that saves songs as MP3 (up to 320 kbps), FLAC, WAV, M4A or OPUS, plus MP4/MKV/MOV video, with a built-in MP3 trimmer for ringtones and clips. No account needed; a paid Premium tier exists. The site does not say where tracks come from or under what licence.",
+      "url": "https://freemp3s.org/",
+      "category": "audio",
+      "tags": [
+        "mp3",
+        "music",
+        "download",
+        "converter"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "warning": "Gives free downloads of commercial songs and videos without naming sources or licences. Converters like this usually pull from streaming platforms, which can breach copyright law and those platforms' terms. Use an ad-blocker, install nothing it offers, and use licensed free music for anything you publish."
+    },
+    {
+      "name": "Muse.ai",
+      "description": "Video hosting platform with AI search inside your footage - find moments by spoken words, on-screen text, people or even abstract ideas like 'happy moment'. Also auto subtitles and transcripts, chapters, a browser screen recorder, an embeddable player, private-by-default videos, and paid 'Portals' for selling access. Free trial; paid plans for real use.",
+      "url": "https://muse.ai/",
+      "category": "content",
+      "tags": [
+        "video",
+        "hosting",
+        "ai-search",
+        "transcripts"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "content",
+        "study"
+      ]
+    },
+    {
+      "name": "GoDaddy India",
+      "description": "Large domain registrar - domain search and transfer, WHOIS lookup, hosting (shared, WordPress, VPS, Node.js), website builder with its Airo AI builder, business email, SSL and a logo maker. This is the India storefront with INR pricing. Headline offers such as a Rs 1 .com are first-year, multi-year-purchase promos, so check the renewal price before buying.",
+      "url": "https://www.godaddy.com/en-in",
+      "category": "website-builders",
+      "tags": [
+        "domains",
+        "hosting",
+        "website-builder",
+        "india"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "website-builders",
+        "india"
+      ]
+    },
+    {
+      "name": "Learn Anything",
+      "description": "Open-source 'map of knowledge': pick a topic (programming, machine learning, math, physics, psychology, finance and more) and get curated learning resources plus connected topics to explore next. Free to use; powered by gen.new.",
+      "url": "https://learn-anything.xyz/",
+      "category": "study",
+      "tags": [
+        "learning",
+        "topics",
+        "resources",
+        "open-source"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "study",
+        "research"
+      ]
+    },
+    {
+      "name": "NORA (the movie)",
+      "description": "Official site of NORA, an indie music-drama feature by first-time director Anna Campbell about a mother who gave up her music career, with an original soundtrack by Noah Harmon. It is a single film's promo page, not a streaming service; to watch it links to paid options (Veeps and Amazon).",
+      "url": "https://norathemovie.com/",
+      "category": "streaming",
+      "tags": [
+        "indie-film",
+        "music",
+        "paid",
+        "drama"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z"
+    },
+    {
+      "name": "Wattpad",
+      "description": "Huge reading-and-writing community: read serialised stories and fanfiction across romance, fantasy, horror, sci-fi and more, comment chapter by chapter, and publish your own work for reader feedback. Web plus iOS/Android apps. Mostly free, but some stories are paid, and mature stories labelled 18+ appear in the listings.",
+      "url": "https://www.wattpad.com/",
+      "category": "writing",
+      "tags": [
+        "stories",
+        "fanfiction",
+        "community",
+        "reading"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "writing",
+        "fun"
+      ]
+    },
+    {
+      "name": "Hugging Face",
+      "description": "The main hub for open AI: 2M+ models, 500k+ datasets and 1M+ apps ('Spaces', many free to try in the browser), plus the Transformers and Diffusers libraries, HuggingChat, docs and free courses. Free to browse and host public work; GPU compute and enterprise plans are paid. Anyone can upload, so check licences and avoid running untrusted model code (prefer safetensors weights).",
+      "url": "https://huggingface.co/",
+      "category": "ai-directories",
+      "tags": [
+        "models",
+        "datasets",
+        "spaces",
+        "open-source",
+        "ml"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "ai-directories",
+        "dev"
+      ]
+    },
+    {
+      "name": "Reelipse",
+      "description": "Free movie, TV and anime discovery guide (data from TMDB, streaming availability from JustWatch): trending, in-cinemas and coming-soon lists, a one-word verdict from viewer ratings, post-credit-scene answers, where to stream in your country, 'movies like this', franchise watch orders and AI pickers (mood match, blend, pick-for-me). Covers Hollywood, Bollywood, South Indian, Korean and anime. No account needed. It is a guide, not a streaming site.",
+      "url": "https://reelipse.com/",
+      "category": "streaming",
+      "tags": [
+        "movies",
+        "tv",
+        "anime",
+        "where-to-watch",
+        "recommendations"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z"
+    },
+    {
+      "name": "OpenJarvis",
+      "description": "Open-source (Apache-2.0) framework, hosted on a Stanford domain, for personal AI that runs on your own hardware with cloud APIs optional. It picks a local model and engine for your machine (Ollama, vLLM, llama.cpp; Apple Silicon, NVIDIA, AMD), runs agents with tools, memory and MCP, and serves an OpenAI-compatible local API. Desktop apps for Mac, Linux and Windows. The quick install is a curl-pipe-to-bash script, so read it before running.",
+      "url": "https://openjarvis.stanford.edu/",
+      "category": "ai-agents",
+      "tags": [
+        "local-ai",
+        "agents",
+        "open-source",
+        "self-hosted",
+        "mcp"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "ai-agents",
+        "dev"
+      ]
+    },
+    {
+      "name": "ScaleReach",
+      "description": "AI clip maker: paste a YouTube, Twitch, Kick, Drive, Dropbox or Loom link (or upload a file) and it finds the best moments, cuts 9:16 clips with captions and face-tracking reframe, scores 'virality', and can schedule posts to TikTok, Reels, Shorts, X and LinkedIn. Has an MCP server for Claude and Cursor. Free plan gives 100 minutes with a watermark; paid plans start around $12.50-18 a month per its site. Only clip videos you own or have rights to.",
+      "url": "https://www.scalereach.ai/",
+      "category": "content",
+      "tags": [
+        "clips",
+        "shorts",
+        "captions",
+        "video",
+        "scheduler"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "content",
+        "video-gen"
+      ]
+    },
+    {
+      "name": "Awesome Quant",
+      "description": "Curated list of roughly 750 libraries, packages and resources for quantitative finance (30k+ GitHub stars): numerical libraries, pricing, indicators, backtesting, portfolio and risk, factor analysis, market data, plus books and training. A searchable web version with stars and last-update columns lives at wilsonfreitas.github.io/awesome-quant. It is a link list: quality varies and many entries are tiny or abandoned, so check activity and licences.",
+      "url": "https://github.com/wilsonfreitas/awesome-quant",
+      "category": "finance",
+      "tags": [
+        "quant",
+        "awesome-list",
+        "backtesting",
+        "python",
+        "trading"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "finance",
+        "dev"
+      ]
+    },
+    {
+      "name": "Computational Finance Course",
+      "description": "Free 14-lecture university course (BSD-3 licence) by L.A. Grzelak with slides, Python code and Q&A: asset classes, option pricing, implied volatility, jump and stochastic-volatility models (Heston, Bates), Fourier pricing, Monte Carlo and exotic derivatives. Lectures are on YouTube (ComputationsInFinance); it follows the Oosterlee-Grzelak book. Assumes solid maths and some Python.",
+      "url": "https://github.com/LechGrzelak/Computational-Finance-Course",
+      "category": "finance",
+      "tags": [
+        "course",
+        "options",
+        "monte-carlo",
+        "heston",
+        "python"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "finance",
+        "study"
+      ]
+    },
+    {
+      "name": "Financial Models & Numerical Methods",
+      "description": "20+ free Jupyter notebooks with runnable Python on quant topics beginner material skips: Black-Scholes numerics, SDE simulation, Fourier/FFT pricing, Heston, Levy processes, PDE and PIDE methods, American and exotic options, volatility-smile calibration, Kalman filters, Ornstein-Uhlenbeck and mean-variance optimisation. Not for absolute beginners. AGPL-3.0, with conda and Docker setup.",
+      "url": "https://github.com/cantaro86/Financial-Models-Numerical-Methods",
+      "category": "finance",
+      "tags": [
+        "notebooks",
+        "python",
+        "option-pricing",
+        "kalman-filter",
+        "pde"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "finance",
+        "study"
+      ]
+    },
+    {
+      "name": "DayTrading.com: Numerical Methods in Finance",
+      "description": "Plain-English overview of 27+ numerical methods in finance - Monte Carlo, finite differences, binomial trees, least-squares Monte Carlo, optimisation, GARCH, PCA, copulas, VaR/CVaR, extreme value theory and more - each with a short note on where it is used. Good as a map of the field; shallow on the maths and has no code.",
+      "url": "https://www.daytrading.com/numerical-methods-finance",
+      "category": "finance",
+      "tags": [
+        "numerical-methods",
+        "primer",
+        "monte-carlo",
+        "risk"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "finance",
+        "study"
+      ],
+      "warning": "Published by an affiliate-funded broker-review site that may earn commission on broker sign-ups. Use the article as a primer and ignore the broker promotions around it."
+    },
+    {
+      "name": "OrderBlock",
+      "url": "https://order-block.com/",
+      "category": "finance",
+      "description": "Paid web dashboard for Indian F&O traders: scans 200+ F&O stocks every minute during market hours (9:15-15:30 IST), ranks the strongest bullish and bearish names, and marks order-block zones, liquidity levels, support and resistance on charts, plus a sector view, trading journal, learning videos and community. Works in the browser on phone or desktop; sign-in with Google. About Rs 7,999 for 12 months per its site, and I found no free tier.",
+      "tags": [
+        "india",
+        "f&o",
+        "order-blocks",
+        "liquidity",
+        "trading-tool",
+        "paid"
+      ],
+      "newUntil": "2027-01-03T00:00:00.000Z",
+      "categories": [
+        "finance",
+        "india"
+      ],
+      "warning": "Paid trading-analytics product; its site shows only self-published testimonials and 'daily profit' marketing, and I could not find a SEBI registration stated on the homepage. It says it is not investment advice. Equity derivatives carry a high risk of loss, and SEBI's own studies found most retail F&O traders lose money, so treat it as a screener, not an edge."
     }
   ]
 }
