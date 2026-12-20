@@ -592,6 +592,8 @@ input[type=search]::-webkit-search-decoration{-webkit-appearance:none;}
 textarea.modal-input{resize:vertical;min-height:110px;line-height:1.5;font-family:inherit;}
 select.modal-input{cursor:pointer;}
 .fb-counter{text-align:right;font-size:.68rem;color:#576678;margin-top:2px;}
+.fb-hint{display:none;font-size:.68rem;color:#576678;margin-top:4px;line-height:1.4;}
+@media (hover:hover) and (pointer:fine){.fb-hint{display:block;}}
 .fb-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden;}
 
 /* ── Feedback modal: identical size/layout/dropdown on every device ── */
@@ -707,9 +709,9 @@ select.modal-input{cursor:pointer;}
 @keyframes fw-nudge{0%,100%{transform:translateY(-1px);}50%{transform:translateY(3px);}}
 @media (prefers-reduced-motion:reduce){.fw-arrow::before{animation:none;}}
 
-/* ── PC: 6 tool cards per row ── */
+/* ── PC: 5 tool cards per row ── */
 @media(min-width:1200px){
-  .grid{grid-template-columns:repeat(6,minmax(0,1fr));}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));}
 }
 
 /* ── Card descriptions: always end on a whole line (no half-cut last line).
@@ -725,9 +727,9 @@ select.modal-input{cursor:pointer;}
   .fwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(172px,15vw,210px),1fr));gap:8px;align-items:stretch;}
   .fwrap>.fb{width:100%;max-width:100%;box-sizing:border-box;min-height:40px;white-space:nowrap;}
 }
-/* PC: 6 equal category buttons per row (matches the 6 tool cards per row) */
+/* PC: 5 equal category buttons per row (matches the 5 tool cards per row) */
 @media(min-width:1200px){
-  .fwrap{grid-template-columns:repeat(6,minmax(0,1fr));}
+  .fwrap{grid-template-columns:repeat(5,minmax(0,1fr));}
   .fwrap>.fb{padding-left:6px;padding-right:6px;font-size:clamp(.68rem,.5vw + .2rem,.8rem);}
 }
 /* Mouse devices: bigger, draggable scroll rail */
@@ -892,3 +894,21 @@ select.modal-input{cursor:pointer;}
   .fw-arrow::before{color:#2e6290;}
   .fw-hint{color:#3f5368;}
 }
+
+/* ── Feedback sent: beating heart + floating hearts ── */
+.fb-heart-wrap{position:relative;width:96px;height:84px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;}
+.fb-heart{position:relative;z-index:1;width:56px;height:56px;display:block;color:#ff5c8a;filter:drop-shadow(0 6px 14px rgba(255,92,138,.45));transform-origin:50% 60%;animation:fb-pop .7s cubic-bezier(.2,1.4,.4,1) both,fb-beat 1.3s ease-in-out .7s infinite;}
+.fb-heart path,.fb-spark path{fill:currentColor;}
+.fb-spark{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;color:#ff7aa2;opacity:0;pointer-events:none;animation:fb-float 1.9s ease-out infinite;}
+.fb-spark:nth-child(1){--dx:-38px;--dy:-52px;animation-delay:.35s;}
+.fb-spark:nth-child(2){--dx:30px;--dy:-60px;animation-delay:.6s;width:11px;height:11px;}
+.fb-spark:nth-child(3){--dx:-52px;--dy:-18px;animation-delay:.85s;width:10px;height:10px;}
+.fb-spark:nth-child(4){--dx:50px;--dy:-30px;animation-delay:1.05s;}
+.fb-spark:nth-child(5){--dx:-14px;--dy:-66px;animation-delay:1.25s;width:9px;height:9px;}
+.fb-spark:nth-child(6){--dx:18px;--dy:-44px;animation-delay:1.45s;width:12px;height:12px;}
+.fb-success-title{font-weight:700;font-size:1.05rem;line-height:1.35;color:#eaf4fd;margin-bottom:6px;}
+@keyframes fb-pop{0%{transform:scale(0);opacity:0;}60%{transform:scale(1.25);opacity:1;}100%{transform:scale(1);opacity:1;}}
+@keyframes fb-beat{0%,100%{transform:scale(1);}14%{transform:scale(1.14);}28%{transform:scale(1);}42%{transform:scale(1.1);}70%{transform:scale(1);}}
+@keyframes fb-float{0%{opacity:0;transform:translate(0,6px) scale(.4);}20%{opacity:.95;}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1);}}
+@media (prefers-reduced-motion:reduce){.fb-heart{animation:none;}.fb-spark{display:none;}}
+@media (prefers-color-scheme: light){.fb-success-title{color:#12435e;}}

@@ -651,7 +651,7 @@
             '<ul class="fb-dd-menu" id="fb-dd-menu" role="listbox" aria-label="Feedback type" hidden></ul></div></div>' +
           '<div class="modal-field"><label class="modal-label" for="fb-msg">Your message</label>' +
             '<textarea class="modal-input" id="fb-msg" rows="5" maxlength="1000" placeholder="What should be improved or fixed?"></textarea>' +
-            '<div class="modal-err" id="fb-msg-err"></div><div class="fb-counter" id="fb-counter">0 / 1000</div></div>' +
+            '<div class="modal-err" id="fb-msg-err"></div><div class="fb-hint" id="fb-hint">Enter to send \u00b7 Shift+Enter for a new line</div><div class="fb-counter" id="fb-counter">0 / 1000</div></div>' +
           '<div class="modal-field"><label class="modal-label" for="fb-name">Name <span style="opacity:.6">(optional)</span></label>' +
             '<input class="modal-input" type="text" id="fb-name" maxlength="40" autocomplete="off"/></div>' +
           '<div class="fb-hp" aria-hidden="true"><label>Leave this empty<input type="text" id="fb-hp" tabindex="-1" autocomplete="off"/></label></div>' +
@@ -661,7 +661,11 @@
             '<button class="modal-cancel" id="fb-cancel">Cancel</button>' +
           '</div>' +
         '</div>' +
-        '<div class="modal-success" id="fb-success"><div class="modal-success-icon">\u2713</div><div class="modal-success-text">Thank you! Your feedback has been sent.</div></div>' +
+        '<div class="modal-success" id="fb-success" role="status" aria-live="polite">' +
+          '<div class="fb-heart-wrap" aria-hidden="true"><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>' +
+          '<div class="fb-success-title">Your feedback truly means a lot to me</div>' +
+          '<div class="modal-success-text">Thank you for taking the time. It has been sent to the developer and it genuinely helps make Mr.&nbsp;Resource better.</div>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(overlay);
     overlay.addEventListener('click', function (e) {
@@ -674,6 +678,14 @@
     document.getElementById('fb-submit').addEventListener('click', handleFeedback);
     document.getElementById('fb-msg').addEventListener('input', function () {
       document.getElementById('fb-counter').textContent = this.value.length + ' / 1000';
+    });
+    // Enter = send, Shift+Enter = new line. Only on devices with a real keyboard/mouse: a phone keyboard has no Shift,
+    // so there Enter must stay a new line and the Send button sends.
+    document.getElementById('fb-msg').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+      if (!(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches)) return;
+      e.preventDefault(); e.stopPropagation();
+      handleFeedback();
     });
     overlay.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { if (fbDdIsOpen()) { fbDdToggle(false); document.getElementById('fb-dd-btn').focus(); } else closeFeedbackModal(); }
@@ -734,7 +746,7 @@
         if (!r.ok) throw new Error('Could not send feedback right now. Please try again later.');
         document.getElementById('fb-form').style.display = 'none';
         document.getElementById('fb-success').style.display = '';
-        setTimeout(closeFeedbackModal, 2500);
+        setTimeout(closeFeedbackModal, 4500);
       })
       .catch(function (err) {
         gErr.textContent = err.message || 'Could not send feedback right now. Please try again later.';
