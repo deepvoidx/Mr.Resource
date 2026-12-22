@@ -27,8 +27,10 @@
   document.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
   // ── Load tools.json ─────────────────────────────────────────
-  fetch('./tools.json')
-    .then(function (r) { return r.json(); })
+  var lastRaw = '';
+  fetch('./tools.json?_=' + Date.now(), { cache: 'no-store' })                // always the newest copy, never a stale cached one
+    .then(function (r) { if (!r.ok) throw new Error('tools.json ' + r.status); return r.text(); })
+    .then(function (txt) { lastRaw = txt; return JSON.parse(txt); })
     .then(function (data) {
       allCategories = data.categories;
       allTools = data.tools;
@@ -40,11 +42,49 @@
       buildSubmitBtn();
       buildHelpBtn();
       apply(false);
+      startLiveRefresh();
     })
     .catch(function () {
       document.getElementById('cats').innerHTML =
         '<p style="color:#e11d48;padding:40px">Failed to load tools.json</p>';
     });
+
+  // ── Live refresh: new / edited / removed tools and categories appear without a hard refresh ──
+  var refreshing = false;
+  function applyFreshData(data) {
+    var before = TOTAL, y = window.pageYOffset || 0;
+    allCategories = data.categories; allTools = data.tools; TOTAL = allTools.length;
+    activeFilters = activeFilters.filter(function (id) { return allCategories.some(function (c) { return c.id === id; }); });
+    buildFilterButtons();                                                     // rebuilds the buttons, so re-mark what is selected
+    Array.prototype.forEach.call(document.querySelectorAll('#fwrap .fb[data-f]'), function (b) {
+      if (activeFilters.indexOf(b.getAttribute('data-f')) !== -1) b.classList.add('active');
+    });
+    var allBtn = document.querySelector('#pin-all .fb[data-f="all"]'); if (allBtn) allBtn.classList[activeFilters.length === 0 ? 'add' : 'remove']('active');
+    buildDOM();
+    apply(false);
+    window.scrollTo(0, y);
+    if (TOTAL !== before) toast(TOTAL > before ? 'New tools added' : 'Directory updated', '\u2728');
+  }
+  function refreshTools() {
+    if (refreshing || window.__MR_MAINT) return;
+    refreshing = true;
+    fetch('./tools.json?_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('status'); return r.text(); })
+      .then(function (txt) {
+        if (txt === lastRaw) return;                                          // nothing changed
+        var data = JSON.parse(txt);
+        if (!data || !Array.isArray(data.tools) || !Array.isArray(data.categories)) return;   // never replace good data with a broken file
+        lastRaw = txt; applyFreshData(data);
+      })
+      .catch(function () {})
+      .then(function () { refreshing = false; });
+  }
+  function startLiveRefresh() {
+    setInterval(refreshTools, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshTools(); });
+    window.addEventListener('focus', refreshTools);
+    window.addEventListener('online', refreshTools);
+  }
 
   // ── Toast ────────────────────────────────────────────────────
   var toastT;
