@@ -1,6 +1,10 @@
 {
   "v": 1,
   "maintenance": {
-    "on": false
+    "on": true,
+    "until": null,
+    "label": "",
+    "note": "",
+    "since": "2026-12-22T23:41:11.312Z"
   }
 }
