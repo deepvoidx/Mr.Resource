@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1"/>
+  <meta name="description" content="Mr. Resource — 260+ AI tools, creative resources and dev utilities, properly categorised. Search and filter across AI assistants, design, research, development, streaming and more."/>
+  <meta name="color-scheme" content="dark light"/>
+  <meta name="theme-color" content="#0b141d" media="(prefers-color-scheme: dark)"/>
+  <meta name="theme-color" content="#d9f3f7" media="(prefers-color-scheme: light)"/>
+  <meta name="author" content="Ansh Tripathi"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://winter-art-8e2b.anshtripathi872.workers.dev https://fonts.googleapis.com; img-src 'self' data: https:; frame-src 'none'; object-src 'none'; base-uri 'self';"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b141d'/><text x='16' y='22' font-size='20' text-anchor='middle' font-family='serif'>&#x26A1;</text></svg>"/>
+  <title>Mr. Resource</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css?v=20261221"/>
+  <link rel="stylesheet" href="workspace.css?v=20261219"/>
+</head>
+<body>
+
+<div class="gbg"></div>
+<div class="wrap">
+
+  <header>
+    <h1>Mr. <span>Resource</span></h1>
+    <p class="sub">Every AI tool, creative resource &amp; dev utility.</p>
+    <div class="stats">
+      <div class="stat"><strong id="stat-tools"></strong><small>Tools</small></div>
+      <div class="stat"><strong id="stat-cats"></strong><small>Categories</small></div>
+    </div>
+  </header>
+
+  <div class="ctrl">
+    <div class="srow">
+    <div class="sw">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="search" id="srch"
+        placeholder="Search tools, categories&#8230;"
+        autocomplete="off" autocorrect="off"
+        autocapitalize="off" spellcheck="false"/>
+    </div>
+    <!-- "All" is pinned here (outside the scrolling category box); injected by app.js -->
+    <div class="pin-all" id="pin-all"></div>
+    </div>
+    <!-- Category filter buttons are injected here by app.js -->
+    <div class="fwrap" id="fwrap"></div>
+  </div>
+
+  <div class="ctrl-meta">
+    <span id="lc" class="live-count"></span>
+    <div class="tags-row" id="tags-row">
+      <span class="tags-label">Quick filters:</span>
+      <button class="tag-pill" data-tag="#ai">#ai</button>
+      <button class="tag-pill" data-tag="#free">#free</button>
+      <button class="tag-pill" data-tag="#creative">#creative</button>
+      <button class="tag-pill" data-tag="#research">#research</button>
+      <button class="tag-pill" data-tag="#dev">#dev</button>
+      <button class="tag-pill" data-tag="#fun">#fun</button>
+      <button class="tag-pill" data-tag="#movies">#movies</button>
+      <button class="tag-pill" data-tag="#audio">#audio</button>
+      <button class="tag-pill" data-tag="#india">#india</button>
+      <button class="tag-pill" data-tag="#security">#security</button>
+    </div>
+  </div>
+
+  <div class="nores" id="nores"><em>&#128269;</em>No tools found.</div>
+
+  <!-- Tool cards are injected here by app.js -->
+  <div class="cats" id="cats">
+    <p class="loading">Loading tools...</p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-credit">Mr. Resource &middot; Developed by <strong>Ansh Tripathi</strong></div>
+    <button type="button" class="fb-link js-fb-open" aria-haspopup="dialog">&#128172; Send feedback</button>
+  </footer>
+
+</div>
+
+<button id="topbtn" aria-label="Scroll to top">&#8593;</button>
+<div id="toast"></div>
+
+<script src="app.js?v=20261222"></script>
+<script src="workspace.js?v=20261222"></script>
+</body>
+</html>
