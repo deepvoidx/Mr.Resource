@@ -2,8 +2,8 @@
   "v": 1,
   "maintenance": {
     "on": true,
-    "until": null,
-    "label": "",
+    "until": "2026-12-24T23:43:35.593Z",
+    "label": "48 hours",
     "note": "",
     "since": "2026-12-22T23:41:11.312Z"
   }
