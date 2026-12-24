@@ -80,7 +80,7 @@
       .then(function () { refreshing = false; });
   }
   function startLiveRefresh() {
-    setInterval(refreshTools, 60000);
+    setInterval(refreshTools, 30000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshTools(); });
     window.addEventListener('focus', refreshTools);
     window.addEventListener('online', refreshTools);
