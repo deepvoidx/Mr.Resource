@@ -927,3 +927,5 @@ h1 .brand-word{color:inherit;min-width:0;}
 
 @media(min-width:600px){.fwrap{grid-template-columns:repeat(6,minmax(0,1fr))!important;}.fwrap .fb{min-width:0;overflow-wrap:anywhere;}}
 @media(min-width:600px) and (max-width:1100px){.fwrap .fb{font-size:.68rem!important;padding-left:4px!important;padding-right:4px!important;white-space:normal!important;line-height:1.25;}}
+/* One red for cancel buttons */
+#s-cancel,#fb-cancel{background:#dc2626!important;border:1px solid #dc2626!important;color:#fff!important;}

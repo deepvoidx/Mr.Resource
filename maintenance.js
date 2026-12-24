@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var FILE = 'settings.json', CACHE = 'mr_maint_v1', POLL_OFF = 30000, POLL_ON = 20000, MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 48 760 740" aria-hidden="true" focusable="false"><defs><clipPath id="cm"><path clip-rule="evenodd" d="M0 0H900V900H0Z M380 235H570Q620 235 620 285V330Q620 380 570 380H380Q330 380 330 330V285Q330 235 380 235Z"/></clipPath></defs><path fill="#E6F8FA" fill-rule="evenodd" d="M 120 65 H 560 C 680 65 770 165 770 290 C 770 400 730 470 665 505 L 778 612 Q 812 648 772 678 Q 765 682 750 682 H 420 V 665 H 120 Q 65 665 65 610 V 565 Q 65 510 120 510 H 228 A 27.5 27.5 0 0 0 228 455 H 105 A 37.5 37.5 0 0 1 105 380 H 228 A 30 30 0 0 0 228 320 H 105 A 40 40 0 0 1 105 240 H 228 A 27.5 27.5 0 0 0 228 185 H 120 Q 65 185 65 130 Q 65 65 120 65 Z M 380 235 H 570 Q 620 235 620 285 V 330 Q 620 380 570 380 H 380 Q 330 380 330 330 V 285 Q 330 235 380 235 Z"/><g clip-path="url(#cm)"><polygon points="375,392 725,610 552,622 490,722" fill="#E6F8FA" stroke="#E6F8FA" stroke-width="70" stroke-linejoin="round"/></g><polygon points="375,392 725,610 552,622 490,722" fill="#57C7D6" stroke="#57C7D6" stroke-width="10" stroke-linejoin="round"/></svg>';
-  var host = null, tickT = 0, pollT = 0, cur = null, elCount, elAt, elLabel, elNote;
+  var skew = 0, host = null, tickT = 0, pollT = 0, cur = null, elCount, elAt, elLabel, elNote;
   var html = document.documentElement;
 
   function str(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
@@ -14,13 +14,14 @@
       var d = JSON.parse(txt), m = d && d.maintenance;
       if (m && m.on === true) {
         var u = m.until ? Date.parse(m.until) : NaN;
-        return { on: true, until: isFinite(u) ? u : 0, label: str(m.label, 40), note: str(m.note, 240) };
+        if (m.auto === true && isFinite(u) && Date.now() + skew >= u) return { on: false };   // scheduled auto turn-off
+        return { on: true, auto: m.auto === true, until: isFinite(u) ? u : 0, label: str(m.label, 40), note: str(m.note, 240) };
       }
     } catch (e) {}
     return { on: false };
   }
   function remember(s) { try { localStorage.setItem(CACHE, JSON.stringify(s.on ? s : { on: false })); } catch (e) {} }
-  function recall() { try { var s = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (s && s.on === true) return { on: true, until: +s.until || 0, label: str(s.label, 40), note: str(s.note, 240) }; } catch (e) {} return null; }
+  function recall() { try { var s = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (s && s.on === true && !(s.auto && +s.until && Date.now() >= +s.until)) return { on: true, auto: s.auto === true, until: +s.until || 0, label: str(s.label, 40), note: str(s.note, 240) }; } catch (e) {} return null; }
 
   function el(root, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (root) root.appendChild(e); return e; }
 
@@ -72,7 +73,8 @@
       elLabel.textContent = ''; elCount.textContent = 'Please check back a little later'; elCount.style.fontSize = 'clamp(1.1rem,5vw,1.5rem)'; elAt.textContent = '';
       return;
     }
-    var left = cur.until - Date.now();
+    var left = cur.until - (Date.now() + skew);
+    if (left <= 0 && cur.auto && !preview) { apply({ on: false }); return; }
     if (left > 0) {
       elLabel.textContent = 'Check back after'; elCount.style.fontSize = ''; elCount.textContent = fmt(left);
       elAt.textContent = (cur.label ? 'About ' + cur.label + ' · ' : '') + whenText(cur.until);
@@ -91,7 +93,7 @@
     }
     if (s.note) { elNote.textContent = s.note; elNote.classList.remove('hidden'); } else { elNote.textContent = ''; elNote.classList.add('hidden'); }
     try { document.title = 'Under maintenance · Mr. Resource'; } catch (e) {}
-    clearInterval(tickT); tick(); tickT = setInterval(tick, 1000);
+    clearInterval(tickT); tickT = setInterval(tick, 1000); tick();
   }
   function hide() {
     clearInterval(tickT); cur = null; window.__MR_MAINT = false;
@@ -113,7 +115,11 @@
   function check() {
     clearTimeout(pollT);
     fetch(FILE + '?_=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.text() : Promise.reject(new Error('status')); })
+      .then(function (r) {
+        var d = Date.parse(r.headers.get('Date') || '');               // server clock, so a wrong device clock cannot end maintenance early
+        if (isFinite(d)) skew = Math.abs(d - Date.now()) > 5000 ? d - Date.now() : 0;
+        return r.ok ? r.text() : Promise.reject(new Error('status'));
+      })
       .then(function (txt) { apply(parse(txt)); }, function () { /* offline or file missing: keep showing whatever we show now */ })
       .then(function () { pollT = setTimeout(check, cur ? POLL_ON : POLL_OFF); });
   }
