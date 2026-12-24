@@ -925,10 +925,15 @@ h1 .brand-word{color:inherit;min-width:0;}
   .brand-mark-light{display:block;}
 }
 
-/* 60/30/10: --bg 60%, surfaces 30%, --acc (loud) 10% */
-:root{--bg:#0b141d;--surf:#152535;--card:#172a3b;--g-surf:#152535;--g-card:#172a3b;--nt-surf:#152535;--bdr:#27425a;--acc:#ff7a1a;--acc-rgb:255,122,26;--on-acc:#160b02;}
-@media (prefers-color-scheme: light){:root{--bg:#f3f7f9;--surf:#dbe8ee;--card:#e2edf2;--g-surf:#dbe8ee;--g-card:#e2edf2;--nt-surf:#dbe8ee;--bdr:#b7ced9;--acc:#b83d0a;--acc-rgb:184,61,10;--on-acc:#fff;}}
-body{background-color:var(--bg);}
-.btn-primary,.sort-btn-sm.active,.sort-btn.active{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--on-acc)!important;}
-html body{background-image:none!important;background-color:var(--bg)!important;}
-html,html body::before,html body::after{background-image:none!important;}html{background-color:var(--bg)!important;}
+/* 60/30/10: 60% #3b719f (page), 30% black/white (surfaces), 10% amber (actions) */
+:root{--bg:#3b719f;--sf:#0b0f14;--txt:#eef3f8;--mute:#aebccb;--bdr:rgba(255,255,255,.14);--acc:#f5b84b;--acc-rgb:245,184,75;--loud:#f5b84b;--on-acc:#14100a;}
+@media (prefers-color-scheme: light){:root{--sf:#fff;--txt:#12202e;--mute:#44586c;--bdr:rgba(16,40,64,.16);--acc:#8a5300;--acc-rgb:138,83,0;}}
+:root{--surf:var(--sf);--card:var(--sf);--g-surf:var(--sf);--g-card:var(--sf);--nt-surf:var(--sf);--nt-bar:var(--sf);--g-bdr:var(--bdr);}
+html,body{background:var(--bg)!important;}
+body::before,body::after,.gbg{display:none!important;}
+.btn-primary,.sort-btn-sm.active,.sort-btn.active,.tag-pill.active{background:var(--loud)!important;border-color:var(--loud)!important;color:var(--on-acc)!important;}
+header{background:var(--sf);border:1px solid var(--bdr);border-radius:18px;padding:16px!important;margin-top:12px;}
+h1 span{color:#3b719f;}
+.live-count,.live-count *,.tags-label,.sort-label,.ctrl-meta,#lc,.nores,.loading,.site-footer,.site-footer-credit,.site-footer .fb-link{color:#fff!important;}
+.tag-pill:not(.active),.sort-btn:not(.active){background:var(--sf)!important;color:var(--txt)!important;}
+.ctrl,.card,.cat-hdr{background:var(--sf)!important;}
