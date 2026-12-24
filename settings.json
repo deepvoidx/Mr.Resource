@@ -1,11 +1,6 @@
 {
   "v": 1,
   "maintenance": {
-    "on": true,
-    "auto": true,
-    "until": "2026-12-25T02:02:41.027Z",
-    "label": "4 hours",
-    "note": "Sorry for the inconvenience, Due to some technical issue, we are under maintenance.",
-    "since": "2026-12-24T21:59:26.455Z"
+    "on": false
   }
 }
