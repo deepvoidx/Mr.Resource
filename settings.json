@@ -3,9 +3,9 @@
   "maintenance": {
     "on": true,
     "auto": true,
-    "until": "2026-12-24T21:30:16.360Z",
-    "label": "2 minutes",
-    "note": "",
-    "since": "2026-12-24T21:28:16.360Z"
+    "until": "2026-12-25T01:59:26.455Z",
+    "label": "4 hours",
+    "note": "Site will be live in the morning at around 7:30",
+    "since": "2026-12-24T21:59:26.455Z"
   }
 }
