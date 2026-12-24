@@ -215,5 +215,3 @@
   .ws{background:#e6f8fa;}
   .ws-box{background:#fff;}
 }
-/* One red for cancel / remove / delete */
-.ws-btn.danger,.ws-btn.cancel,.ws-cbtn.rm{background:#dc2626!important;border:1px solid #dc2626!important;color:#fff!important;}

@@ -390,7 +390,7 @@
   function buildDeleteSheet() {
     sheetTitle.textContent = '\uD83D\uDDD1 Delete workspace';
     sheetBody.appendChild(h('p', 'ws-note ws-warn-text', 'Delete \u201C' + state.name + '\u201D and remove all ' + state.items.length + ' tool(s) and link(s) in it from this device? The tools themselves stay in the directory. This can\u2019t be undone.'));
-    var cancel = h('button', 'ws-btn ghost cancel', 'Cancel'); cancel.type = 'button'; cancel.addEventListener('click', closeSheet);
+    var cancel = h('button', 'ws-btn ghost', 'Cancel'); cancel.type = 'button'; cancel.addEventListener('click', closeSheet);
     var go = btn('ws-btn danger', 'trash', 'Delete workspace', 'Delete workspace'); go.lastChild.className = '';
     go.addEventListener('click', function () {
       state.name = DEFAULT_NAME; state.items = [];
@@ -422,7 +422,7 @@
     }
     add.addEventListener('click', submit);
     [u, nm].forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } }); i.addEventListener('input', function () { err.textContent = ''; }); });
-    var cancel = h('button', 'ws-btn ghost cancel', 'Cancel'); cancel.type = 'button'; cancel.addEventListener('click', closeSheet);
+    var cancel = h('button', 'ws-btn ghost', 'Cancel'); cancel.type = 'button'; cancel.addEventListener('click', closeSheet);
     var acts = h('div', 'ws-row-actions'); acts.appendChild(cancel); acts.appendChild(add);
     sheetBody.appendChild(f1); sheetBody.appendChild(f2); sheetBody.appendChild(err); sheetBody.appendChild(note()); sheetBody.appendChild(acts);
     if (window.matchMedia && matchMedia('(pointer:fine)').matches) setTimeout(function () { u.focus({ preventScroll: true }); }, 120);
