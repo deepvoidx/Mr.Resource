@@ -53,7 +53,6 @@
     elCount = el(box, 'div', 'v', '');
     elAt = el(box, 'div', 'at', '');
     elNote = el(card, 'div', 'note hidden', '');
-    el(card, 'div', 'foot', 'This page updates by itself — no need to refresh.');
     html.appendChild(host);
   }
 
