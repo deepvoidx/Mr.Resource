@@ -3599,34 +3599,6 @@
       "newUntil": "2026-12-30T00:00:00.000Z"
     },
     {
-      "name": "CineHD (cinehd.cc)",
-      "description": "Unofficial free movie and TV streaming aggregator",
-      "warning": "Unofficial free movie/TV streaming aggregator with unclear content licensing. Security scanners rate the CineHD family of domains as poor-trust or suspicious, and related mirrors push APK downloads and aggressive redirects. If you visit, use an ad-blocker, never install an APK or browser extension it offers, and enter no personal data.",
-      "url": "https://cinehd.cc/",
-      "category": "streaming",
-      "tags": [
-        "movies",
-        "streaming",
-        "free",
-        "apk"
-      ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
-    },
-    {
-      "name": "CineHD (cinehd.dev)",
-      "description": "Mirror of the CineHD streaming brand that promotes APK downloads",
-      "warning": "Mirror of the CineHD streaming brand that promotes unverified Android APK downloads. Scanners flag it high-risk, its domain is very recent (registered July 2026) and one security review reports redirects to fake downloaders and phishing offers. Browser-only with an ad-blocker at most; never install the APK.",
-      "url": "https://cinehd.dev/",
-      "category": "streaming",
-      "tags": [
-        "movies",
-        "streaming",
-        "free",
-        "apk"
-      ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
-    },
-    {
       "name": "StreamUFC",
       "description": "Free UFC streaming, run through a Discord community (per the curator). Unlicensed streams carry copyright and malware risk — use an ad-blocker and never install anything it offers. Official viewing: Paramount+ in the US (since 2026) or UFC Fight Pass elsewhere.",
       "url": "https://streamufc.com/",
