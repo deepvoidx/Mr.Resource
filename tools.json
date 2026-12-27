@@ -1453,7 +1453,7 @@
     {
       "name": "Search4Faces",
       "description": "Facial recognition search engine",
-      "url": "https://./",
+      "url": "https://search4faces.com/",
       "category": "osint",
       "tags": [
         "security",
