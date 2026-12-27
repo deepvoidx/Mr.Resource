@@ -3812,20 +3812,6 @@
       "warning": "Open listing site: anyone can list a server, and the homepage mixes in explicit 18+/NSFW servers. Vet a server before joining, never share personal details or click unknown links inside it, and respect age restrictions."
     },
     {
-      "name": "FreeMP3s",
-      "description": "Search-and-download site that saves songs as MP3 (up to 320 kbps), FLAC, WAV, M4A or OPUS, plus MP4/MKV/MOV video, with a built-in MP3 trimmer for ringtones and clips. No account needed; a paid Premium tier exists. The site does not say where tracks come from or under what licence.",
-      "url": "https://freemp3s.org/",
-      "category": "audio",
-      "tags": [
-        "mp3",
-        "music",
-        "download",
-        "converter"
-      ],
-      "newUntil": "2027-01-03T00:00:00.000Z",
-      "warning": "Gives free downloads of commercial songs and videos without naming sources or licences. Converters like this usually pull from streaming platforms, which can breach copyright law and those platforms' terms. Use an ad-blocker, install nothing it offers, and use licensed free music for anything you publish."
-    },
-    {
       "name": "Muse.ai",
       "description": "Video hosting platform with AI search inside your footage - find moments by spoken words, on-screen text, people or even abstract ideas like 'happy moment'. Also auto subtitles and transcripts, chapters, a browser screen recorder, an embeddable player, private-by-default videos, and paid 'Portals' for selling access. Free trial; paid plans for real use.",
       "url": "https://muse.ai/",
