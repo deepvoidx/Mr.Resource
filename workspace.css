@@ -215,3 +215,9 @@
   .ws{background:#e6f8fa;}
   .ws-box{background:#fff;}
 }
+
+/* Match the directory without changing workspace behaviour. */
+.ws{background:#0b141d;}.ws-card{background:#14212d;border-color:#293846;box-shadow:none;border-radius:12px;}
+.ws-card::after{background:none;}.ws-card::before{box-shadow:none;}.ws-card:hover{transform:none;box-shadow:none;border-color:#527b9c;}
+.ws-card-name,.ws-title{font-family:'DM Sans',system-ui,sans-serif;}.ws-card-desc{color:#a5b3c2;}
+@media(prefers-color-scheme:light){.ws{background:#f4f6f8;}.ws-card{background:#fff;border-color:#dbe2e8;box-shadow:none;}.ws-card::after{background:none;}.ws-card:hover{box-shadow:none;border-color:#7295b1;}.ws-card-desc{color:#526273;}}

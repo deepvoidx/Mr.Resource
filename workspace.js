@@ -118,7 +118,7 @@
     empty = h('div', 'ws-empty');
     empty.innerHTML = svg('ws');
     empty.appendChild(h('b', '', 'Your workspace is empty'));
-    empty.appendChild(h('span', '', 'Add tools from the directory or paste any link. Each one shows up as a card you can open in a new tab with one tap.'));
+    empty.appendChild(h('span', '', 'Add tools or your own links to keep them in one place. Each opens in a new tab.'));
 
     sheet = h('div', 'ws-sheet');
     var box = sheetBox = h('div', 'ws-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');

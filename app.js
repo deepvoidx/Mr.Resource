@@ -46,7 +46,7 @@
     })
     .catch(function () {
       document.getElementById('cats').innerHTML =
-        '<p style="color:#e11d48;padding:40px">Failed to load tools.json</p>';
+        '<p style="color:#e11d48;padding:40px">Could not load the directory. Please refresh the page.</p>';
     });
 
   // ── Live refresh: new / edited / removed tools and categories appear without a hard refresh ──
@@ -425,13 +425,13 @@
       '<div class="modal-box" id="help-modal" tabindex="-1">' +
         '<button class="modal-close" id="help-close" aria-label="Close">\u00d7</button>' +
         '<div class="modal-title">Help &amp; Feedback</div>' +
-        '<div class="modal-sub">A quick guide to Mr. Resource.</div>' +
+        '<div class="modal-sub">How to use the directory.</div>' +
         '<ul class="help-list">' +
           '<li><span class="help-ic">\uD83D\uDD0D</span><span><b>Search</b>Type a tool or category name; results update as you type.</span></li>' +
           '<li><span class="help-ic">\uD83C\uDFF7\uFE0F</span><span><b>Categories &amp; quick filters</b>Tap a category button or a #tag to narrow the list.</span></li>' +
           '<li><span class="help-ic">\u2195\uFE0F</span><span><b>Sort</b>Switch between Default, A \u2192 Z and Recently Added.</span></li>' +
           '<li><span class="help-ic">\uD83D\uDD17</span><span><b>Open &amp; share</b>Tap a card to open the tool, or use Share to send it to someone.</span></li>' +
-          '<li><span class="help-ic">\u25A6</span><span><b>Workspace</b>The grid button opens a full-screen workspace: add tools or links and view them side by side.</span></li>' +
+          '<li><span class="help-ic">\u25A6</span><span><b>Workspace</b>Use the grid button to keep your favourite tools and links together.</span></li>' +
           '<li><span class="help-ic">\uFF0B</span><span><b>Suggest a tool</b>The + button sends a tool to the developer for review.</span></li>' +
         '</ul>' +
         '<div class="modal-actions">' +
@@ -474,7 +474,7 @@
       '<div class="modal-box" id="submit-modal">' +
         '<button class="modal-close" id="s-close" aria-label="Close">\u00d7</button>' +
         '<div class="modal-title">Suggest a Tool</div>' +
-        '<div class="modal-sub">Seen something useful? Share it — the developer will review it before adding.</div>' +
+        '<div class="modal-sub">Know a useful tool? Send its name and link for review.</div>' +
         '<div id="submit-form">' +
           '<div class="modal-field">' +
             '<label class="modal-label" for="s-name">Tool name</label>' +
@@ -494,7 +494,7 @@
         '</div>' +
         '<div class="modal-success" id="submit-success">' +
           '<div class="modal-success-icon">✓</div>' +
-          '<div class="modal-success-text">Thank you! Your suggestion is under review.</div>' +
+          '<div class="modal-success-text">Suggestion sent. Thanks for sharing.</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(overlay);
@@ -684,13 +684,13 @@
       '<div class="modal-box" id="fb-modal" tabindex="-1">' +
         '<button class="modal-close" id="fb-close" aria-label="Close">\u00d7</button>' +
         '<div class="modal-title">Send Feedback</div>' +
-        '<div class="modal-sub">Found a bug, have an idea, or a tool that needs fixing? Tell the developer. Please don\u2019t include personal details \u2014 feedback is stored in a public repository.</div>' +
+        '<div class="modal-sub">Report a problem or suggest a change. Feedback is stored in a public repository, so please leave out personal details.</div>' +
         '<div id="fb-form">' +
           '<div class="modal-field"><label class="modal-label" for="fb-dd-btn">Type</label><input type="hidden" id="fb-cat" value="idea"/>' +
             '<div class="fb-dd" id="fb-dd"><button type="button" class="modal-input fb-dd-btn" id="fb-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="fb-dd-menu"><span class="fb-dd-val" id="fb-dd-val"></span><svg class="fb-dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
             '<ul class="fb-dd-menu" id="fb-dd-menu" role="listbox" aria-label="Feedback type" hidden></ul></div></div>' +
           '<div class="modal-field"><label class="modal-label" for="fb-msg">Your message</label>' +
-            '<textarea class="modal-input" id="fb-msg" rows="5" maxlength="1000" placeholder="What should be improved or fixed?"></textarea>' +
+            '<textarea class="modal-input" id="fb-msg" rows="5" maxlength="1000" placeholder="Tell me what needs fixing or improving."></textarea>' +
             '<div class="modal-err" id="fb-msg-err"></div><div class="fb-hint" id="fb-hint">Enter to send \u00b7 Shift+Enter for a new line</div><div class="fb-counter" id="fb-counter">0 / 1000</div></div>' +
           '<div class="modal-field"><label class="modal-label" for="fb-name">Name <span style="opacity:.6">(optional)</span></label>' +
             '<input class="modal-input" type="text" id="fb-name" maxlength="40" autocomplete="off"/></div>' +
@@ -703,7 +703,7 @@
         '</div>' +
         '<div class="modal-success" id="fb-success" role="status" aria-live="polite">' +
           '<div class="fb-heart-wrap" aria-hidden="true"><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="fb-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>' +
-          '<div class="fb-success-title">Thank you! Your feedback is meaningful to us.</div>' +
+          '<div class="fb-success-title">Thanks for the feedback.</div>' +
           '<div class="modal-success-text">It will help the developer improve your experience next time. It went to a private inbox and is not published on the site.</div>' +
         '</div>' +
       '</div>';
