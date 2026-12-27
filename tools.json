@@ -229,17 +229,6 @@
       ]
     },
     {
-      "name": "ChatGPT Pro (Unofficial)",
-      "description": "Third-party site claiming ChatGPT Pro access; unaffiliated with OpenAI",
-      "warning": "Unverified third-party Chinese mirror site claiming to offer ChatGPT Pro access — not affiliated with OpenAI. Flagged by multiple security vendors (34/100 trust score). Do not enter credentials or personal data.",
-      "url": "https://chatgptplus.cn/",
-      "category": "ai-assistants",
-      "tags": [
-        "ai",
-        "chatbot"
-      ]
-    },
-    {
       "name": "Perplexity AI",
       "description": "AI-powered search with cited real-time answers",
       "url": "https://perplexity.ai/",
@@ -1443,7 +1432,7 @@
     {
       "name": "Findclone",
       "description": "Reverse facial search Russian photo database",
-      "url": "https://./",
+      "url": "https://findclone.ru/",
       "category": "osint",
       "tags": [
         "security",
