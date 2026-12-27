@@ -1271,46 +1271,6 @@
       ]
     },
     {
-      "name": "Moviesmod",
-      "description": "Free movie streaming and downloads — modlist.in",
-      "url": "https://www.modlist.in/",
-      "category": "streaming",
-      "tags": [
-        "movies",
-        "free"
-      ]
-    },
-    {
-      "name": "UHDMovies",
-      "description": "4K HDR quality movie downloads",
-      "url": "",
-      "category": "streaming",
-      "tags": [
-        "movies",
-        "free"
-      ]
-    },
-    {
-      "name": "VegaMovies",
-      "description": "Free Bollywood and Hollywood streaming",
-      "url": "",
-      "category": "streaming",
-      "tags": [
-        "movies",
-        "free"
-      ]
-    },
-    {
-      "name": "MoviesNation",
-      "description": "Free movie and TV show streaming",
-      "url": "",
-      "category": "streaming",
-      "tags": [
-        "movies",
-        "free"
-      ]
-    },
-    {
       "name": "AnimeToons Hindi",
       "description": "Hindi-dubbed anime streaming site",
       "url": "",
