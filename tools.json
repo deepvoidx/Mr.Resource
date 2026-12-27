@@ -3533,20 +3533,6 @@
       "newUntil": "2026-12-30T00:00:00.000Z"
     },
     {
-      "name": "FMHY",
-      "description": "freemediaheckyeah - huge community-run index of free resources across streaming, AI, books, gaming, privacy tools, education and downloads (est. 2018). Many linked sites are unlicensed or piracy sources; the site itself hosts no files. Use an ad-blocker, its SafeGuard extension, and avoid look-alike FMHY clone domains.",
-      "url": "https://fmhy.net/",
-      "category": "utilities",
-      "tags": [
-        "directory",
-        "free",
-        "privacy",
-        "streaming",
-        "books"
-      ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
-    },
-    {
       "name": "Free for Dev",
       "description": "Community-maintained GitHub list of SaaS, PaaS and IaaS services with free tiers for developers - hosting, databases, CI/CD, auth, monitoring and more. Free tiers change often, so check each service's current terms.",
       "url": "https://free-for.dev/",
