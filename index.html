@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5"/>
-  <meta name="description" content="Mr. Resource — Browse AI tools, design resources, developer utilities and other useful websites by category."/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="description" content="Mr. Resource — 260+ AI tools, creative resources and dev utilities, properly categorised. Search and filter across AI assistants, design, research, development, streaming and more."/>
   <meta name="color-scheme" content="dark light"/>
   <meta name="theme-color" content="#0b141d" media="(prefers-color-scheme: dark)"/>
-  <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)"/>
+  <meta name="theme-color" content="#d9f3f7" media="(prefers-color-scheme: light)"/>
   <meta name="author" content="Ansh Tripathi"/>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://winter-art-8e2b.anshtripathi872.workers.dev https://fonts.googleapis.com; img-src 'self' data: https:; frame-src 'none'; object-src 'none'; base-uri 'self';"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
   <link rel="manifest" href="manifest.webmanifest"/>
   <title>Mr. Resource</title>
-  <script src="maintenance.js?v=20261227ui"></script>
+  <script src="maintenance.js?v=20261225b"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=20261227ui"/>
-  <link rel="stylesheet" href="workspace.css?v=20261227ui"/>
+  <link rel="stylesheet" href="styles.css?v=20261227c"/>
+  <link rel="stylesheet" href="workspace.css?v=20261225b"/>
 </head>
 <body>
 
@@ -27,13 +27,24 @@
 
   <header>
     <h1 class="brand"><img class="brand-mark brand-mark-dark" src="logo-mark-light.svg" alt="" width="60" height="58" draggable="false"/><img class="brand-mark brand-mark-light" src="logo-mark.svg" alt="" width="60" height="58" draggable="false"/><span class="brand-word">Mr. <span>Resource</span></span></h1>
-    <p class="sub">Find useful tools for work, study and everyday projects.</p>
+    <p class="sub">A little corner of the internet for finding useful things.</p>
     <div class="stats">
       <div class="stat"><strong id="stat-tools"></strong><small>Tools</small></div>
       <div class="stat"><strong id="stat-cats"></strong><small>Categories</small></div>
     </div>
   </header>
 
+  <section class="discover" aria-labelledby="discover-title">
+    <div class="discover-head"><div><span class="discover-kicker">A place to start</span><h2 id="discover-title">What are you working on?</h2></div><button type="button" id="discover-toggle" aria-expanded="true" aria-controls="discover-body">Hide discovery</button></div>
+    <div id="discover-body"><div class="discover-grid">
+      <button data-discover="design" style="--tone:#b77cdb"><span>✳</span><strong>Make something</strong><small>Design & creative tools</small></button>
+      <button data-discover="study" style="--tone:#55bca7"><span>↗</span><strong>Learn something</strong><small>Study & education</small></button>
+      <button data-discover="content" style="--tone:#e7a35f"><span>▷</span><strong>Create content</strong><small>Tools for creators</small></button>
+      <button data-discover="self-improvement" style="--tone:#72a8e5"><span>◷</span><strong>Make life easier</strong><small>Productivity & habits</small></button>
+      <button data-discover="security" style="--tone:#8ebc79"><span>◇</span><strong>Stay private</strong><small>Security & privacy</small></button>
+      <button data-discover="fun" style="--tone:#df83a4"><span>✦</span><strong>Just curious</strong><small>Fun & games</small></button>
+    </div><div class="discover-extra"><div><span class="discover-kicker">Something unexpected</span><h3 id="discover-name">Find a new favourite</h3><p id="discover-description">Pick a random resource from the collection.</p><a id="discover-link" hidden target="_blank" rel="noopener noreferrer">Visit website ↗</a></div><button type="button" id="discover-random">Surprise me ↗</button></div></div>
+  </section>
   <div class="ctrl">
     <div class="srow">
     <div class="sw">
@@ -41,7 +52,7 @@
         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
       </svg>
       <input type="search" id="srch"
-        placeholder="Search by name or category&#8230;"
+        placeholder="Find a tool, website or something new…"
         autocomplete="off" autocorrect="off"
         autocapitalize="off" spellcheck="false"/>
     </div>
@@ -55,7 +66,7 @@
   <div class="ctrl-meta">
     <span id="lc" class="live-count"></span>
     <div class="tags-row" id="tags-row">
-      <span class="tags-label">Filter by tag:</span>
+      <span class="tags-label">Quick filters:</span>
       <button class="tag-pill" data-tag="#ai">#ai</button>
       <button class="tag-pill" data-tag="#free">#free</button>
       <button class="tag-pill" data-tag="#creative">#creative</button>
@@ -69,7 +80,7 @@
     </div>
   </div>
 
-  <div class="nores" id="nores"><em>&#128269;</em>No matches. Try another search or filter.</div>
+  <div class="nores" id="nores"><em>&#128269;</em>No matches. Try a different search.</div>
 
   <!-- Tool cards are injected here by app.js -->
   <div class="cats" id="cats">
@@ -78,7 +89,7 @@
 
   <footer class="site-footer">
     <div class="site-footer-credit"><img class="foot-mark foot-mark-dark" src="logo-mark-light.svg" alt="" width="18" height="18" draggable="false"/><img class="foot-mark foot-mark-light" src="logo-mark.svg" alt="" width="18" height="18" draggable="false"/> Mr. Resource &middot; Developed by <strong>Ansh Tripathi</strong></div>
-    <button type="button" class="fb-link js-fb-open" aria-haspopup="dialog">Send feedback</button>
+    <button type="button" class="fb-link js-fb-open" aria-haspopup="dialog">&#128172; Send feedback</button>
   </footer>
 
 </div>
@@ -86,7 +97,8 @@
 <button id="topbtn" aria-label="Scroll to top">&#8593;</button>
 <div id="toast"></div>
 
-<script src="app.js?v=20261227ui"></script>
-<script src="workspace.js?v=20261227ui"></script>
+<script src="app.js?v=20261225b"></script>
+<script src="workspace.js?v=20261225b"></script>
+<script src="discovery.js?v=20261227c"></script>
 </body>
 </html>

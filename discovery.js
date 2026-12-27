@@ -1,0 +1,10 @@
+(function(){ 'use strict';
+var $=function(id){return document.getElementById(id);};
+var search=$('srch'), toggle=$('discover-toggle'), body=$('discover-body'), last=null;
+function reset(){var all=document.querySelector('#pin-all .fb[data-f="all"]'); if(!all)return false; all.click(); var tag=document.querySelector('#tags-row .tag-pill.active'); if(tag)tag.click(); search.value=''; search.dispatchEvent(new Event('input',{bubbles:true})); return true;}
+function browse(){ $('lc').scrollIntoView({block:'center',behavior:'auto'}); }
+toggle.addEventListener('click',function(){body.hidden=!body.hidden;toggle.setAttribute('aria-expanded',String(!body.hidden));toggle.textContent=body.hidden?'Show discovery':'Hide discovery';});
+document.querySelectorAll('[data-discover]').forEach(function(b){b.addEventListener('click',function(){var target=Array.from(document.querySelectorAll('#fwrap .fb[data-f]')).find(function(x){return x.dataset.f===b.dataset.discover;});if(!target||!reset()){window.MR.toast('This collection is not available yet');return;}target.click();browse();});});
+$('discover-random').addEventListener('click',function(){var tools=window.MR.tools().filter(function(t){return t.url&&/^https?:\/\//i.test(t.url);});if(!tools.length){$('discover-description').textContent='Resources are still loading. Try again shortly.';return;}var pool=tools.filter(function(t){return t.url!==last;});if(!pool.length)pool=tools;var t=pool[Math.floor(Math.random()*pool.length)];last=t.url;$('discover-name').textContent=t.name;$('discover-description').textContent=t.description||'';var link=$('discover-link');link.href=t.url;link.hidden=false;});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.altKey&&!e.shiftKey&&!document.querySelector('[role="dialog"][aria-modal="true"]:not([hidden])')){e.preventDefault();search.focus();}});
+})();

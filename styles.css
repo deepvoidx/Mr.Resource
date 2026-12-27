@@ -928,27 +928,5 @@ h1 .brand-word{color:inherit;min-width:0;}
 @media(min-width:600px){.fwrap{grid-template-columns:repeat(6,minmax(0,1fr))!important;}.fwrap .fb{min-width:0;overflow-wrap:anywhere;}}
 @media(min-width:600px) and (max-width:1100px){.fwrap .fb{font-size:.68rem!important;padding-left:4px!important;padding-right:4px!important;white-space:normal!important;line-height:1.25;}}
 
-/* Editorial directory finish: presentation only. */
-:root{--radius-card:12px;--mute:#a1afbe;--g-card:#14212d;--g-bdr:#293846;}
-.gbg{background:none;}
-header{gap:8px;padding-top:clamp(24px,4vw,52px);padding-bottom:clamp(18px,2.5vw,30px);}
-h1.brand{font-family:'DM Sans',system-ui,sans-serif;letter-spacing:-.045em;}
-.sub{font-size:var(--t-base);max-width:65ch;}
-.stat strong,.cat-title,.tool-name,.cat-cnt{font-family:'DM Sans',system-ui,sans-serif;}
-.stat small{text-transform:none;letter-spacing:0;}
-.ctrl{background:#111d28;border:1px solid #2b3a48;box-shadow:0 3px 12px #0002;border-radius:12px;}
-.cat-hdr{background:transparent;border:0;border-bottom:1px solid var(--g-bdr);border-radius:0;box-shadow:none;padding-left:0;padding-right:0;}
-.card{background:var(--g-card);border:1px solid var(--g-bdr);box-shadow:none;border-radius:12px;}
-.card::after{background:none;}.card::before{box-shadow:none;}
-.card:hover{transform:none;border-color:#527b9c;box-shadow:none;}
-.tool-desc{color:#a5b3c2;}.ca-btn{color:#a8bbce;}
-.card.is-warn{border-color:rgba(245,158,11,.55);}
-@media(prefers-color-scheme:light){
- :root{--bg:#f4f6f8;--mute:#526273;--g-card:#fff;--g-bdr:#dbe2e8;}
- body{background:var(--bg);}.gbg{background:none;}
- .ctrl{background:#f9fafb;border-color:#dbe2e8;box-shadow:0 3px 12px #25384b0b;}
- .cat-hdr{background:transparent;border:0;border-bottom:1px solid var(--g-bdr);box-shadow:none;}
- .card{background:#fff;border-color:#dbe2e8;box-shadow:none;}.card::after{background:none;}
- .card:hover{border-color:#7295b1;box-shadow:none;}.tool-desc{color:#526273;}.ca-btn{color:#355b78;}
- .card.is-warn{border-color:#c48b32;}
-}
+/* Discovery: original brand, a more inviting entry point */
+.discover{margin:0 0 24px;color:var(--txt);}.discover-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.discover-kicker{font-size:.72rem;color:var(--mute);letter-spacing:.04em}.discover h2{font-family:Syne,system-ui,sans-serif;font-size:clamp(1.3rem,3vw,2rem);line-height:1.2}.discover button{font:inherit;cursor:pointer;color:inherit}.discover-head button,.discover-extra button{border:1px solid currentColor;background:transparent;border-radius:12px;padding:10px 14px;font-size:.8rem}.discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.discover-grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;min-height:110px;padding:16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--tone) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 19%,var(--bg)),color-mix(in srgb,var(--tone) 5%,var(--bg)));transition:transform .18s,border-color .18s}.discover-grid button span{font-size:1.5rem;color:var(--tone)}.discover-grid strong{font-size:1rem}.discover-grid small{color:var(--mute);font-size:.78rem}.discover-extra{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px;padding:18px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:18px;background:linear-gradient(110deg,color-mix(in srgb,var(--acc) 13%,var(--bg)),var(--bg))}.discover-extra h3{font-size:1.15rem;margin:4px 0}.discover-extra p{font-size:.85rem;color:var(--mute)}.discover-extra a{display:inline-block;margin-top:8px;color:var(--acc)}.discover [hidden]{display:none!important}.discover button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}@media(hover:hover){.discover-grid button:hover{transform:translateY(-3px);border-color:var(--tone)}}@media(max-width:600px){.discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discover-grid button{padding:12px;min-height:100px}.discover-extra{align-items:flex-start;flex-direction:column}.discover-head{align-items:center}}@media(prefers-reduced-motion:reduce){.discover-grid button{transition:none}.discover-grid button:hover{transform:none}}
