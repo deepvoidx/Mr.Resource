@@ -3282,17 +3282,6 @@
       "newUntil": "2026-10-03T22:22:52.592Z"
     },
     {
-      "name": "F1Net",
-      "description": "Unofficial live Formula 1 streaming dashboard with real-time timing, race control, and team radio",
-      "url": "https://f1net.vercel.app/stream",
-      "category": "streaming",
-      "tags": [
-        "movies",
-        "free"
-      ],
-      "newUntil": "2026-10-03T22:22:52.592Z"
-    },
-    {
       "name": "BooksWagon",
       "description": "Indian online bookstore with a large catalog of new and used books shipped across India",
       "url": "https://www.bookswagon.com/",
@@ -3569,19 +3558,6 @@
         "no-code",
         "ai",
         "freemium"
-      ],
-      "newUntil": "2026-12-30T00:00:00.000Z"
-    },
-    {
-      "name": "StreamUFC",
-      "description": "Free UFC streaming, run through a Discord community (per the curator). Unlicensed streams carry copyright and malware risk — use an ad-blocker and never install anything it offers. Official viewing: Paramount+ in the US (since 2026) or UFC Fight Pass elsewhere.",
-      "url": "https://streamufc.com/",
-      "category": "streaming",
-      "tags": [
-        "sports",
-        "ufc",
-        "streaming",
-        "discord"
       ],
       "newUntil": "2026-12-30T00:00:00.000Z"
     },
