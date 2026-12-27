@@ -214,6 +214,22 @@
       "short": "Writing",
       "icon": "✍️",
       "color": "#06b6d4"
+    },
+    {
+      "id": "agent-skills",
+      "label": "Agent Skills & Workflows",
+      "short": "Agent Skills",
+      "icon": "🧩",
+      "color": "#7c3aed",
+      "description": "Reusable instructions, plugins and workflow kits that extend AI agents. Categorise by their practical purpose as well when appropriate."
+    },
+    {
+      "id": "marketing",
+      "label": "Marketing & Growth",
+      "short": "Marketing",
+      "icon": "📣",
+      "color": "#db2777",
+      "description": "Resources for audience research, campaigns, sales, outreach and business growth; measurement and search optimisation also belong in SEO & Analytics."
     }
   ],
   "tools": [
@@ -4016,6 +4032,1330 @@
         "india"
       ],
       "warning": "Paid trading-analytics product; its site shows only self-published testimonials and 'daily profit' marketing, and I could not find a SEBI registration stated on the homepage. It says it is not investment advice. Equity derivatives carry a high risk of loss, and SEBI's own studies found most retail F&O traders lose money, so treat it as a screener, not an edge."
+    },
+    {
+      "name": "AWS Amplify",
+      "url": "https://aws.amazon.com/amplify/",
+      "category": "dev",
+      "description": "Build and deploy web applications with managed AWS services.",
+      "tags": [
+        "dev",
+        "web"
+      ]
+    },
+    {
+      "name": "Public APIs",
+      "url": "https://github.com/public-apis/public-apis",
+      "category": "dev",
+      "description": "Curated directory of public APIs for application projects.",
+      "tags": [
+        "dev",
+        "github"
+      ]
+    },
+    {
+      "name": "React Bits",
+      "url": "https://reactbits.dev/",
+      "category": "design",
+      "description": "Animated React components for building expressive interfaces.",
+      "tags": [
+        "design",
+        "web"
+      ],
+      "categories": [
+        "design",
+        "dev"
+      ]
+    },
+    {
+      "name": "Motion Sites",
+      "url": "https://motionsites.ai/",
+      "category": "design",
+      "description": "Explore motion-oriented website design and creation.",
+      "tags": [
+        "design",
+        "web"
+      ],
+      "categories": [
+        "design",
+        "website-builders"
+      ]
+    },
+    {
+      "name": "Kaggle",
+      "url": "https://www.kaggle.com/",
+      "category": "dev",
+      "description": "Datasets, notebooks, competitions and practical machine learning courses.",
+      "tags": [
+        "dev",
+        "web"
+      ],
+      "categories": [
+        "dev",
+        "study"
+      ]
+    },
+    {
+      "name": "Unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "category": "dev",
+      "description": "Tools for fine-tuning and running language models.",
+      "tags": [
+        "dev",
+        "github"
+      ],
+      "categories": [
+        "dev",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "Vercel Agent Skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "category": "agent-skills",
+      "description": "Reusable development guidance for coding agents.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "dev"
+      ]
+    },
+    {
+      "name": "Impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "category": "design",
+      "description": "Design guidance and skills for improving AI-built interfaces.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Taste",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "category": "design",
+      "description": "Design-oriented instructions for AI coding agents.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "UI UX Pro Max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "category": "design",
+      "description": "UI and UX design guidance for agent-assisted projects.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Obscura",
+      "url": "https://www.obscura.sh/#how",
+      "category": "security",
+      "description": "Explore the project's approach to privacy and browsing.",
+      "tags": [
+        "security",
+        "web"
+      ],
+      "categories": [
+        "security",
+        "dev"
+      ]
+    },
+    {
+      "name": "Hallmark",
+      "url": "https://github.com/nutlope/hallmark",
+      "category": "design",
+      "description": "Design-oriented project for agent-assisted interface work.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Handy",
+      "url": "https://github.com/cjpais/handy",
+      "category": "audio",
+      "description": "Desktop speech-to-text utility for dictation.",
+      "tags": [
+        "audio",
+        "github"
+      ],
+      "categories": [
+        "audio",
+        "utilities"
+      ]
+    },
+    {
+      "name": "Humanizer",
+      "url": "https://github.com/blader/humanizer",
+      "category": "writing",
+      "description": "Editing guidance for reducing formulaic AI writing.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "writing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "OpenMontage",
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "category": "content",
+      "description": "Project for automated video editing and montage workflows.",
+      "tags": [
+        "content",
+        "github"
+      ],
+      "categories": [
+        "content",
+        "dev"
+      ]
+    },
+    {
+      "name": "Unslop",
+      "url": "https://github.com/heydamir/unslop",
+      "category": "writing",
+      "description": "Explore tools for reducing generic AI-generated output.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "writing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Skill Creator",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+      "category": "agent-skills",
+      "description": "Guidance for creating and refining reusable agent skills.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ]
+    },
+    {
+      "name": "Memsearch",
+      "url": "https://github.com/zilliztech/memsearch",
+      "category": "ai-agents",
+      "description": "Memory and retrieval tooling for AI workflows.",
+      "tags": [
+        "ai-agents",
+        "github"
+      ],
+      "categories": [
+        "ai-agents",
+        "dev"
+      ]
+    },
+    {
+      "name": "yt-dlp",
+      "url": "https://github.com/yt-dlp/yt-dlp",
+      "category": "utilities",
+      "description": "Command-line media downloader; use only for content you are authorised to download.",
+      "tags": [
+        "utilities",
+        "github"
+      ],
+      "categories": [
+        "utilities",
+        "content"
+      ]
+    },
+    {
+      "name": "Whisper",
+      "url": "https://github.com/openai/whisper",
+      "category": "audio",
+      "description": "Speech recognition and transcription models.",
+      "tags": [
+        "audio",
+        "github"
+      ],
+      "categories": [
+        "audio",
+        "dev"
+      ]
+    },
+    {
+      "name": "FFmpeg Skill (kajisho5)",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "category": "content",
+      "description": "Agent guidance for FFmpeg media processing.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "content",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Claude FFmpeg Skill",
+      "url": "https://github.com/ychol-kr/claude-ffmpeg-skill",
+      "category": "content",
+      "description": "FFmpeg workflows for Claude-assisted media tasks.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "content",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Ghost Editor",
+      "url": "https://github.com/kurbaltaev/ghost-editor",
+      "category": "content",
+      "description": "Explore agent-assisted video editing workflows.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "content",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Claude Shorts",
+      "url": "https://github.com/agncidaniel/claude-shorts",
+      "category": "content",
+      "description": "Agent workflows for short-form video creation.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "content",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Three.js Skills",
+      "url": "https://github.com/cloudai-x/threejs-skills",
+      "category": "design",
+      "description": "Agent guidance for interactive 3D web graphics.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Three.js Claude Skill Package",
+      "url": "https://github.com/impertio-studio/threejs-claude-skill-package",
+      "category": "design",
+      "description": "Claude skills for Three.js development.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Motion Skills",
+      "url": "https://github.com/iart-ai/motion-skills",
+      "category": "design",
+      "description": "Reusable guidance for motion design workflows.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Motion Graphics (Barty-Bart)",
+      "url": "https://github.com/Barty-Bart/motion-graphics",
+      "category": "design",
+      "description": "Explore motion graphics workflows and resources.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Motion Graphics Skill",
+      "url": "https://github.com/mattypark/Motion-graphics-skill",
+      "category": "design",
+      "description": "Agent instructions for motion graphics creation.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "MotionClone (LPengYang)",
+      "url": "https://github.com/LPengYang/MotionClone",
+      "category": "design",
+      "description": "Research code for motion-controlled video generation.",
+      "tags": [
+        "design",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "dev"
+      ]
+    },
+    {
+      "name": "MotionClone (Bujiazi)",
+      "url": "https://github.com/Bujiazi/MotionClone",
+      "category": "design",
+      "description": "Alternative repository for MotionClone; compare with the original before use.",
+      "tags": [
+        "design",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "dev"
+      ]
+    },
+    {
+      "name": "HyperFrames",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "category": "content",
+      "description": "Framework for creating video and motion content with code.",
+      "tags": [
+        "content",
+        "github"
+      ],
+      "categories": [
+        "content",
+        "dev"
+      ]
+    },
+    {
+      "name": "Awesome Claude Video Skills",
+      "url": "https://github.com/zhuyansen/awesome-claude-video-skills",
+      "category": "content",
+      "description": "Curated resources for Claude-assisted video workflows.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "content",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "category": "dev",
+      "description": "Explore architecture-oriented agent workflows.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "dev",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Understand Anything",
+      "url": "https://github.com/KnowifyLab/Understand-Anything",
+      "category": "dev",
+      "description": "Tools for understanding complex projects and codebases.",
+      "tags": [
+        "dev",
+        "github"
+      ],
+      "categories": [
+        "dev",
+        "study"
+      ]
+    },
+    {
+      "name": "Diagram Design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "category": "design",
+      "description": "Guidance for creating clear diagrams.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Agent Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "category": "research",
+      "description": "Connect agents to online information sources.",
+      "tags": [
+        "research",
+        "github"
+      ],
+      "categories": [
+        "research",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "Last 30 Days",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "category": "research",
+      "description": "Agent skill for researching recent online discussions.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "research",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "category": "dev",
+      "description": "Explore graph-based representations of project knowledge.",
+      "tags": [
+        "dev",
+        "github"
+      ],
+      "categories": [
+        "dev",
+        "research"
+      ]
+    },
+    {
+      "name": "Firecrawl MCP",
+      "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "category": "research",
+      "description": "Connect agents to web crawling and extraction tools.",
+      "tags": [
+        "research",
+        "github"
+      ],
+      "categories": [
+        "research",
+        "dev"
+      ]
+    },
+    {
+      "name": "Exa MCP",
+      "url": "https://github.com/exa-labs/exa-mcp-server",
+      "category": "research",
+      "description": "Connect agents to web search and retrieval.",
+      "tags": [
+        "research",
+        "github"
+      ],
+      "categories": [
+        "research",
+        "dev"
+      ]
+    },
+    {
+      "name": "Context7",
+      "url": "https://github.com/upstash/context7",
+      "category": "dev",
+      "description": "Retrieve library documentation for coding agents.",
+      "tags": [
+        "dev",
+        "github"
+      ],
+      "categories": [
+        "dev",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "Ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "category": "agent-skills",
+      "description": "Explore lightweight agent development guidance.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "dev"
+      ]
+    },
+    {
+      "name": "Skills by Anthropic",
+      "url": "https://github.com/anthropics/skills",
+      "category": "agent-skills",
+      "description": "Collection of reusable agent skills and examples.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ]
+    },
+    {
+      "name": "Caveman",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "category": "agent-skills",
+      "description": "Explore concise communication workflows for agents.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ]
+    },
+    {
+      "name": "Google Workspace MCP",
+      "url": "https://github.com/taylorwilsdon/google_workspace_mcp",
+      "category": "ai-agents",
+      "description": "Connect agents to Google Workspace services.",
+      "tags": [
+        "ai-agents",
+        "github"
+      ],
+      "categories": [
+        "ai-agents",
+        "utilities"
+      ]
+    },
+    {
+      "name": "Claude SEO",
+      "url": "https://github.com/AgriciDaniel/claude-seo",
+      "category": "seo-analytics",
+      "description": "SEO analysis workflows for Claude.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "seo-analytics",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Claude Blog",
+      "url": "https://github.com/AgriciDaniel/claude-blog",
+      "category": "writing",
+      "description": "Agent-assisted blog planning and writing workflows.",
+      "tags": [
+        "writing",
+        "github"
+      ],
+      "categories": [
+        "writing",
+        "marketing"
+      ]
+    },
+    {
+      "name": "GEO-SEO",
+      "url": "https://github.com/zubair-trabzada/geo-seo-claude",
+      "category": "seo-analytics",
+      "description": "Search and generative-engine optimisation guidance.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "seo-analytics",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Open SEO",
+      "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "category": "seo-analytics",
+      "description": "SEO tooling and skills for agents.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "seo-analytics",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Search Console MCP",
+      "url": "https://github.com/AminForou/mcp-gsc",
+      "category": "seo-analytics",
+      "description": "Connect agents to Google Search Console data.",
+      "tags": [
+        "seo-analytics",
+        "github"
+      ],
+      "categories": [
+        "seo-analytics",
+        "dev"
+      ]
+    },
+    {
+      "name": "DataForSEO MCP",
+      "url": "https://github.com/dataforseo/mcp-server-typescript",
+      "category": "seo-analytics",
+      "description": "Connect agents to SEO data services.",
+      "tags": [
+        "seo-analytics",
+        "github"
+      ],
+      "categories": [
+        "seo-analytics",
+        "dev"
+      ]
+    },
+    {
+      "name": "Marketing Skills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "category": "marketing",
+      "description": "Reusable marketing strategy and execution skills.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "AI Marketing",
+      "url": "https://github.com/zubair-trabzada/ai-marketing-claude",
+      "category": "marketing",
+      "description": "Marketing workflows for Claude.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "AI Marketing Skills",
+      "url": "https://github.com/ericosiu/ai-marketing-skills",
+      "category": "marketing",
+      "description": "Agent skills for marketing tasks.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Resend MCP",
+      "url": "https://github.com/resend/resend-mcp",
+      "category": "marketing",
+      "description": "Connect agents to email delivery tools.",
+      "tags": [
+        "marketing",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "dev"
+      ]
+    },
+    {
+      "name": "PostHog MCP",
+      "url": "https://github.com/PostHog/mcp",
+      "category": "seo-analytics",
+      "description": "Connect agents to product analytics tools.",
+      "tags": [
+        "seo-analytics",
+        "github"
+      ],
+      "categories": [
+        "seo-analytics",
+        "dev"
+      ]
+    },
+    {
+      "name": "Claude Ads",
+      "url": "https://github.com/AgriciDaniel/claude-ads",
+      "category": "marketing",
+      "description": "Agent workflows for advertising analysis.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Meta Ads MCP",
+      "url": "https://github.com/pipeboard-co/meta-ads-mcp",
+      "category": "marketing",
+      "description": "Connect agents to Meta advertising tools.",
+      "tags": [
+        "marketing",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "dev"
+      ]
+    },
+    {
+      "name": "Google Ads MCP",
+      "url": "https://github.com/googleads/google-ads-mcp",
+      "category": "marketing",
+      "description": "Connect agents to Google Ads data and workflows.",
+      "tags": [
+        "marketing",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "dev"
+      ]
+    },
+    {
+      "name": "Facebook Ads MCP",
+      "url": "https://github.com/gomarble-ai/facebook-ads-mcp-server",
+      "category": "marketing",
+      "description": "MCP integration for Facebook advertising.",
+      "tags": [
+        "marketing",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "dev"
+      ]
+    },
+    {
+      "name": "Ads Audit",
+      "url": "https://github.com/tapanshah/ads-audit-claude",
+      "category": "marketing",
+      "description": "Agent guidance for reviewing advertising campaigns.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Google Analytics MCP",
+      "url": "https://github.com/googleanalytics/google-analytics-mcp",
+      "category": "seo-analytics",
+      "description": "Connect agents to Google Analytics reporting.",
+      "tags": [
+        "seo-analytics",
+        "github"
+      ],
+      "categories": [
+        "seo-analytics",
+        "dev"
+      ]
+    },
+    {
+      "name": "Social Media Skills",
+      "url": "https://github.com/charlie947/social-media-skills",
+      "category": "marketing",
+      "description": "Agent workflows for social media planning.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "category": "content",
+      "description": "Create videos programmatically using React.",
+      "tags": [
+        "content",
+        "github"
+      ],
+      "categories": [
+        "content",
+        "dev"
+      ]
+    },
+    {
+      "name": "Postiz",
+      "url": "https://github.com/gitroomhq/postiz-app",
+      "category": "marketing",
+      "description": "Social media scheduling and publishing platform.",
+      "tags": [
+        "marketing",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "content"
+      ]
+    },
+    {
+      "name": "Viral Content",
+      "url": "https://github.com/vyralcontent/content-skills",
+      "category": "content",
+      "description": "Agent skills for planning and creating social content.",
+      "tags": [
+        "content",
+        "github"
+      ],
+      "categories": [
+        "content",
+        "marketing"
+      ]
+    },
+    {
+      "name": "ElevenLabs MCP",
+      "url": "https://github.com/elevenlabs/elevenlabs-mcp",
+      "category": "audio",
+      "description": "Connect agents to ElevenLabs audio services.",
+      "tags": [
+        "audio",
+        "github"
+      ],
+      "categories": [
+        "audio",
+        "dev"
+      ]
+    },
+    {
+      "name": "n8n MCP",
+      "url": "https://github.com/czlonkowski/n8n-mcp",
+      "category": "ai-agents",
+      "description": "Connect agents to n8n workflow knowledge and tools.",
+      "tags": [
+        "ai-agents",
+        "github"
+      ],
+      "categories": [
+        "ai-agents",
+        "dev"
+      ]
+    },
+    {
+      "name": "n8n Skills",
+      "url": "https://github.com/czlonkowski/n8n-skills",
+      "category": "agent-skills",
+      "description": "Reusable guidance for building n8n workflows.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "Composio",
+      "url": "https://github.com/ComposioHQ/composio",
+      "category": "ai-agents",
+      "description": "Integrations and tools for AI agents.",
+      "tags": [
+        "ai-agents",
+        "github"
+      ],
+      "categories": [
+        "ai-agents",
+        "dev"
+      ]
+    },
+    {
+      "name": "Browser Use",
+      "url": "https://github.com/browser-use/browser-use",
+      "category": "ai-agents",
+      "description": "Browser automation framework for agents.",
+      "tags": [
+        "ai-agents",
+        "github"
+      ],
+      "categories": [
+        "ai-agents",
+        "dev"
+      ]
+    },
+    {
+      "name": "Activepieces",
+      "url": "https://github.com/activepieces/activepieces",
+      "category": "ai-agents",
+      "description": "Workflow automation platform.",
+      "tags": [
+        "ai-agents",
+        "github"
+      ],
+      "categories": [
+        "ai-agents",
+        "utilities"
+      ]
+    },
+    {
+      "name": "Playwright MCP",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "category": "ai-agents",
+      "description": "Browser automation through MCP.",
+      "tags": [
+        "ai-agents",
+        "github"
+      ],
+      "categories": [
+        "ai-agents",
+        "dev"
+      ]
+    },
+    {
+      "name": "Knowledge Work",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "category": "agent-skills",
+      "description": "Plugins for agent-assisted knowledge work.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "utilities"
+      ]
+    },
+    {
+      "name": "Stripe AI",
+      "url": "https://github.com/stripe/ai",
+      "category": "dev",
+      "description": "Developer tools for connecting AI applications to Stripe.",
+      "tags": [
+        "dev",
+        "github"
+      ],
+      "categories": [
+        "dev",
+        "finance"
+      ]
+    },
+    {
+      "name": "Hormozi Audit",
+      "url": "https://github.com/viclaranja/hormozi-ai-skill",
+      "category": "marketing",
+      "description": "Business and marketing audit guidance for agents.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Wondel Skills",
+      "url": "https://github.com/wondelai/skills",
+      "category": "agent-skills",
+      "description": "Collection of reusable business-oriented agent skills.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "marketing"
+      ]
+    },
+    {
+      "name": "Twenty",
+      "url": "https://github.com/twentyhq/twenty",
+      "category": "marketing",
+      "description": "Customer relationship management platform.",
+      "tags": [
+        "marketing",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "utilities"
+      ]
+    },
+    {
+      "name": "Shopify Dev MCP",
+      "url": "https://github.com/nicobailon/dev-mcp",
+      "category": "dev",
+      "description": "Developer MCP project for Shopify-related workflows.",
+      "tags": [
+        "dev",
+        "github"
+      ],
+      "categories": [
+        "dev",
+        "marketing"
+      ]
+    },
+    {
+      "name": "LLM Council",
+      "url": "https://github.com/karpathy/llm-council",
+      "category": "ai-agents",
+      "description": "Experiment in combining responses from multiple language models.",
+      "tags": [
+        "ai-agents",
+        "github"
+      ],
+      "categories": [
+        "ai-agents",
+        "dev"
+      ]
+    },
+    {
+      "name": "Council Skill",
+      "url": "https://github.com/aiwithremy/claude-skills-llm-council",
+      "category": "ai-agents",
+      "description": "Agent skill for multi-model council workflows.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "ai-agents",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Hormozi Skills",
+      "url": "https://github.com/alexsmedile/hormozi-skills",
+      "category": "marketing",
+      "description": "Business and sales guidance packaged as agent skills.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "Cold Outreach",
+      "url": "https://github.com/rediumvex/hormozi-sales-cold-outreach-claude",
+      "category": "marketing",
+      "description": "Agent guidance for sales outreach.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "marketing",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "The Agency",
+      "url": "https://github.com/msitarzewski/agency-agents",
+      "category": "agent-skills",
+      "description": "Collection of specialised agent roles.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "Awesome Claude Code Subagents",
+      "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+      "category": "agent-skills",
+      "description": "Curated collection of specialised coding subagents.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "Matt Pocock Skills",
+      "url": "https://github.com/mattpocock/skills",
+      "category": "agent-skills",
+      "description": "Reusable software development skills.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "dev"
+      ]
+    },
+    {
+      "name": "ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "category": "agent-skills",
+      "description": "Explore reusable coding-agent configurations and workflows.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "dev"
+      ]
+    },
+    {
+      "name": "Karpathy Skills",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "category": "agent-skills",
+      "description": "Coding guidance packaged as agent skills.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "dev"
+      ]
+    },
+    {
+      "name": "Agent Skills by Addy Osmani",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "category": "agent-skills",
+      "description": "Reusable software engineering guidance for agents.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "dev"
+      ]
+    },
+    {
+      "name": "Career Ops (career-ops-hq)",
+      "url": "https://github.com/career-ops-hq/career-ops",
+      "category": "career-&-jobs",
+      "description": "Career workflow tools; distinct repository from the existing Career Ops listing.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "career-&-jobs",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "gstack",
+      "url": "https://github.com/garrytan/gstack",
+      "category": "agent-skills",
+      "description": "Agent-assisted software development workflows.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "dev"
+      ]
+    },
+    {
+      "name": "GSD",
+      "url": "https://github.com/open-gsd/gsd-core",
+      "category": "agent-skills",
+      "description": "Project planning and execution workflows for agents.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "dev"
+      ]
+    },
+    {
+      "name": "BMAD Method",
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "category": "agent-skills",
+      "description": "Structured agent-assisted software development methodology.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "agent-skills",
+        "dev"
+      ]
+    },
+    {
+      "name": "PPT Master",
+      "url": "https://github.com/hugohe3/ppt-master",
+      "category": "design",
+      "description": "Agent-assisted presentation creation workflows.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "design",
+        "agent-skills"
+      ]
+    },
+    {
+      "name": "I Have ADHD",
+      "url": "https://github.com/ayghri/i-have-adhd",
+      "category": "self-improvement",
+      "description": "Explore productivity-oriented agent workflows for attention management.",
+      "tags": [
+        "agent-skills",
+        "github"
+      ],
+      "categories": [
+        "self-improvement",
+        "agent-skills"
+      ]
     }
   ]
 }
